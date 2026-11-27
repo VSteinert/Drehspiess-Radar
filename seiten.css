@@ -1,0 +1,88 @@
+/* Gemeinsames Aussehen für Startseite, Whitepaper und Kontakt & Datenschutz.
+   Gleiche Grundwerte wie in karte.html: dunkel, Orange als Akzent, Systemschrift. Nichts aus dem Internet. */
+:root {
+  --bg: #1a0f08;
+  --flaeche: #241510;
+  --flaeche-2: rgba(255,255,255,.06);
+  --flaeche-3: rgba(255,255,255,.10);
+  --linie: rgba(255,255,255,.08);
+  --text: #f5f0eb;
+  --text-2: #a8a29e;
+  --orange: #fb923c;
+  --rost: #c2410c;
+
+  --a1: 4px; --a2: 8px; --a3: 12px; --a4: 16px; --a5: 24px;
+  --r-klein: 8px; --r: 12px; --r-gross: 20px;
+  --s-klein: 12px; --s: 14px; --s-mittel: 15px; --s-gross: 18px; --s-titel: 20px;
+  --knopf: 44px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px; line-height: 1.6;
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: var(--orange); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+
+/* ===== Kopf (wie auf der Karte) ===== */
+.kopf {
+  background: var(--bg); border-bottom: 1px solid var(--linie);
+  padding: calc(env(safe-area-inset-top) + var(--a3)) var(--a4) var(--a3);
+}
+.kopf-innen { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--a3); min-height: var(--knopf); }
+.marke { font-size: var(--s-gross); font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+.marke span { color: var(--orange); }
+.kopf-link { font-size: var(--s); font-weight: 600; color: var(--text-2); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--knopf); padding: 0 var(--a2); border-radius: var(--r-klein); }
+.kopf-link:hover { color: var(--text); background: var(--flaeche-2); }
+
+/* ===== Inhalt: schmale Textspalte ===== */
+main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: var(--a5) var(--a4) 40px; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 700; margin: 36px 0 var(--a3); }
+h3 { font-size: 19px; line-height: 1.35; font-weight: 700; margin: 32px 0 var(--a2); }
+.untertitel { font-size: 19px; line-height: 1.4; color: var(--orange); font-weight: 600; margin-top: var(--a2); }
+.zeile-klein { font-size: var(--s); color: var(--text-2); margin-top: var(--a3); }
+p { margin-top: var(--a4); }
+ul { margin: var(--a4) 0 0 1.2em; }
+li { margin-top: var(--a2); padding-left: var(--a1); }
+li::marker { color: var(--orange); }
+strong { color: var(--text); font-weight: 700; }
+em { color: var(--text-2); }
+.trenner { border: none; border-top: 1px solid var(--linie); margin: 36px 0 0; }
+
+/* ===== Knöpfe: groß, gut zu treffen ===== */
+.knoepfe { display: flex; flex-direction: column; gap: var(--a3); margin-top: 32px; }
+.knopf {
+  display: flex; align-items: center; justify-content: center; gap: var(--a2);
+  min-height: 52px; padding: 0 var(--a5); border-radius: var(--r);
+  font-size: var(--s-gross); font-weight: 700; text-decoration: none; text-align: center;
+}
+.knopf-haupt { background: var(--orange); color: var(--bg); }
+.knopf-haupt:hover { background: #fdba74; }
+.knopf-neben { background: var(--flaeche-2); color: var(--text); }
+.knopf-neben:hover { background: var(--flaeche-3); }
+.link-zurueck { display: inline-flex; align-items: center; min-height: var(--knopf); margin-top: var(--a3); font-size: var(--s-mittel); }
+@media (min-width: 560px) {
+  .knoepfe { flex-direction: row; }
+  .knopf { flex: 1; }
+}
+
+/* ===== Startseite ===== */
+.start main { display: flex; flex-direction: column; justify-content: center; }
+.start h1 { font-size: 38px; }
+.start h1 span { color: var(--orange); }
+.unterzeile { font-size: var(--s-gross); color: var(--text-2); font-weight: 600; margin-top: var(--a1); }
+
+/* ===== Fußzeile ===== */
+.fuss { border-top: 1px solid var(--linie); padding: var(--a4) var(--a4) calc(env(safe-area-inset-bottom) + var(--a4)); }
+.fuss-innen { max-width: 680px; margin: 0 auto; font-size: var(--s); color: var(--text-2); }
+.fuss a { color: var(--text-2); display: inline-block; padding: var(--a2) 0; }
+.fuss a:hover { color: var(--text); }
+
+/* Kontakt-Zeilen */
+.adresse { margin-top: var(--a4); font-style: normal; }
+.adresse a { word-break: break-all; }
+main > h2:first-child { margin-top: 0; }

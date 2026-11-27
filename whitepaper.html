@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1a0f08" />
+  <title>Whitepaper · Drehspieß-Radar</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="seiten.css" />
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html">Drehspieß-<span>Radar</span></a>
+      <a class="kopf-link" href="karte.html">Zur Karte</a>
+    </div>
+  </header>
+
+  <!-- Whitepaper. Zahlen aus doener-daten.js (Schnappschuss 27.11.2026) eingesetzt. -->
+  <main>
+    <article>
+      <h1>Drehspieß-Radar</h1>
+      <p class="untertitel">Wo es in Berlin noch einen Döner für kleines Geld gibt</p>
+      <p class="zeile-klein">Vincent Steinert · November 2026</p>
+
+      <h3>Kurz gesagt</h3>
+      <p>Das Drehspieß-Radar zeigt rund 780 Berliner Dönerläden auf einer Karte, mit Preisen, Öffnungszeiten und Neueröffnungen. Gebaut habe ich sie in ein paar Wochen, ohne selbst eine Zeile Code zu schreiben. Das hat ein KI-Assistent übernommen. Ich habe entschieden, was gebaut wird, und geprüft, ob es stimmt.</p>
+      <p>Eins vorweg: Die Karte ist ein Schnappschuss vom 27.11.2026 und keine Live-Suche. Warum, steht weiter unten.</p>
+
+      <h3>Warum noch eine Dönerkarte?</h3>
+      <p>Von der siebten bis zur zehnten Klasse hat ein Döner mit allem 3,50 Euro gekostet. Nach der Schule sind meine Freunde und ich fast immer zum Imbiss gegangen, bezahlt wurde mit Kleingeld. Heute kostet ein Döner ungefähr das Doppelte. Gleichzeitig macht fast jede Woche irgendwo ein Laden neu auf und verkauft den Döner zum Start für einen Euro oder weniger. Nur erfährt man davon bloß, wenn man lange genug durch Instagram scrollt. Das wollte ich einfacher machen.</p>
+      <p>Dönerkarten gibt es zwar genug. Aber da steht ein Preis, und niemand weiß, von wann. Meine Karte sollte bei jeder Angabe dazusagen, woher sie kommt und wie alt sie ist.</p>
+
+      <h3>Wie ich gearbeitet habe</h3>
+      <p>Programmieren habe ich nie gelernt. Den Code hat Claude Code geschrieben, ein KI-Werkzeug. Ich war Auftraggeber und Tester: beschreiben, was ich will, das Ergebnis ausprobieren, Fehler melden, entscheiden. Jeden Schritt der KI habe ich einzeln freigegeben und gespeichert. Gelöscht habe ich nie etwas. Was von der Karte geflogen ist, liegt mit Begründung im Archiv.</p>
+
+      <h3>Woher die Daten kommen</h3>
+      <p>Angefangen hat es im Mai 2026 mit 92 Läden aus eigenen Besuchen und der Sammlung eines Freundes. Im November kamen rund 700 Läden aus OpenStreetMap dazu, einer freien Kartendatenbank. Danach habe ich aufgeräumt: 18 Läden sind wieder rausgeflogen, weil sie geschlossen hatten oder gar keinen Döner verkaufen.</p>
+      <p>Bei den Preisen war das Ergebnis ernüchternd. Ich habe 151 Läden gezielt im Netz gesucht und nur 14 Preise gefunden, denen ich traue. Viel mehr brachte ein Internetforum, in dem Leute Fotos von ihrem Döner posten, mit Laden und Preis im Titel. Aus 157 Beiträgen wurden 65 eindeutige Preise.</p>
+
+      <h3>Wann ich einer Angabe traue</h3>
+      <ul>
+        <li><strong>Verifiziert</strong> ist nur ein Laden, bei dem ich den Besuch oder den Preis selbst geprüft habe. Das sind bisher 22.</li>
+        <li>Alles aus dem Netz ist <strong>ungeprüft</strong>. Es steht mit Quelle und Datum in der App und wird grau angezeigt.</li>
+        <li>Ein Online-Preis, der <strong>älter als zwölf Monate</strong> ist, zählt nicht mehr als aktuell.</li>
+        <li>Passt eine Angabe nicht <strong>eindeutig</strong> zu einem Laden, lasse ich sie weg. Ein falscher Preis beim falschen Laden ist schlimmer als gar keiner.</li>
+        <li>Ein <strong>Eröffnungsangebot</strong> steht als Aktion mit Datum da, nie als normaler Preis.</li>
+      </ul>
+
+      <h3>Was dabei herausgekommen ist</h3>
+      <p>Rund 780 Läden in allen zwölf Bezirken. Bei 73 gibt es einen Preis, der höchstens zwölf Monate alt ist. Neueröffnungen und Eröffnungsangebote der letzten drei Monate haben eine eigene Ansicht. Die Bedienung habe ich nach dem ersten Test halbiert: drei Knöpfe und ein Auswahlkasten.</p>
+
+      <h3>Wo die Karte an Grenzen stößt</h3>
+      <p>Die Karte ist ein Schnappschuss. Neueröffnungen und Aktionen zeigen den Stand vom 27.11.2026. Technisch ließe sich das laufend automatisch aktualisieren, aber das kostet dauerhaft Geld. Für ein Lernprojekt war mir das zu viel. Ich habe darauf verzichtet und das in der App auch so dazugeschrieben.</p>
+      <p>Dazu kommen Lücken: Nur etwa jeder zehnte Laden hat einen aktuellen Preis, und im Osten der Stadt ist die Karte dichter als im Westen und Süden.</p>
+
+      <h3>Wie es weitergehen könnte</h3>
+      <p>Am meisten reizt mich eine Karte, die sich selbst aktuell hält. Wer einen Laden besucht, bestätigt oder korrigiert eine Angabe, und was lange niemand bestätigt hat, verliert sichtbar an Vertrauen. Und die Karte könnte Neueröffnungen und Rabatte selbst entdecken, nach denselben Regeln wie oben.</p>
+
+      <h3>Was ich mitnehme</h3>
+      <p>Einer KI so genau zu sagen, was sie tun soll, dass das Richtige herauskommt, ist echte Arbeit. Noch wichtiger war, das Ergebnis jedes Mal zu prüfen, statt es zu glauben.</p>
+      <p>Am meisten überrascht hat mich, wie schwer es ist, überhaupt an Daten zu kommen. Google und die großen Plattformen blocken automatische Zugriffe komplett ab. Was öffentlich aussieht, ist für ein Programm oft verschlossen.</p>
+      <p>Und Weglassen ist schwerer, als es klingt. Die beste Verbesserung an der App war, die Hälfte der Bedienelemente zu streichen.</p>
+
+      <p><em>Technik: statische Webseite (HTML, CSS, JavaScript), Karte mit Leaflet, Daten aus OpenStreetMap, Versionen mit Git. Gebaut mit Claude Code.</em></p>
+    </article>
+
+    <hr class="trenner" />
+    <div class="knoepfe">
+      <a class="knopf knopf-haupt" href="karte.html">Zur Karte</a>
+    </div>
+    <a class="link-zurueck" href="index.html">Zurück zur Startseite</a>
+  </main>
+
+  <footer class="fuss">
+    <div class="fuss-innen"><a href="kontakt.html">Kontakt &amp; Datenschutz</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Karte · Drehspieß-Radar</title>
+
+  <!-- PWA: "Zum Home-Bildschirm hinzufügen" -->
+  <meta name="theme-color" content="#1a0f08" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Drehspieß-Radar" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+
+  <link rel="stylesheet" href="leaflet/leaflet.css" />
+
+  <style>
+    /* ===== Gestaltungs-Grundwerte: überall dieselben Farben, Abstände, Radien, Größen ===== */
+    :root {
+      --bg: #1a0f08;                       /* fast schwarz-braun */
+      --flaeche: #241510;                  /* Blätter, Popup, Legende */
+      --flaeche-2: rgba(255,255,255,.06);  /* Knöpfe, Felder */
+      --flaeche-3: rgba(255,255,255,.10);  /* Knopf gedrückt / Hover */
+      --linie: rgba(255,255,255,.08);
+      --text: #f5f0eb;
+      --text-2: #a8a29e;                   /* zurückhaltender Text */
+      --orange: #fb923c;
+      --rost: #c2410c;
+      --gruen: #22c55e;
+      --blau: #3b82f6;
+      --neu: #a855f7;                      /* Zeichen "Neu" */
+      --aktion: #eab308;                   /* Zeichen "Aktion" */
+
+      --a1: 4px; --a2: 8px; --a3: 12px; --a4: 16px; --a5: 24px;   /* Abstände */
+      --r-klein: 8px; --r: 12px; --r-gross: 20px;                  /* Eckenradien */
+      --s-klein: 12px; --s: 14px; --s-mittel: 15px; --s-gross: 18px; --s-titel: 20px; /* Schriftgrößen */
+      --knopf: 44px;                                               /* Mindesthöhe für Knöpfe */
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html, body { height: 100%; width: 100%; overflow: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--s); line-height: 1.45;
+      background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #map { position: absolute; inset: 0; background: var(--bg); }
+
+    /* ===== Kopfzeile ===== */
+    .kopf {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: linear-gradient(180deg, rgba(26,15,8,.97) 0%, rgba(26,15,8,.92) 75%, rgba(26,15,8,0) 100%);
+      padding: calc(env(safe-area-inset-top) + var(--a3)) var(--a4) var(--a5);
+      display: flex; flex-direction: column; gap: var(--a2);
+      pointer-events: none;
+    }
+    .kopf > * { pointer-events: auto; }
+    .kopf-oben { display: flex; justify-content: space-between; align-items: baseline; gap: var(--a2); }
+    .kopf h1 { font-size: var(--s-gross); font-weight: 700; white-space: nowrap; }
+    .kopf h1 span { color: var(--orange); }
+    .titel { display: flex; flex-direction: column; min-width: 0; }
+    .titel h1 { line-height: 1.2; }
+    .unterzeile { font-size: var(--s-klein); color: var(--text-2); white-space: nowrap; }
+    .zaehler { font-size: var(--s-klein); color: var(--text-2); white-space: nowrap; }
+
+    .suche { position: relative; }
+    .suche input {
+      width: 100%; height: var(--knopf); padding: 0 var(--knopf) 0 var(--a4);
+      background: var(--flaeche-2); border: none; border-radius: var(--r);
+      color: var(--text); font: inherit; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .suche input::placeholder { color: var(--text-2); }
+    .suche input:focus { background: var(--flaeche-3); box-shadow: inset 0 0 0 1.5px var(--orange); }
+    .suche input::-webkit-search-cancel-button { display: none; }
+    .suche-weg { position: absolute; right: 0; top: 0; width: var(--knopf); height: var(--knopf); display: grid; place-items: center; background: none; border: none; color: var(--text-2); cursor: pointer; }
+
+    .leiste { display: flex; gap: var(--a2); overflow-x: auto; scrollbar-width: none; }
+    .leiste::-webkit-scrollbar { display: none; }
+    .knopf {
+      flex: none; position: relative; display: inline-flex; align-items: center; gap: var(--a2);
+      min-height: var(--knopf); padding: 0 var(--a4); border-radius: var(--r); border: none;
+      background: var(--flaeche-2); color: var(--text); font-size: var(--s); font-weight: 600; cursor: pointer; white-space: nowrap;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .knopf:hover { background: var(--flaeche-3); }
+    .knopf.an { color: var(--orange); background: rgba(251,146,60,.14); }
+    .punkt { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; background: var(--orange); border-radius: 50%; }
+
+    /* ===== Nadeln ===== */
+    /* Eine Nadel für alle Läden. Sie wächst mit der Zoomstufe (--pin-scale setzt das Skript), von der Spitze aus. */
+    #map { --pin-scale: 1; }
+    .leaflet-marker-icon.pin-wrap, .leaflet-marker-icon.pin-wrap.leaflet-interactive { pointer-events: none; background: none; border: none; }
+    /* Die Nadel ist ein kleiner Dönerspieß (22 x 48). Die Spitze unten sitzt genau auf dem Laden.
+       Alle Läden: dieselbe Zeichnung in denselben Farben, nur ein leichter Schatten. */
+    .pin-box { position: relative; width: 22px; height: 48px; transform: scale(var(--pin-scale)); transform-origin: 50% 100%; pointer-events: auto; cursor: pointer; }
+    .pin-box::before { content: ""; position: absolute; top: -4px; bottom: 0; left: -9px; right: -9px; } /* unsichtbar größere Tippfläche */
+    .pin { position: relative; width: 22px; height: 48px; display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
+    /* Zeichen: runde Aufkleber (16 px, 2 px weißer Rand), oben rechts über der Fleisch-Ecke,
+       mehrere am rechten Rand untereinander (Abstand setzt aufkleberIcon, nie unter den Spieß) */
+    .zeichen { display: block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; color: #fff; font: 700 9px/12px system-ui, sans-serif; text-align: center; }
+    .pin-box .zeichen { position: absolute; right: -6px; pointer-events: none; }
+    /* Aufkleber liegen als eigene Ebene über allen Spießen, damit kein Nachbar-Spieß sie verdeckt.
+       Nur die Aufkleber selbst sind antippbar (öffnen das Popup ihres Ladens). */
+    .pin-box.nur-aufkleber { pointer-events: none; cursor: default; }
+    .pin-box.nur-aufkleber::before { display: none; }
+    .pin-box.nur-aufkleber .zeichen { pointer-events: auto; cursor: pointer; }
+    .z-ok    { background: #3B6D11; }
+    .z-mine  { background: #185FA5; }
+    .z-frage { background: #5F5E5A; }
+    .z-neu    { background: #534AB7; }
+    .z-aktion { background: #EF9F27; color: #412402; }
+    .me-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--blau); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(59,130,246,.25); }
+
+    /* ===== Kasten unten rechts: bestimmt, WELCHE Läden gezeigt werden (immer genau eine Zeile aktiv) ===== */
+    .legende { background: var(--flaeche); border-radius: var(--r); padding: var(--a1); min-width: 200px; color: var(--text); }
+    .leg-kopf { display: flex; justify-content: flex-end; }
+    .leg-zu { width: 28px; height: 20px; border: none; background: none; color: var(--text-2); cursor: pointer; display: grid; place-items: center; }
+    .leg-eintrag {
+      display: flex; align-items: center; gap: var(--a2); width: 100%; min-height: var(--knopf); padding: 0 var(--a3);
+      border: none; border-radius: var(--r-klein); background: none; cursor: pointer; text-align: left;
+      font-size: var(--s-mittel); font-weight: 600;
+    }
+    .leg-eintrag:hover { background: var(--flaeche-2); }
+    .leg-eintrag .anz { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 500; }
+    .leg-eintrag.aktiv { background: var(--orange); color: var(--bg); }
+    .leg-eintrag.aktiv .anz { color: var(--bg); }
+    /* kleine graue Zeichenerklärung in einer Zeile */
+    .leg-zeichen { display: flex; align-items: center; gap: var(--a3); margin-top: var(--a1); padding: var(--a2) var(--a3) var(--a1); border-top: 1px solid var(--linie); font-size: var(--s-klein); color: var(--text-2); white-space: nowrap; }
+    .leg-zeichen .z { display: inline-flex; align-items: center; gap: var(--a1); }
+    .leg-zeichen [hidden] { display: none; }
+    .legende .zeichen { flex: none; } /* dieselben Aufkleber wie an den Nadeln */
+    .legende.zu .leg-eintrag:not(.aktiv), .legende.zu .leg-zeichen { display: none; }
+    .p-fehlt { font-size: var(--s-klein); color: var(--text-2); margin-top: var(--a3); }
+
+    /* ===== Popup ===== */
+    .leaflet-popup-content-wrapper { background: var(--flaeche); color: var(--text); border-radius: var(--r); box-shadow: 0 6px 20px rgba(0,0,0,.35); padding: 0; }
+    .leaflet-popup-content { margin: var(--a4); font-size: var(--s); line-height: 1.45; min-width: 230px; max-width: 280px; }
+    .leaflet-popup-tip { background: var(--flaeche); box-shadow: none; }
+    .leaflet-container a.leaflet-popup-close-button { color: var(--text-2); font-size: 22px; width: var(--knopf); height: var(--knopf); line-height: var(--knopf); padding: 0; top: 0; right: 0; }
+    .leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+    .p-name { font-size: var(--s-titel); font-weight: 700; line-height: 1.25; margin-right: var(--a5); }
+    .p-neu { display: inline-block; margin-top: var(--a1); padding: 2px var(--a2); border-radius: var(--r-klein); background: rgba(251,146,60,.14); color: var(--orange); font-size: var(--s-klein); font-weight: 600; }
+    .p-aktion { font-size: var(--s-klein); color: var(--text-2); margin-top: var(--a1); }
+    .p-aktion b { color: var(--text); font-weight: 600; }
+    .p-note { font-size: var(--s-klein); color: var(--orange); font-weight: 600; margin-top: var(--a1); }
+    .p-zeile { font-size: var(--s-klein); color: var(--text-2); margin-top: var(--a1); }
+    .leaflet-container a.p-addr { color: var(--text); text-decoration: none; }
+    .leaflet-container a.p-addr:hover { color: var(--orange); }
+    .p-abschnitt { margin-top: var(--a3); padding-top: var(--a3); border-top: 1px solid var(--linie); display: grid; gap: var(--a1); }
+    .p-preis { display: flex; justify-content: space-between; gap: var(--a3); }
+    .p-preis b { font-weight: 600; color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .p-online span small { display: block; font-size: var(--s-klein); color: var(--text-2); }
+    .p-online b { color: var(--text-2); }
+    .p-titel { display: block; font-weight: 600; color: var(--text); margin-bottom: var(--a1); }
+    .p-knoepfe { display: flex; gap: var(--a2); margin-top: var(--a4); }
+    .p-knopf {
+      flex: 1; min-height: var(--knopf); border-radius: var(--r-klein); border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--a2);
+      background: var(--flaeche-2); color: var(--text); font-size: var(--s); font-weight: 600; text-decoration: none;
+    }
+    .leaflet-container a.p-knopf { color: var(--text); }
+    .p-knopf:hover { background: var(--flaeche-3); }
+    .p-knopf.gegessen { background: var(--blau); color: #fff; }
+
+    /* ===== Blätter von unten (Filter + Liste) ===== */
+    .abdunkeln { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1500; display: none; }
+    .abdunkeln.offen { display: block; }
+    .blatt {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 82vh; z-index: 1600;
+      background: var(--flaeche); border-radius: var(--r-gross) var(--r-gross) 0 0; display: flex; flex-direction: column;
+      transform: translateY(100%); transition: transform .3s cubic-bezier(.32,.72,0,1);
+      padding-bottom: env(safe-area-inset-bottom); max-width: 720px; margin: 0 auto;
+    }
+    .blatt.offen { transform: translateY(0); }
+    #filter-blatt { height: auto; max-height: 85vh; }
+    .griff { width: 36px; height: 4px; background: var(--flaeche-3); border-radius: 2px; margin: var(--a2) auto 0; flex: none; }
+    .blatt-kopf { display: flex; justify-content: space-between; align-items: center; padding: var(--a2) var(--a2) var(--a2) var(--a4); flex: none; }
+    .blatt-titel { font-size: var(--s-gross); font-weight: 700; }
+    .zu-knopf { width: var(--knopf); height: var(--knopf); display: grid; place-items: center; background: none; border: none; color: var(--text-2); cursor: pointer; border-radius: var(--r-klein); }
+    .zu-knopf:hover { background: var(--flaeche-2); color: var(--text); }
+    .blatt-inhalt { overflow-y: auto; flex: 1; padding: 0 var(--a4) var(--a5); -webkit-overflow-scrolling: touch; }
+
+    /* Sortieren in der Liste */
+    .sortierung { display: flex; align-items: center; gap: var(--a3); margin: 0 var(--a4) var(--a2); flex: none; }
+    .sortierung-text { font-size: var(--s-klein); color: var(--text-2); white-space: nowrap; }
+    .sortierung-knoepfe { display: flex; flex: 1; gap: var(--a1); padding: var(--a1); background: var(--flaeche-2); border-radius: var(--r); }
+    .sortierung-knoepfe button { flex: 1; min-height: 36px; border: none; border-radius: var(--r-klein); background: none; color: var(--text-2); font-size: var(--s); font-weight: 600; cursor: pointer; }
+    .sortierung-knoepfe button.an { background: var(--flaeche-3); color: var(--text); }
+    .sortierung-knoepfe button[hidden] { display: none; }
+
+    /* Zeilen in der Liste */
+    .zeile { display: flex; align-items: center; gap: var(--a3); min-height: 56px; padding: var(--a2) 0; border-bottom: 1px solid var(--linie); cursor: pointer; }
+    .zeile:active { opacity: .7; }
+    .zeile-haupt { flex: 1; }
+    .zeile-name { font-size: var(--s-mittel); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .zeile-unter { font-size: var(--s-klein); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .zeile-rechts { font-weight: 600; color: var(--orange); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .preis-ungeprueft { color: var(--text-2); font-weight: 500; }
+    .preis-ungeprueft small { display: block; font-size: var(--s-klein); }
+    .hinweis { font-size: var(--s-klein); color: var(--text-2); line-height: 1.5; margin: var(--a1) 0 var(--a2); }
+    .leer { text-align: center; color: var(--text-2); padding: var(--a5) var(--a3); }
+
+    /* Filter-Inhalt */
+    .f-titel { font-size: var(--s-klein); font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; margin: var(--a4) 0 var(--a2); }
+    .f-titel:first-child { margin-top: var(--a1); }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--a2); }
+    .chip { min-height: var(--knopf); padding: 0 var(--a4); border-radius: var(--r); border: none; background: var(--flaeche-2); color: var(--text); font-size: var(--s); cursor: pointer; }
+    .chip small { color: var(--text-2); font-size: var(--s-klein); }
+    .chip:hover { background: var(--flaeche-3); }
+    .chip.an { background: var(--orange); color: var(--bg); font-weight: 600; }
+    .chip.an small { color: var(--bg); }
+    .zuruecksetzen { width: 100%; margin-top: var(--a5); min-height: var(--knopf); border-radius: var(--r); border: none; background: var(--flaeche-2); color: var(--text); font-size: var(--s); font-weight: 600; cursor: pointer; }
+    .zuruecksetzen:hover { background: var(--flaeche-3); }
+    /* unauffälliger Schalter ganz unten */
+    .schalter { display: flex; align-items: center; justify-content: space-between; gap: var(--a3); min-height: var(--knopf); margin-top: var(--a3); padding-top: var(--a3); border-top: 1px solid var(--linie); color: var(--text-2); font-size: var(--s-klein); cursor: pointer; }
+    .schalter + .schalter { margin-top: 0; padding-top: 0; border-top: none; }
+    .schalter input { position: absolute; opacity: 0; pointer-events: none; }
+    .schalter .bahn { flex: none; width: 40px; height: 24px; border-radius: 999px; background: var(--flaeche-3); position: relative; transition: background .2s; }
+    .schalter .bahn::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-2); transition: transform .2s, background .2s; }
+    .schalter input:checked + .bahn { background: rgba(251,146,60,.5); }
+    .schalter input:checked + .bahn::after { transform: translateX(16px); background: #fff; }
+    .schalter input:focus-visible + .bahn { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    /* Kleine Meldungen */
+    #meldung {
+      position: fixed; left: 50%; bottom: calc(var(--fuss-h, 0px) + var(--a5)); transform: translateX(-50%) translateY(16px);
+      background: var(--flaeche); color: var(--text); padding: var(--a3) var(--a4); border-radius: var(--r); font-size: var(--s); z-index: 3000;
+      opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: 90vw; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    }
+    #meldung.zeigen { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Leaflet-Feinschliff */
+    .leaflet-control-attribution { background: rgba(26,15,8,.7) !important; color: var(--text-2) !important; font-size: 10px !important; line-height: 1.4 !important; white-space: normal !important; max-width: calc(100vw - 2 * var(--a4) - var(--knopf) - var(--a3)); border-top-left-radius: var(--r-klein); }
+    .leaflet-control-attribution a { color: var(--orange) !important; }
+    .leaflet-bottom.leaflet-left .leaflet-control-zoom { margin: 0 0 var(--a3) var(--a4) !important; border: none !important; box-shadow: none !important; }
+    .leaflet-control-zoom a { background: var(--flaeche) !important; color: var(--text) !important; border: none !important; width: var(--knopf) !important; height: var(--knopf) !important; line-height: var(--knopf) !important; font-size: 20px !important; }
+    .leaflet-control-zoom a:first-child { border-radius: var(--r) var(--r) 0 0 !important; border-bottom: 1px solid var(--linie) !important; }
+    .leaflet-control-zoom a:last-child { border-radius: 0 0 var(--r) var(--r) !important; }
+    /* Fußzeile unten: Start · Kontakt & Datenschutz · Stand. Zoom, Kasten und Quellenzeile rücken um ihre Höhe nach oben. */
+    .fusszeile {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+      background: rgba(26,15,8,.94); border-top: 1px solid var(--linie);
+      padding: var(--a1) var(--a4) calc(env(safe-area-inset-bottom) + var(--a1));
+      font-size: var(--s-klein); line-height: 1.5; color: var(--text-2);
+    }
+    .fusszeile a { color: var(--text); text-decoration: none; display: inline-block; padding: var(--a1) 0; }
+    .fusszeile a:hover { color: var(--orange); }
+    .leaflet-bottom { bottom: var(--fuss-h, 0px); }
+    .leaflet-bottom.leaflet-right .legende { margin: 0 var(--a4) var(--a2) 0; }
+
+    .laden { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); z-index: 4000; transition: opacity .4s; color: var(--text-2); }
+    .laden.weg { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .blatt, #meldung, .schalter .bahn, .schalter .bahn::after { transition: none; } }
+  </style>
+</head>
+<body>
+  <!-- Farbverlauf für alle Nadeln (einmal hier, damit er nie mit einer Nadel verschwindet) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pin-farbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></linearGradient></defs></svg>
+
+  <header class="kopf">
+    <div class="kopf-oben">
+      <div class="titel"><h1>Drehspieß-<span>Radar</span></h1><span class="unterzeile">Die Dönerpreiskarte für Berlin</span></div>
+      <span class="zaehler" id="zaehler">… Läden</span>
+    </div>
+    <div class="suche">
+      <input type="search" id="suche" placeholder="Name, Bezirk oder Döner-Typ"
+             autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Läden suchen" />
+      <button class="suche-weg" id="suche-weg" aria-label="Suche löschen" hidden>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="leiste">
+      <button class="knopf" id="btn-naehe">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nähe
+      </button>
+      <button class="knopf" id="btn-filter">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filter<span class="punkt" id="filter-punkt" hidden></span>
+      </button>
+      <button class="knopf" id="btn-liste">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste
+      </button>
+    </div>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Fußzeile unten links: zwei Links und der Stand der Daten -->
+  <nav class="fusszeile" id="fusszeile" aria-label="Weitere Seiten und Stand">
+    <a href="index.html">Start</a> · <a href="kontakt.html">Kontakt &amp; Datenschutz</a><span id="stand-text"></span>
+  </nav>
+
+  <!-- Liste: genau die Läden auf der Karte, nur sortiert -->
+  <div class="abdunkeln" id="liste-abdunkeln"></div>
+  <section class="blatt" id="liste-blatt" aria-label="Liste">
+    <div class="griff"></div>
+    <div class="blatt-kopf">
+      <span class="blatt-titel" id="liste-titel">Läden</span>
+      <button class="zu-knopf" data-zu="liste" aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sortierung">
+      <span class="sortierung-text">Sortieren nach</span>
+      <div class="sortierung-knoepfe">
+        <button class="an" data-sort="preis" aria-pressed="true">Preis</button>
+        <button data-sort="name" aria-pressed="false">Name</button>
+        <button data-sort="entfernung" id="sort-entfernung" aria-pressed="false" hidden>Entfernung</button>
+      </div>
+    </div>
+    <div class="blatt-inhalt" id="liste-inhalt"></div>
+  </section>
+
+  <!-- Filter -->
+  <div class="abdunkeln" id="filter-abdunkeln"></div>
+  <section class="blatt" id="filter-blatt" aria-label="Filter">
+    <div class="griff"></div>
+    <div class="blatt-kopf">
+      <span class="blatt-titel">Filter</span>
+      <button class="zu-knopf" data-zu="filter" aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="blatt-inhalt">
+      <div class="f-titel">Bezirk</div>
+      <div class="chips" id="f-bezirke"></div>
+
+      <div class="f-titel">Fleisch-Art</div>
+      <div class="chips" id="f-kat">
+        <button class="chip" data-kat="klassisch">Klassisch</button>
+        <button class="chip" data-kat="chicken">Chicken</button>
+        <button class="chip" data-kat="steak">Steak</button>
+        <button class="chip" data-kat="vegan">Vegan</button>
+      </div>
+      <div class="hinweis" id="f-kat-hinweis"></div>
+
+      <button class="zuruecksetzen" id="f-zurueck">Zurücksetzen</button>
+
+      <label class="schalter">
+        <span id="f-unsicher-text">Auch ungeprüfte Läden zeigen</span>
+        <input type="checkbox" id="f-unsicher" />
+        <span class="bahn" aria-hidden="true"></span>
+      </label>
+      <label class="schalter">
+        <span>Nur unvollständige Läden zeigen</span>
+        <input type="checkbox" id="f-unvollstaendig" />
+        <span class="bahn" aria-hidden="true"></span>
+      </label>
+    </div>
+  </section>
+
+  <div id="meldung" role="status"></div>
+  <div class="laden" id="laden">Lade Döner-Läden …</div>
+
+  <script src="leaflet/leaflet.js"></script>
+  <script src="einstellungen.js"></script>
+  <script src="doener-daten.js"></script>
+  <script src="berlin-grenze.js"></script>
+  <script>
+  {
+    // ===== Hilfsfunktionen =====
+    const $ = id => document.getElementById(id);
+    const esc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const euro = n => n.toFixed(2).replace('.', ',') + ' €';
+    let meldungTimer;
+    function meldung(text) {
+      const t = $('meldung'); t.textContent = text; t.classList.add('zeigen');
+      clearTimeout(meldungTimer); meldungTimer = setTimeout(() => t.classList.remove('zeigen'), 2800);
+    }
+
+    // Abgehakte ("gegessene") Läden: liegen nur im Browser auf diesem Gerät
+    const STORE_KEY = 'doener-abgehakt-v1';
+    let abgehakt = new Set();
+    try { abgehakt = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]')); } catch (e) {}
+    function saveAbgehakt() { try { localStorage.setItem(STORE_KEY, JSON.stringify([...abgehakt])); } catch (e) {} }
+
+    // "Döner-Preis" eines Ladens = günstigster normaler Döner (kein Dürüm, kein Groß, kein Teller)
+    // doenerPreis = nur geprüfte Preise aus "produkte"
+    const istNormalerDoener = p => p.preis_eur != null &&
+      /döner|doener|kebab|kebap/i.test(p.typ) &&
+      !/dürüm|durum|wrap|groß|gross|big|teller|bowl|lahmacun|menü|pide/i.test(p.typ);
+    function guenstigsterDoener(liste) {
+      const ps = (liste || []).filter(istNormalerDoener);
+      return ps.length ? Math.min(...ps.map(p => p.preis_eur)) : null;
+    }
+    const doenerPreis = l => guenstigsterDoener(l.produkte);
+    // Online-Preise älter als 12 Monate (gerechnet ab heute) stehen nur im Popup, zählen in der Liste nicht
+    const GRENZE_12_MONATE = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
+    const zuAlt = p => !p.stand || p.stand < GRENZE_12_MONATE;
+    // Online-Eintrag für die Liste: nur für Läden ohne geprüften Döner-Preis, nur höchstens 12 Monate alt
+    function onlineEintrag(l) {
+      if (doenerPreis(l) != null || l.preis_verifiziert) return null;
+      const ps = (l.online_preise || []).filter(p => istNormalerDoener(p) && !zuAlt(p)).sort((a, b) => a.preis_eur - b.preis_eur);
+      return ps[0] || null;
+    }
+    // Preis in der Liste: geprüft (normal) oder online (grau, mit Zusatz). Online-Preise überschreiben nie geprüfte.
+    function listenPreis(l) {
+      const g = doenerPreis(l);
+      if (g != null) return { preis: g, geprueft: true };
+      const e = onlineEintrag(l);
+      if (!e) return null;
+      return { preis: e.preis_eur, geprueft: false, zusatz: e.quelle === 'reddit' ? 'laut Reddit' : e.preisart === 'Lieferdienst' ? 'Lieferpreis' : 'ungeprüft' };
+    }
+    const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    const monatJahr = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONATE[+m[2] - 1] + ' ' + m[1] : ''; };
+
+    // Entfernung in Metern (Haversine)
+    function dist(a, b) {
+      const R = 6371000, r = Math.PI / 180;
+      const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(x));
+    }
+    const fmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
+
+    // ===== Karte =====
+    const map = L.map('map', { zoomControl: false }).setView([52.52, 13.405], 11);
+    // Eigene Ebene für die Aufkleber: über allen Spießen (markerPane = 600), unter den Popups (700)
+    map.createPane('aufkleber').style.zIndex = 640;
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    map.attributionControl.addAttribution('Läden: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>');
+    // Fußzeile: Stand der Daten (fester Schnappschuss, keine Live-Suche). Ihre Höhe schiebt die Karten-Knöpfe nach oben.
+    {
+      const snap = (window.DOENER_DATEN || {}).schnappschuss_datum;
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(snap || '');
+      if (m) $('stand-text').textContent = ` · Stand ${m[3]}.${m[2]}.${m[1]} · Schnappschuss, keine Live-Suche`;
+      const fuss = $('fusszeile');
+      const fussHoehe = () => document.documentElement.style.setProperty('--fuss-h', fuss.offsetHeight + 'px');
+      fussHoehe();
+      window.addEventListener('resize', fussHoehe);
+      if (window.ResizeObserver) new ResizeObserver(fussHoehe).observe(fuss);
+    }
+    // Kartenbild (CARTO Voyager) nur mit Schlüssel aus einstellungen.js, sonst gäbe es Wasserzeichen
+    const schluessel = (window.KARTEN_SCHLUESSEL || '').trim();
+    if (schluessel) {
+      L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=' + encodeURIComponent(schluessel), {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>',
+      }).addTo(map);
+    } else {
+      // Ohne Schlüssel: freie Karten. Erst Esri, falls das nicht lädt automatisch OpenStreetMap.
+      const KARTEN = [
+        ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', 'Karte © Esri und Mitwirkende'],
+        ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'],
+      ];
+      let kartenNr = 0, kartenLayer = null;
+      const karteSetzen = () => {
+        if (kartenLayer) kartenLayer.remove();
+        let fehler = 0;
+        kartenLayer = L.tileLayer(KARTEN[kartenNr][0], { maxZoom: 19, attribution: KARTEN[kartenNr][1] }).addTo(map);
+        kartenLayer.on('tileerror', () => { if (++fehler === 4 && kartenNr < KARTEN.length - 1) { kartenNr++; karteSetzen(); } });
+      };
+      karteSetzen();
+    }
+
+    // Berlin-Grenze orange + Außenbereich abgedunkelt
+    {
+      const f = window.BERLIN_GRENZE.features[0], g = f.geometry;
+      const rings = g.type === 'MultiPolygon' ? g.coordinates.map(p => p[0]) : [g.coordinates[0]];
+      L.geoJSON(f, { style: { color: '#c2410c', weight: 3, opacity: .8, fill: false }, interactive: false }).addTo(map);
+      const world = [[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]];
+      L.geoJSON({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [world, ...rings] } },
+        { style: { stroke: false, fillColor: '#1a0f08', fillOpacity: .35 }, interactive: false }).addTo(map);
+    }
+
+    // ===== Regeln: gegessen, verifiziert, unsicher (alles nur beim Anzeigen berechnet) =====
+    const gegessen = l => abgehakt.has(l.id);
+    // verifiziert = besucht ODER Preise geprüft ODER selbst bewertet ODER von dir als gegessen abgehakt
+    const verifiziert = l => gegessen(l) || l.qa_status === 'besucht' || l.preis_verifiziert === true || l.laden_bewertung != null;
+    // unsicher = OSM-Laden "ungeprueft" oder "veraltet". Wer dort gegessen hat, weiß es besser: dann nicht mehr unsicher.
+    const unsicher = l => (l.vertrauen === 'ungeprueft' || l.vertrauen === 'veraltet') && !gegessen(l);
+    // vollständig = Name, Adresse, Öffnungszeiten und ein Preis, der in der Liste rechts steht
+    // (geprüfter normaler Döner oder Online-Preis höchstens 12 Monate alt). Nur Anzeige.
+    const hatPreis = l => listenPreis(l) != null;
+    function fehlt(l) {
+      const f = [];
+      if (!(l.name || '').trim()) f.push('Name');
+      if (!(l.adresse || '').trim()) f.push('Adresse');
+      if (!(l.oeffnungszeiten || '').trim()) f.push('Öffnungszeiten');
+      if (!hatPreis(l)) f.push('Preis');
+      return f;
+    }
+    const vollstaendig = l => fehlt(l).length === 0;
+
+    // ===== Neu & Aktionen: richten sich nach dem festen Schnappschuss-Datum in den Daten, nicht nach heute =====
+    const SCHNAPPSCHUSS = (window.DOENER_DATEN || {}).schnappschuss_datum || '';
+    const tageVor = (datum, tage) => { const d = new Date(datum + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - tage); return d.toISOString().slice(0, 10); };
+    const GRENZE_90 = SCHNAPPSCHUSS ? tageVor(SCHNAPPSCHUSS, 90) : '';
+    // neu = eröffnet höchstens 90 Tage vor dem Schnappschuss
+    const istNeu = l => !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
+    // Aktion = bis-Datum höchstens 90 Tage vor dem Schnappschuss
+    const hatAktion = l => !!(SCHNAPPSCHUSS && l.aktion && l.aktion.bis && l.aktion.bis >= GRENZE_90);
+    const datumDeutsch = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+
+    // ===== Nadel-Größe je Zoomstufe (alle Nadeln immer gleich groß) =====
+    // weit raus deutlich kleiner, ab Stadtteil-Ansicht (Zoom 14) normale Größe
+    function pinScale(z) { return z >= 14 ? 1 : z >= 13 ? 0.85 : z >= 12 ? 0.7 : z >= 11 ? 0.58 : 0.48; }
+
+    // ===== Nadel =====
+    // Der Farbverlauf "pin-farbe" steht einmal oben im <body>
+    // Dönerspieß nach Entwurf des Besitzers (genau so übernehmen, nicht verändern).
+    // Die untere Spitze (Punkt 0/106) sitzt genau auf der Koordinate.
+    const PIN_SVG = `<svg class="pin" viewBox="-20 18 40 88" xmlns="http://www.w3.org/2000/svg">
+  <line x1="0" y1="24" x2="0" y2="95" stroke="#444441" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-3 94 L0 106 L3 94 Z" fill="#444441"/>
+  <circle cx="0" cy="24" r="4" fill="#444441"/>
+  <path d="M-17 34 Q0 28 17 34 L11 88 Q0 93 -11 88 Z" fill="#D85A30" stroke="#712B13" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M-15 47 Q0 52 15 47 M-14 60 Q0 65 14 60 M-12 73 Q0 78 12 73" fill="none" stroke="#993C1D" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+    // Der Spieß selbst ist für alle Läden gleich
+    const SPIESS_ICON = L.divIcon({
+      html: `<div class="pin-box">${PIN_SVG}</div>`,
+      className: 'pin-wrap',
+      iconSize: [22, 48], iconAnchor: [11, 48], popupAnchor: [0, -44],
+    });
+    // Aufkleber eines Ladens als eigenes Icon (gleiche Größe und Spitze wie der Spieß), null = keine Aufkleber
+    function aufkleberIcon(l) {
+      // blauer Haken = gegessen (Vorrang), grüner Haken = verifiziert
+      const z = [];
+      if (gegessen(l)) z.push(['z-mine', '✓']); else if (verifiziert(l)) z.push(['z-ok', '✓']);
+      // Fragezeichen nur bei unsicheren Läden (die sind nur sichtbar, wenn "Auch ungeprüfte Läden zeigen" an ist)
+      if (unsicher(l)) z.push(['z-frage', '?']);
+      // N = neu eröffnet, € = Aktion (beides nach Schnappschuss-Datum)
+      if (istNeu(l)) z.push(['z-neu', 'N']);
+      if (hatAktion(l)) z.push(['z-aktion', '€']);
+      // Aufkleber untereinander, der erste oben. Bei vielen rücken sie enger zusammen,
+      // damit der letzte nie unter dem Spieß hängt (Nadel 48 px hoch, Aufkleber 16 px).
+      const abstand = z.length > 1 ? Math.min(17, (48 - 16) / (z.length - 1)) : 0;
+      if (!z.length) return null;
+      const aufkleber = z.map(([k, t], i) => `<span class="zeichen ${k}" style="top:${i * abstand}px">${t}</span>`).join('');
+      return L.divIcon({
+        html: `<div class="pin-box nur-aufkleber">${aufkleber}</div>`,
+        className: 'pin-wrap',
+        iconSize: [22, 48], iconAnchor: [11, 48],
+      });
+    }
+    // ===== Reihenfolge der Nadeln (zIndexOffset), von unten nach oben =====
+    // ohne Aufkleber < unsicher (?) < verifiziert < gegessen < Neu/Aktion < Laden mit offenem Popup.
+    // Die Stufen sind so groß, dass sie immer stärker sind als Leaflets eigene Sortierung nach Bildschirmhöhe.
+    const STUFE = 100000, GANZ_OBEN = 10 * STUFE;
+    const markerZ = l => STUFE * (istNeu(l) || hatAktion(l) ? 4 : gegessen(l) ? 3 : verifiziert(l) ? 2 : unsicher(l) ? 1 : 0);
+    const zFuer = e => e.m.isPopupOpen() ? GANZ_OBEN : markerZ(e.l);
+    // Spieß und Aufkleber eines Ladens (neu) setzen
+    function nadelSetzen(e) {
+      const z = zFuer(e), icon = aufkleberIcon(e.l);
+      e.m.setZIndexOffset(z);
+      if (!icon) { if (e.a) { e.a.remove(); e.a = null; } return; }
+      if (e.a) e.a.setIcon(icon).setZIndexOffset(z);
+      else {
+        e.a = L.marker([e.l.lat, e.l.lng], { icon, pane: 'aufkleber', zIndexOffset: z, keyboard: false })
+          .on('click', () => e.m.openPopup());
+      }
+      if (map.hasLayer(e.m)) e.a.addTo(map);
+    }
+
+    // ===== Öffnungszeiten auf Deutsch (nur Anzeige, Daten bleiben wie sie sind) =====
+    // OpenStreetMap schreibt z. B. "Mo-Su 11:00-23:00; PH off" → "Mo–So 11:00–23:00; Feiertage geschlossen"
+    const TAGE = { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', SH: 'Schulferien' };
+    function zeitenDeutsch(t) {
+      if (/^\s*24\/7\s*$/.test(t)) return 'durchgehend geöffnet';
+      return t
+        .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g, m => TAGE[m])
+        .replace(/\b(off|closed)\b/gi, 'geschlossen')
+        .replace(/24\/7/g, 'durchgehend geöffnet')
+        .replace(/(\d)-(\d)/g, '$1–$2')                       // 11:00-23:00 → 11:00–23:00
+        .replace(/\b(Mo|Di|Mi|Do|Fr|Sa|So)-(Mo|Di|Mi|Do|Fr|Sa|So)\b/g, '$1–$2')
+        .replace(/,(?=\S)/g, ', ');
+    }
+
+    // ===== Popup: Name, Note, Adresse, Bezirk, Fleisch-Art, Preise, Öffnungszeiten, zwei Knöpfe =====
+    const KAT_NAMEN = { klassisch: 'Klassisch', chicken: 'Chicken', steak: 'Steak', vegan: 'Vegan' };
+    // "Online-Preis, ungeprüft · Juni 2026" bzw. "Preis laut Reddit, ungeprüft · ca. 2025"
+    function onlineHinweis(p) {
+      const art = p.quelle === 'reddit' ? 'Preis laut Reddit, ungeprüft' : 'Online-Preis, ungeprüft';
+      const wann = p.stand_ungefaehr ? 'ca. ' + (p.stand || '').slice(0, 4) : monatJahr(p.stand);
+      return esc(art + (wann ? ' · ' + wann : '') + (p.preisart === 'Lieferdienst' ? ' · Lieferpreis' : ''));
+    }
+    // "Aktion am 15.11.2026 (vorbei): Text" bzw. "Aktion vom 31.08. bis 02.09.2026 (vorbei): Text"
+    function aktionZeile(a) {
+      const heute = new Date().toISOString().slice(0, 10);
+      const wann = a.von === a.bis ? 'am ' + datumDeutsch(a.bis)
+        : 'vom ' + (a.von.slice(0, 4) === a.bis.slice(0, 4) ? datumDeutsch(a.von).slice(0, 6) : datumDeutsch(a.von)) + ' bis ' + datumDeutsch(a.bis);
+      return `<div class="p-aktion">Aktion ${wann}${a.bis < heute ? ' (vorbei)' : ''}: <b>${esc(a.text)}</b></div>`;
+    }
+    function buildPopup(l) {
+      const done = gegessen(l);
+      const q = l.adresse ? encodeURIComponent(l.name + ' ' + l.adresse) : l.lat + ',' + l.lng;
+      const preise = (l.produkte || []).filter(p => p.typ && p.preis_eur != null).slice(0, 5)
+        .map(p => `<div class="p-preis"><span>${esc(p.typ)}</span><b>${euro(p.preis_eur)}</b></div>`).join('');
+      // Online-Preise: unter den geprüften, klar als ungeprüft gekennzeichnet. Nie bei geprüften Läden.
+      const online = l.preis_verifiziert ? '' : (l.online_preise || []).filter(p => p.typ && p.preis_eur != null).slice(0, 5)
+        .map(p => `<div class="p-preis p-online"><span>${esc(p.typ)}<small>${onlineHinweis(p)}</small></span><b>${euro(p.preis_eur)}</b></div>`).join('');
+      const zeitenTitel = l.oeffnungszeiten_art === 'Lieferzeiten' ? 'Lieferzeiten' : 'Öffnungszeiten';
+      const kat = l.kategorie && KAT_NAMEN[l.kategorie] ? (l.kategorie_vermutet ? 'vermutlich ' : '') + KAT_NAMEN[l.kategorie] : '';
+      const bezirk = esc(l.bezirk) + (userPos ? ' · ' + fmtDist(dist(userPos, l)) : '');
+      return `
+        <div class="p-name">${esc(l.name)}</div>
+        ${istNeu(l) ? `<div class="p-neu">Neu seit ${l.eroeffnet_ungefaehr ? 'ca. ' : ''}${esc(monatJahr(l.eroeffnet))}</div>` : ''}
+        ${hatAktion(l) ? aktionZeile(l.aktion) : ''}
+        ${l.laden_bewertung != null ? `<div class="p-note">Note ${esc(l.laden_bewertung)}/10</div>` : ''}
+        ${l.adresse ? `<div class="p-zeile"><a class="p-addr" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(l.adresse)}</a></div>` : ''}
+        <div class="p-zeile">${bezirk}${kat ? ' · ' + esc(kat) : ''}</div>
+        ${preise || online ? `<div class="p-abschnitt">${preise}${online}</div>` : ''}
+        ${l.oeffnungszeiten ? `<div class="p-abschnitt p-zeile"><span class="p-titel">${zeitenTitel}</span>${esc(zeitenDeutsch(l.oeffnungszeiten))}</div>` : ''}
+        <div class="p-knoepfe">
+          <button class="p-knopf${done ? ' gegessen' : ''}" data-toggle="${esc(l.id)}" onclick="doenerToggle(this)" aria-pressed="${done}">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gegessen</button>
+          <a class="p-knopf" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></svg>Route</a>
+        </div>
+        ${fehlt(l).length ? `<div class="p-fehlt">Fehlt noch: ${fehlt(l).join(', ')}</div>` : ''}`;
+    }
+
+    // ===== Zustand =====
+    let laeden = [], eintraege = [], userPos = null, meMarker = null;
+    // Kasten unten rechts: genau eine Ansicht ist aktiv. [Schlüssel, Name, Test]
+    const ANSICHTEN = [
+      ['alle', 'Alle Läden', () => true],
+      // "Mit Preis" = genau die Läden, bei denen in der Liste rechts ein Preis steht
+      ['preis', 'Mit Preis', hatPreis],
+      ['vollstaendig', 'Vollständig', vollstaendig],
+      ['verifiziert', 'Verifiziert', verifiziert],
+      ['gegessen', 'Gegessen', gegessen],
+      ['neu', 'Neu & Aktionen', l => istNeu(l) || hatAktion(l)],
+    ];
+    const filter = { q: '', bezirke: new Set(), kats: new Set(), unsichereZeigen: false, nurUnvollstaendig: false, ansicht: 'alle' };
+    let sortierung = 'preis';   // Liste: 'preis', 'name' oder 'entfernung' 
+
+    // ===== Suche: Groß-/Kleinschreibung, Leerzeichen, Bindestriche und Satzzeichen egal =====
+    // Zwei Schreibweisen, damit "doener" und "doner" beide "Döner" finden, und "Dönerbox" auch "Döner Box".
+    const ohneZeichen = t => t.replace(/[^a-z0-9]/g, '');
+    const normA = t => ohneZeichen(t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+    const normB = t => ohneZeichen(t.toLowerCase().replace(/ß/g, 'ss').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+    const suchCache = new Map();
+    function suchTreffer(l, q) {
+      let t = suchCache.get(l);
+      if (!t) {
+        // jedes Feld einzeln, damit kein Treffer über die Grenze zwischen zwei Feldern entsteht
+        const felder = [l.name, l.bezirk, l.adresse, ...(l.produkte || []).map(p => p.typ)].filter(Boolean);
+        t = { a: felder.map(normA), b: felder.map(normB) };
+        suchCache.set(l, t);
+      }
+      const qa = normA(q), qb = normB(q);
+      if (!qa && !qb) return true;
+      return (qa && t.a.some(x => x.includes(qa))) || (qb && t.b.some(x => x.includes(qb)));
+    }
+
+    // passt(l) prüft alle Filter. Mit "ohne" lässt sich ein Teil weglassen (für Zählungen und Hinweise).
+    function passt(l, ohne = {}) {
+      const f = filter;
+      if (!ohne.unsicher && !f.unsichereZeigen && unsicher(l)) return false;
+      if (f.q && !suchTreffer(l, f.q)) return false;
+      if (f.bezirke.size && !f.bezirke.has(l.bezirk)) return false;
+      if (f.kats.size && !(l.kategorie && f.kats.has(l.kategorie))) return false;
+      if (f.nurUnvollstaendig && vollstaendig(l)) return false;
+      if (!ohne.ansicht) {
+        const a = ANSICHTEN.find(x => x[0] === f.ansicht);
+        if (a && !a[2](l)) return false;
+      }
+      return true;
+    }
+    // Der Punkt am Filter-Knopf zeigt: im Filter-Blatt ist etwas anders als normal eingestellt
+    const filterAktiv = () => filter.bezirke.size || filter.kats.size || filter.unsichereZeigen || filter.nurUnvollstaendig;
+
+    function aktualisieren(zoomen = true) {
+      const sichtbar = [];
+      eintraege.forEach(e => {
+        if (passt(e.l)) { e.m.addTo(map); sichtbar.push(e); } else e.m.remove();
+      });
+      const total = laeden.length, aus = total - sichtbar.length;
+      $('zaehler').textContent = aus ? `${sichtbar.length} sichtbar · ${aus} ausgeblendet` : `${total} Läden`;
+      $('suche-weg').hidden = !filter.q;
+      $('filter-punkt').hidden = !filterAktiv();
+      legendeAktualisieren();
+      if (zoomen && sichtbar.length) {
+        if (sichtbar.length === 1) { map.setView([sichtbar[0].l.lat, sichtbar[0].l.lng], 16); setTimeout(() => sichtbar[0].m.openPopup(), 300); }
+        else map.fitBounds(L.featureGroup(sichtbar.map(e => e.m)).getBounds(), { padding: [50, 50], maxZoom: 15 });
+      }
+      if (zoomen && !sichtbar.length) {
+        const ohneAnsicht = filter.ansicht !== 'alle' ? laeden.filter(l => passt(l, { ansicht: true })).length : 0;
+        const versteckt = !filter.unsichereZeigen ? laeden.filter(l => unsicher(l) && passt(l, { unsicher: true })).length : 0;
+        const ansName = (ANSICHTEN.find(x => x[0] === filter.ansicht) || [])[1];
+        meldung(ohneAnsicht ? `Keine Treffer unter „${ansName}“. Unten rechts „Alle Läden“ wählen.`
+          : versteckt ? `${versteckt === 1 ? '1 ungeprüfter Laden passt' : versteckt + ' ungeprüfte Läden passen'}. Im Filter „Auch ungeprüfte Läden zeigen“ einschalten.`
+          : 'Keine Läden für diese Auswahl.');
+      }
+      if ($('liste-blatt').classList.contains('offen')) renderListe();
+    }
+
+    function toggleAbgehakt(id) {
+      const l = laeden.find(x => x.id === id); if (!l) return;
+      if (abgehakt.has(id)) { abgehakt.delete(id); meldung(`${l.name} wieder offen`); }
+      else { abgehakt.add(id); meldung(`${l.name} als gegessen markiert (${abgehakt.size} insgesamt)`); }
+      saveAbgehakt();
+      const e = eintraege.find(x => x.l.id === id);
+      const warOffen = e.m.isPopupOpen();
+      nadelSetzen(e);
+      e.m.setPopupContent(buildPopup(l));
+      aktualisieren(false);
+      // Icon-Wechsel schließt das Popup, also wieder öffnen (außer der Laden ist jetzt weggefiltert)
+      if (warOffen && passt(l)) setTimeout(() => e.m.openPopup(), 0);
+    }
+    // Klick auf "Gegessen" im Popup (Leaflet schluckt Klicks im Popup, daher direkter Aufruf)
+    window.doenerToggle = btn => toggleAbgehakt(btn.dataset.toggle);
+
+    // ===== Kasten unten rechts: bestimmt, welche Läden gezeigt werden =====
+    let legendeBox = null;
+    function legendeAktualisieren() {
+      if (!legendeBox) return;
+      // Zahlen richten sich nach Suche, Bezirk, Fleisch-Art und Schaltern
+      const basis = laeden.filter(l => passt(l, { ansicht: true }));
+      ANSICHTEN.forEach(([key, , test]) => {
+        const b = legendeBox.querySelector(`[data-ansicht="${key}"]`);
+        b.querySelector('.anz').textContent = basis.filter(test).length;
+        const an = filter.ansicht === key;
+        b.classList.toggle('aktiv', an); b.setAttribute('aria-pressed', String(an));
+      });
+      legendeBox.querySelector('.z-unsicher').hidden = !filter.unsichereZeigen;
+    }
+    const Legende = L.Control.extend({
+      options: { position: 'bottomright' },
+      onAdd() {
+        const box = L.DomUtil.create('div', 'legende');
+        box.innerHTML = `
+          <div class="leg-kopf"><button type="button" class="leg-zu" aria-label="Kasten einklappen"></button></div>
+          ${ANSICHTEN.map(([key, name]) => `<button type="button" class="leg-eintrag" data-ansicht="${key}" aria-pressed="false">${key === 'neu' ? '<span class="zeichen z-neu">N</span><span class="zeichen z-aktion">€</span>' : ''}${name}<span class="anz">0</span></button>`).join('')}
+          <div class="leg-zeichen">
+            <span class="z"><span class="zeichen z-ok">✓</span>verifiziert</span>
+            <span class="z"><span class="zeichen z-mine">✓</span>gegessen</span>
+            <span class="z z-unsicher" hidden><span class="zeichen z-frage">?</span>unsicher</span>
+          </div>`;
+        box.querySelectorAll('[data-ansicht]').forEach(b => b.addEventListener('click', () => {
+          filter.ansicht = b.dataset.ansicht;   // immer genau eine Zeile aktiv
+          aktualisieren();
+        }));
+        // Einklappen: dann bleibt nur die aktive Zeile stehen (wird auf diesem Gerät gemerkt)
+        const zuKnopf = box.querySelector('.leg-zu');
+        const PFEIL_ZU = '<svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 15l6-6 6 6"/></svg>';
+        const PFEIL_AUF = '<svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg>';
+        const setze = zu => { box.classList.toggle('zu', zu); zuKnopf.innerHTML = zu ? PFEIL_ZU : PFEIL_AUF; zuKnopf.setAttribute('aria-label', zu ? 'Kasten ausklappen' : 'Kasten einklappen'); };
+        let zu = false; try { zu = localStorage.getItem('doener-legende-zu') === '1'; } catch (e) {}
+        setze(zu);
+        zuKnopf.addEventListener('click', () => { zu = !zu; setze(zu); try { localStorage.setItem('doener-legende-zu', zu ? '1' : '0'); } catch (e) {} });
+        L.DomEvent.disableClickPropagation(box);
+        L.DomEvent.disableScrollPropagation(box);
+        legendeBox = box;
+        return box;
+      },
+    });
+
+    // ===== Liste: zeigt immer genau die Läden auf der Karte und sortiert sie nur =====
+    function preisHtml(p) {
+      if (!p) return '';
+      return p.geprueft ? euro(p.preis) : `<span class="preis-ungeprueft">${euro(p.preis)}<small>${p.zusatz}</small></span>`;
+    }
+    function zeile(l) {
+      const unter = esc(l.bezirk) + (userPos ? ' · ' + fmtDist(dist(userPos, l)) : '');
+      const preis = preisHtml(listenPreis(l));
+      return `<div class="zeile" data-id="${esc(l.id)}" role="button" tabindex="0">
+        <div class="zeile-haupt"><div class="zeile-name">${esc(l.name)}</div><div class="zeile-unter">${unter}</div></div>
+        ${preis ? `<div class="zeile-rechts">${preis}</div>` : ''}
+      </div>`;
+    }
+    const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
+    function renderListe() {
+      if (sortierung === 'entfernung' && !userPos) sortierung = 'preis';
+      $('sort-entfernung').hidden = !userPos;   // Entfernung nur, wenn der Standort bekannt ist
+      document.querySelectorAll('[data-sort]').forEach(b => {
+        const an = b.dataset.sort === sortierung;
+        b.classList.toggle('an', an); b.setAttribute('aria-pressed', String(an));
+      });
+      const sichtbar = laeden.filter(l => passt(l));
+      $('liste-titel').textContent = sichtbar.length === 1 ? '1 Laden' : `${sichtbar.length} Läden`;
+      let sortiert;
+      if (sortierung === 'name') sortiert = [...sichtbar].sort(nachName);
+      else if (sortierung === 'entfernung') sortiert = [...sichtbar].sort((a, b) => dist(userPos, a) - dist(userPos, b));
+      else {
+        // Preis: geprüfte und ungeprüfte gemeinsam nach Höhe, Läden ohne Preis am Ende (nach Name)
+        const pr = new Map(sichtbar.map(l => [l, listenPreis(l)]));
+        sortiert = [...sichtbar].sort((a, b) => {
+          const pa = pr.get(a), pb = pr.get(b);
+          if (pa && pb) return pa.preis - pb.preis || nachName(a, b);
+          if (pa) return -1;
+          if (pb) return 1;
+          return nachName(a, b);
+        });
+      }
+      const hinweis = '<div class="hinweis">Preis = günstigster normaler Döner im Brot. Grau = ungeprüft (online, Lieferdienst oder Reddit, höchstens 12 Monate alt).</div>';
+      $('liste-inhalt').innerHTML = sichtbar.length ? hinweis + sortiert.map(zeile).join('') : '<div class="leer">Keine Läden für diese Auswahl.</div>';
+    }
+
+    // Tipp auf eine Zeile: Liste zu, zur Nadel springen, Popup öffnen
+    function zurNadel(id) {
+      const e = eintraege.find(x => x.l.id === id); if (!e) return;
+      schliessen('liste');
+      e.m.addTo(map);
+      setTimeout(() => { map.setView([e.l.lat, e.l.lng], 16); setTimeout(() => e.m.openPopup(), 350); }, 250);
+    }
+    $('liste-inhalt').addEventListener('click', ev => {
+      const row = ev.target.closest('.zeile'); if (row) zurNadel(row.dataset.id);
+    });
+    $('liste-inhalt').addEventListener('keydown', ev => {
+      const row = ev.target.closest('.zeile');
+      if (row && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); zurNadel(row.dataset.id); }
+    });
+    document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
+      sortierung = b.dataset.sort; renderListe(); $('liste-inhalt').scrollTop = 0;
+    }));
+
+    // ===== Blätter öffnen/schließen =====
+    function oeffnen(name) { $(name + '-blatt').classList.add('offen'); $(name + '-abdunkeln').classList.add('offen'); }
+    function schliessen(name) { $(name + '-blatt').classList.remove('offen'); $(name + '-abdunkeln').classList.remove('offen'); }
+    $('btn-liste').addEventListener('click', () => { renderListe(); oeffnen('liste'); $('liste-inhalt').scrollTop = 0; });
+    $('btn-filter').addEventListener('click', () => oeffnen('filter'));
+    $('liste-abdunkeln').addEventListener('click', () => schliessen('liste'));
+    $('filter-abdunkeln').addEventListener('click', () => schliessen('filter'));
+    document.querySelectorAll('[data-zu]').forEach(b => b.addEventListener('click', () => schliessen(b.dataset.zu)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { schliessen('liste'); schliessen('filter'); } });
+
+    // ===== Suche =====
+    $('suche').addEventListener('input', e => { filter.q = e.target.value.trim().toLowerCase(); aktualisieren(); });
+    $('suche-weg').addEventListener('click', () => { $('suche').value = ''; filter.q = ''; aktualisieren(); $('suche').focus(); });
+
+    // ===== Filter-Blatt: Bezirk, Fleisch-Art, Schalter für ungeprüfte und unvollständige Läden =====
+    function filterUI() {
+      document.querySelectorAll('[data-bezirk]').forEach(c => c.classList.toggle('an', filter.bezirke.has(c.dataset.bezirk)));
+      document.querySelectorAll('[data-kat]').forEach(c => c.classList.toggle('an', filter.kats.has(c.dataset.kat)));
+      $('f-unsicher').checked = filter.unsichereZeigen;
+      $('f-unvollstaendig').checked = filter.nurUnvollstaendig;
+    }
+    $('f-bezirke').addEventListener('click', e => {
+      const c = e.target.closest('[data-bezirk]'); if (!c) return;
+      const b = c.dataset.bezirk; filter.bezirke.has(b) ? filter.bezirke.delete(b) : filter.bezirke.add(b);
+      filterUI(); aktualisieren();
+    });
+    $('f-kat').addEventListener('click', e => {
+      const c = e.target.closest('[data-kat]'); if (!c) return;
+      const k = c.dataset.kat; filter.kats.has(k) ? filter.kats.delete(k) : filter.kats.add(k);
+      filterUI(); aktualisieren();
+    });
+    $('f-unsicher').addEventListener('change', e => {
+      filter.unsichereZeigen = e.target.checked;
+      filterUI(); aktualisieren(false);
+    });
+    $('f-unvollstaendig').addEventListener('change', e => {
+      filter.nurUnvollstaendig = e.target.checked;
+      filterUI(); aktualisieren(false);
+    });
+    $('f-zurueck').addEventListener('click', () => {
+      filter.bezirke.clear(); filter.kats.clear(); filter.unsichereZeigen = false; filter.nurUnvollstaendig = false;
+      filterUI(); aktualisieren();
+    });
+
+    // ===== In der Nähe (Standort) =====
+    $('btn-naehe').addEventListener('click', () => {
+      if (!navigator.geolocation) { meldung('Dein Browser kann keinen Standort.'); return; }
+      meldung('Suche deinen Standort …');
+      navigator.geolocation.getCurrentPosition(pos => {
+        userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        const icon = L.divIcon({ html: '<div class="me-dot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] });
+        if (meMarker) meMarker.setLatLng(userPos); else meMarker = L.marker(userPos, { icon, zIndexOffset: 5 * STUFE }).addTo(map);
+        $('btn-naehe').classList.add('an');
+        const naechste = laeden.filter(l => passt(l)).sort((a, b) => dist(userPos, a) - dist(userPos, b)).slice(0, 5);
+        if (naechste.length) map.fitBounds(L.latLngBounds([userPos, ...naechste.map(l => [l.lat, l.lng])]), { padding: [60, 60], maxZoom: 16 });
+        eintraege.forEach(e => e.m.setPopupContent(buildPopup(e.l)));
+        if ($('liste-blatt').classList.contains('offen')) renderListe();
+        if (naechste[0]) meldung(`Nächster Döner: ${naechste[0].name}, ${fmtDist(dist(userPos, naechste[0]))}`);
+      }, () => meldung('Standort nicht freigegeben. In den Einstellungen erlauben.'), { enableHighAccuracy: true, timeout: 10000 });
+    });
+
+    // ===== Daten laden =====
+    {
+      const data = window.DOENER_DATEN || {};
+      laeden = (data.laeden || []).filter(l => l.lat != null && l.lng != null);
+      // Popups sollen nicht unter der Kopfzeile verschwinden
+      const kopfHoehe = document.querySelector('.kopf').offsetHeight - 14;
+      eintraege = laeden.map(l => ({
+        l,
+        m: L.marker([l.lat, l.lng], { icon: SPIESS_ICON, zIndexOffset: markerZ(l) })
+             .bindPopup(buildPopup(l), { maxWidth: 320, autoPanPaddingTopLeft: [10, kopfHoehe], autoPanPaddingBottomRight: [10, 70] }),
+        a: null, // Aufkleber (eigener Marker in der Ebene "aufkleber")
+      }));
+      eintraege.forEach(e => {
+        nadelSetzen(e);
+        // Aufkleber erscheinen und verschwinden zusammen mit ihrem Spieß
+        e.m.on('add', () => { if (e.a) e.a.addTo(map); });
+        e.m.on('remove', () => { if (e.a) e.a.remove(); });
+        // Angetippter Laden mit offenem Popup liegt über allen anderen
+        e.m.on('popupopen popupclose', () => {
+          const z = zFuer(e);
+          e.m.setZIndexOffset(z); if (e.a) e.a.setZIndexOffset(z);
+        });
+      });
+
+      // Alle Nadeln wachsen und schrumpfen gemeinsam mit der Zoomstufe
+      const nadelGroesse = () => map.getContainer().style.setProperty('--pin-scale', pinScale(map.getZoom()));
+      map.on('zoomend', nadelGroesse);
+      nadelGroesse();
+
+      new Legende().addTo(map);
+
+      const bezirke = [...new Set(laeden.map(l => l.bezirk))].sort();
+      $('f-bezirke').innerHTML = bezirke.map(b => `<button class="chip" data-bezirk="${esc(b)}">${esc(b)} <small>${laeden.filter(l => l.bezirk === b).length}</small></button>`).join('');
+      const nKat = laeden.filter(l => l.kategorie).length;
+      $('f-kat-hinweis').textContent = `Die Fleisch-Art kennen wir bei ${nKat} von ${laeden.length} Läden. Oft ist sie nur aus dem Namen geschätzt, im Popup steht dann „vermutlich“.`;
+      const nUnsicher = laeden.filter(l => l.vertrauen === 'ungeprueft' || l.vertrauen === 'veraltet').length;
+      $('f-unsicher-text').textContent = `Auch ungeprüfte Läden zeigen (${nUnsicher})`;
+
+      filterUI();
+      aktualisieren();
+      $('laden').classList.add('weg');
+    }
+  }
+  </script>
+</body>
+</html>
