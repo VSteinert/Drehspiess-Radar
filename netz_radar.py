@@ -42,6 +42,7 @@ KOPF = {"User-Agent": "Drehspiess-Radar/1.0 (privates Lernprojekt; +https://vste
 
 OSM_ABSTAND_STUNDEN = 6        # OpenStreetMap nicht öfter fragen
 NEU_TAGE = 120                 # so lange bleibt ein neu entdeckter Laden in der Liste
+TEXT_TAGE = 30                 # so lange wird der Text eines Beitrags aufgehoben (zum Auswerten), danach nur noch das Ergebnis
 BEITRAG_TAGE = 365             # so lange bleiben Beiträge (Preise älter als 12 Monate zeigt die Karte ohnehin nicht als aktuell)
 PREIS_MIN, PREIS_MAX = 3.0, 20.0
 KI_MODELLE = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
@@ -517,12 +518,21 @@ def beitraege_auswerten(zustand, laeden, funde, protokoll):
     for k in [k for k, b in bekannt.items() if b["datum"] < grenze]:
         del bekannt[k]
     erwaehnungen = []
+    text_grenze = (jetzt() - timedelta(days=TEXT_TAGE)).date().isoformat()
+    ids = {l["id"] for l in laeden}
     for k, b in sorted(bekannt.items(), key=lambda kb: kb[1]["datum"], reverse=True):
         ki = b.get("ki")
         art, preise = (ki["art"], ki["preise"]) if ki else (b["art"], b["preise"])
-        laden = z.finden(b.get("text", ""), (ki or {}).get("laden", ""), (ki or {}).get("strasse", ""))
+        if "text" in b:
+            laden = z.finden(b["text"], (ki or {}).get("laden", ""), (ki or {}).get("strasse", ""))
+            laden_id = laden["id"] if laden else None
+            if b["datum"] < text_grenze:   # Text nur 30 Tage aufheben, danach bleibt nur das Ergebnis
+                b["laden_id"] = laden_id
+                del b["text"]
+        else:
+            laden_id = b.get("laden_id") if b.get("laden_id") in ids else None
         e = {"quelle": b["quelle"], "datum": b["datum"], "link": b["link"], "art": art, "preise": preise,
-             "laden_id": laden["id"] if laden else None, "ki": bool(ki)}
+             "laden_id": laden_id, "ki": bool(ki)}
         if ki and ki.get("satz") and art in ("aktion", "eroeffnung"):
             e["satz"] = ki["satz"]
         erwaehnungen.append(e)
