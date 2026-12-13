@@ -1,0 +1,28 @@
+name: Quellen-Test (vorübergehend)
+on:
+  push:
+    branches: [claude/project-thread-u1psda]
+    paths: [.github/workflows/quellen-test.yml]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quellen abfragen
+        run: |
+          probe() { echo "=== $1"; curl -s -m 40 -A "Drehspiess-Radar/1.0 (+https://vsteinert.github.io/Drehspiess-Radar/)" -o /tmp/out -w "HTTP %{http_code} %{size_download}B\n" "$1"; head -c 600 /tmp/out | tr '\n' ' '; echo; }
+          probe "https://api.bsky.app/xrpc/app.bsky.feed.searchposts?q=d%C3%B6ner%20berlin&limit=5&sort=latest"
+          probe "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=d%C3%B6ner%20berlin&limit=5"
+          probe "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=d%C3%B6ner&limit=5"
+          probe "https://berlin.social/api/v1/timelines/tag/d%C3%B6ner?limit=5"
+          probe "https://berlin.social/api/v1/timelines/tag/doener?limit=5"
+          probe "https://mastodon.social/api/v1/timelines/tag/d%C3%B6ner?limit=5"
+          probe "https://www.mydealz.de/rss/hot"
+          probe "https://www.mydealz.de/rss/search?q=d%C3%B6ner"
+          probe "https://www.mydealz.de/search/rss?q=d%C3%B6ner"
+          probe "https://www.mydealz.de/gruppe/doener"
+          probe "https://www.mydealz.de/rss/gruppe/doener"
+          probe "https://www.mydealz.de/rss/new"
+          echo "=== overpass"
+          curl -s -m 120 -A "Drehspiess-Radar/1.0" --data-urlencode 'data=[out:json][timeout:90];area["name"="Berlin"]["admin_level"="4"]->.b;nwr(area.b)["amenity"~"fast_food|restaurant"]["cuisine"~"kebab|doner|döner",i];out center meta;' https://overpass-api.de/api/interpreter -o /tmp/op -w "HTTP %{http_code} %{size_download}B\n"; python3 -c "import json;d=json.load(open('/tmp/op'));print(len(d['elements']), d['elements'][0])"
+          echo "=== workers ai ohne token (soll scheitern)"
+          echo ok
