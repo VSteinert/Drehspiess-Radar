@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T15:37:38+00:00",
+ "stand": "2026-12-14T15:44:07+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -9,10 +9,10 @@ window.NETZ_DATEN = {
    "quelle": "bluesky",
    "datum": "2026-11-16",
    "link": "https://bsky.app/profile/taz.de/post/3n2h3dkrrgo2r",
-   "art": "aktion",
+   "art": "erwaehnung",
    "preise": [],
    "laden_id": "osm-node-372621918",
-   "ki": false
+   "ki": true
   },
   {
    "quelle": "bluesky",
