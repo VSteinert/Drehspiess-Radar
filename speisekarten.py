@@ -11,6 +11,8 @@ Website (Feld website_url). Für jeden davon schaut das Radar höchstens alle 30
 
 Ergebnis: netz/speisekarten.json (was wann geprüft wurde) und ein Abschnitt "speisekarten" in
 netz-daten.js. Auf der Karte erscheint das als "Von der Laden-Website, ungeprüft" mit Datum.
+Ist die Website ein Bestellshop (Warenkorb, Lieferkosten), steht dazu "Bestellpreis", weil Preise an
+der Theke oft niedriger sind.
 
 Bewusst NICHT: Google Maps, Lieferando, Wolt, Instagram, Facebook und ähnliche Plattformen.
 Deren Regeln verbieten automatisches Auslesen. Gelesen werden nur die Websites der Läden selbst.
@@ -53,6 +55,8 @@ BILD_MODELLE = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/google/gemm
 DOENER = re.compile(r"d[öo]e?ner|kebab|kebap|d[üu]r[üu]m|yufka", re.I)
 PREIS = re.compile(r"\d{1,2}[,.]\d{2}\s*(?:€|eur)?|€\s*\d{1,2}[,.]\d{2}|\d{1,2}\s*€", re.I)
 KARTEN_LINK = re.compile(r"speise|men[uü]|karte|preis|essen|food|bestell|angebot|d[öo]e?ner", re.I)
+# Bestellshop statt Speisekarte: Preise können dort höher sein als an der Theke
+BESTELLSHOP = re.compile(r"warenkorb|mindestbestell|liefergeb|lieferkosten|online bestellen|jetzt bestellen|zur kasse", re.I)
 BILD_HINWEIS = re.compile(r"speise|men[uü]|karte|preis|price|tafel|board", re.I)
 
 
@@ -291,7 +295,7 @@ def laden_pruefen(l, protokoll):
         return {"ergebnis": "keine_preise", "gelesen": gelesen[:4]}
     preise = preise_lesen("\n\n".join(texte))   # bei Bildern läuft die Gegenprobe gegen die Abschrift
     return {"ergebnis": "preise" if preise else "keine_preise", "preise": preise, "url": quelle_url, "art": art,
-            "gelesen": gelesen[:4]}
+            "bestellshop": bool(BESTELLSHOP.search(h + " ".join(texte))), "gelesen": gelesen[:4]}
 
 
 # ---------------------------------------------------------------- Ablauf
@@ -321,7 +325,7 @@ def speisekarten(laeden, protokoll):
             alt = archiv.get(l["id"], {})
             # Preise bleiben mit ihrem Datum stehen, wenn die Seite diesmal nur nicht erreichbar war
             if e["ergebnis"] == "fehler" and alt.get("preise"):
-                e.update(preise=alt["preise"], url=alt.get("url"), stand=alt.get("stand"))
+                e.update(preise=alt["preise"], url=alt.get("url"), stand=alt.get("stand"), bestellshop=alt.get("bestellshop", False))
             elif e.get("preise"):
                 e["stand"] = heute.isoformat()
             archiv[l["id"]] = e
@@ -334,5 +338,6 @@ def speisekarten(laeden, protokoll):
     archiv = {k: v for k, v in archiv.items() if k in ids}
     ARCHIV.parent.mkdir(exist_ok=True)
     ARCHIV.write_text(json.dumps(archiv, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    return [{"laden_id": k, "typ": p["typ"], "preis_eur": p["preis_eur"], "stand": v["stand"], "link": v.get("url", "")}
+    return [{"laden_id": k, "typ": p["typ"], "preis_eur": p["preis_eur"], "stand": v["stand"], "link": v.get("url", ""),
+             **({"bestellshop": True} if v.get("bestellshop") else {})}
             for k, v in sorted(archiv.items()) if v.get("stand") for p in v.get("preise", [])]
