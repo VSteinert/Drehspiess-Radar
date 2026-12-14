@@ -4,3 +4,9 @@
 //   https://carto.com/basemaps/apikey/
 // und fügt ihn zwischen die beiden Anführungszeichen ein.
 window.KARTEN_SCHLUESSEL = '';
+
+// PREIS MELDEN (freiwillig)
+// Leer lassen = auf der Karte gibt es keinen Knopf "€ melden".
+// Sobald der Cloudflare-Worker läuft (siehe cloudflare/ANLEITUNG.md), steht hier seine Adresse,
+// z. B. 'https://drehspiess-melden.NAME.workers.dev'.
+window.MELDE_ADRESSE = '';

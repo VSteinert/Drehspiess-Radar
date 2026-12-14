@@ -155,6 +155,14 @@
     .p-preis b { font-weight: 600; color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .p-online span small { display: block; font-size: var(--s-klein); color: var(--text-2); }
     .p-online b { color: var(--text-2); }
+    .p-online a, .p-netz a { color: var(--text-2); }
+    .p-netz { font-size: var(--s-klein); color: var(--text-2); }
+    .p-netz b { color: var(--text); font-weight: 600; }
+    .p-melden { margin-top: var(--a3); padding-top: var(--a3); border-top: 1px solid var(--linie); display: grid; gap: var(--a2); font-size: var(--s-klein); color: var(--text-2); }
+    .p-melden[hidden] { display: none; }
+    .p-melden .reihe { display: flex; gap: var(--a2); }
+    .p-melden select, .p-melden input { flex: 1; min-width: 0; min-height: var(--knopf); border-radius: var(--r-klein); border: 1px solid var(--linie); background: var(--flaeche-2); color: var(--text); font-size: 16px; padding: 0 var(--a2); }
+    .p-melden .honig { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .p-titel { display: block; font-weight: 600; color: var(--text); margin-bottom: var(--a1); }
     .p-knoepfe { display: flex; gap: var(--a2); margin-top: var(--a4); }
     .p-knopf {
@@ -354,6 +362,7 @@
   <script src="leaflet/leaflet.js"></script>
   <script src="einstellungen.js"></script>
   <script src="doener-daten.js"></script>
+  <script src="netz-daten.js"></script>
   <script src="berlin-grenze.js"></script>
   <script>
   {
@@ -398,7 +407,7 @@
       if (g != null) return { preis: g, geprueft: true };
       const e = onlineEintrag(l);
       if (!e) return null;
-      return { preis: e.preis_eur, geprueft: false, zusatz: e.quelle === 'reddit' ? 'laut Reddit' : e.preisart === 'Lieferdienst' ? 'Lieferpreis' : 'ungeprüft' };
+      return { preis: e.preis_eur, geprueft: false, zusatz: e.quelle === 'besucher' ? 'gemeldet' : QUELLEN_NAMEN[e.quelle] ? 'laut ' + QUELLEN_NAMEN[e.quelle] : e.preisart === 'Lieferdienst' ? 'Lieferpreis' : 'ungeprüft' };
     }
     const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
     const monatJahr = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONATE[+m[2] - 1] + ' ' + m[1] : ''; };
@@ -422,7 +431,9 @@
     {
       const snap = (window.DOENER_DATEN || {}).schnappschuss_datum;
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(snap || '');
-      if (m) $('stand-text').textContent = ` · Stand ${m[3]}.${m[2]}.${m[1]} · Schnappschuss, keine Live-Suche`;
+      const netzStand = ((window.NETZ_DATEN || {}).stand || '').slice(0, 10);
+      if (m && netzStand) $('stand-text').textContent = ` · Läden: Stand ${m[3]}.${m[2]}.${m[1]} · Netz-Radar: ${netzStand.split('-').reverse().join('.')}`;
+      else if (m) $('stand-text').textContent = ` · Stand ${m[3]}.${m[2]}.${m[1]} · Schnappschuss, keine Live-Suche`;
       const fuss = $('fusszeile');
       const fussHoehe = () => document.documentElement.style.setProperty('--fuss-h', fuss.offsetHeight + 'px');
       fussHoehe();
@@ -486,9 +497,14 @@
     const tageVor = (datum, tage) => { const d = new Date(datum + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - tage); return d.toISOString().slice(0, 10); };
     const GRENZE_90 = SCHNAPPSCHUSS ? tageVor(SCHNAPPSCHUSS, 90) : '';
     // neu = eröffnet höchstens 90 Tage vor dem Schnappschuss
-    const istNeu = l => !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
+    // Netz-Radar (netz-daten.js) rechnet ab heute: neu entdeckt höchstens 90 Tage, Aktion/Eröffnung im Netz höchstens 30 Tage her
+    const HEUTE = new Date().toISOString().slice(0, 10);
+    const HEUTE_90 = tageVor(HEUTE, 90), HEUTE_30 = tageVor(HEUTE, 30);
+    const netzNeu = l => !!(l.netz_neu && l.netz_neu >= HEUTE_90);
+    const netzAktion = l => (l.netz_erwaehnungen || []).some(e => (e.art === 'aktion' || e.art === 'eroeffnung') && e.datum >= HEUTE_30);
+    const istNeu = l => netzNeu(l) || !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
     // Aktion = bis-Datum höchstens 90 Tage vor dem Schnappschuss
-    const hatAktion = l => !!(SCHNAPPSCHUSS && l.aktion && l.aktion.bis && l.aktion.bis >= GRENZE_90);
+    const hatAktion = l => netzAktion(l) || !!(SCHNAPPSCHUSS && l.aktion && l.aktion.bis && l.aktion.bis >= GRENZE_90);
     const datumDeutsch = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
 
     // ===== Nadel-Größe je Zoomstufe (alle Nadeln immer gleich groß) =====
@@ -569,10 +585,13 @@
     // ===== Popup: Name, Note, Adresse, Bezirk, Fleisch-Art, Preise, Öffnungszeiten, zwei Knöpfe =====
     const KAT_NAMEN = { klassisch: 'Klassisch', chicken: 'Chicken', steak: 'Steak', vegan: 'Vegan' };
     // "Online-Preis, ungeprüft · Juni 2026" bzw. "Preis laut Reddit, ungeprüft · ca. 2025"
+    const QUELLEN_NAMEN = { reddit: 'Reddit', bluesky: 'Bluesky', mastodon: 'Mastodon', mydealz: 'mydealz' };
     function onlineHinweis(p) {
-      const art = p.quelle === 'reddit' ? 'Preis laut Reddit, ungeprüft' : 'Online-Preis, ungeprüft';
+      const art = p.quelle === 'besucher' ? `Von Besuchern gemeldet (${p.anzahl === 1 ? '1 Meldung' : p.anzahl + ' Meldungen'}), ungeprüft`
+        : QUELLEN_NAMEN[p.quelle] ? `Preis laut ${QUELLEN_NAMEN[p.quelle]}, ungeprüft` : 'Online-Preis, ungeprüft';
       const wann = p.stand_ungefaehr ? 'ca. ' + (p.stand || '').slice(0, 4) : monatJahr(p.stand);
-      return esc(art + (wann ? ' · ' + wann : '') + (p.preisart === 'Lieferdienst' ? ' · Lieferpreis' : ''));
+      return esc(art + (wann ? ' · ' + wann : '') + (p.preisart === 'Lieferdienst' ? ' · Lieferpreis' : ''))
+        + (p.link ? ` · <a href="${esc(p.link)}" target="_blank" rel="noopener nofollow">Beitrag</a>` : '');
     }
     // "Aktion am 15.11.2026 (vorbei): Text" bzw. "Aktion vom 31.08. bis 02.09.2026 (vorbei): Text"
     function aktionZeile(a) {
@@ -580,6 +599,24 @@
       const wann = a.von === a.bis ? 'am ' + datumDeutsch(a.bis)
         : 'vom ' + (a.von.slice(0, 4) === a.bis.slice(0, 4) ? datumDeutsch(a.von).slice(0, 6) : datumDeutsch(a.von)) + ' bis ' + datumDeutsch(a.bis);
       return `<div class="p-aktion">Aktion ${wann}${a.bis < heute ? ' (vorbei)' : ''}: <b>${esc(a.text)}</b></div>`;
+    }
+    // "Im Netz: Eröffnungsaktion erwähnt · Bluesky, 12.12.2026 · Beitrag" (nur Erwähnungen ohne Preis, Preise stehen unten)
+    const NETZ_ART = { aktion: 'Aktion erwähnt', eroeffnung: 'Eröffnung erwähnt', erwaehnung: 'Erwähnt', preis: 'Preis genannt' };
+    function netzZeilen(l) {
+      return (l.netz_erwaehnungen || []).filter(e => !(e.preise || []).length && e.datum >= GRENZE_12_MONATE).slice(0, 2)
+        .map(e => `<div class="p-netz">Im Netz: <b>${esc(e.satz || NETZ_ART[e.art] || 'Erwähnt')}</b> · ${esc(QUELLEN_NAMEN[e.quelle] || e.quelle)}, ${datumDeutsch(e.datum)}${e.link ? ` · <a href="${esc(e.link)}" target="_blank" rel="noopener nofollow">Beitrag</a>` : ''}</div>`).join('');
+    }
+    // Preis melden: nur, wenn in einstellungen.js eine MELDE_ADRESSE (Cloudflare-Worker) steht
+    const MELDE_ADRESSE = (window.MELDE_ADRESSE || '').trim().replace(/\/$/, '');
+    function meldenHtml(l) {
+      if (!MELDE_ADRESSE) return '';
+      return `<div class="p-melden" hidden data-melden="${esc(l.id)}">
+          <span>Was kostet es hier? Anonym, ohne Anmeldung. Erscheint als „gemeldet, ungeprüft“.</span>
+          <div class="reihe"><select aria-label="Produkt"><option>Döner</option><option>Dürüm</option><option>Döner-Teller</option><option>Dönerbox</option></select>
+          <input type="text" inputmode="decimal" placeholder="z. B. 7,50" aria-label="Preis in Euro" maxlength="5"></div>
+          <input class="honig" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="p-knopf" type="button" onclick="doenerMeldenSenden(this)">Preis senden</button>
+        </div>`;
     }
     function buildPopup(l) {
       const done = gegessen(l);
@@ -594,8 +631,10 @@
       const bezirk = esc(l.bezirk) + (userPos ? ' · ' + fmtDist(dist(userPos, l)) : '');
       return `
         <div class="p-name">${esc(l.name)}</div>
-        ${istNeu(l) ? `<div class="p-neu">Neu seit ${l.eroeffnet_ungefaehr ? 'ca. ' : ''}${esc(monatJahr(l.eroeffnet))}</div>` : ''}
-        ${hatAktion(l) ? aktionZeile(l.aktion) : ''}
+        ${netzNeu(l) ? `<div class="p-neu">Neu entdeckt am ${datumDeutsch(l.netz_neu)}</div><div class="p-aktion">Automatisch in OpenStreetMap gefunden, noch nicht geprüft.</div>`
+          : istNeu(l) ? `<div class="p-neu">Neu seit ${l.eroeffnet_ungefaehr ? 'ca. ' : ''}${esc(monatJahr(l.eroeffnet))}</div>` : ''}
+        ${netzZeilen(l)}
+        ${hatAktion(l) && l.aktion ? aktionZeile(l.aktion) : ''}
         ${l.laden_bewertung != null ? `<div class="p-note">Note ${esc(l.laden_bewertung)}/10</div>` : ''}
         ${l.adresse ? `<div class="p-zeile"><a class="p-addr" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(l.adresse)}</a></div>` : ''}
         <div class="p-zeile">${bezirk}${kat ? ' · ' + esc(kat) : ''}</div>
@@ -606,7 +645,9 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gegessen</button>
           <a class="p-knopf" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></svg>Route</a>
+          ${MELDE_ADRESSE && !l.preis_verifiziert ? `<button class="p-knopf" type="button" onclick="doenerMeldenOeffnen(this)" aria-label="Preis melden">€ melden</button>` : ''}
         </div>
+        ${meldenHtml(l)}
         ${fehlt(l).length ? `<div class="p-fehlt">Fehlt noch: ${fehlt(l).join(', ')}</div>` : ''}`;
     }
 
@@ -784,7 +825,7 @@
           return nachName(a, b);
         });
       }
-      const hinweis = '<div class="hinweis">Preis = günstigster normaler Döner im Brot. Grau = ungeprüft (online, Lieferdienst oder Reddit, höchstens 12 Monate alt).</div>';
+      const hinweis = '<div class="hinweis">Preis = günstigster normaler Döner im Brot. Grau = ungeprüft (online, Lieferdienst, Reddit, Bluesky oder von Besuchern gemeldet, höchstens 12 Monate alt).</div>';
       $('liste-inhalt').innerHTML = sichtbar.length ? hinweis + sortiert.map(zeile).join('') : '<div class="leer">Keine Läden für diese Auswahl.</div>';
     }
 
@@ -867,10 +908,92 @@
       }, () => meldung('Standort nicht freigegeben. In den Einstellungen erlauben.'), { enableHighAccuracy: true, timeout: 10000 });
     });
 
+    // ===== Netz-Radar (netz-daten.js) und gemeldete Preise einmischen. doener-daten.js bleibt unverändert. =====
+    // Alles landet nur als zusätzliches, ungeprüftes Feld am Laden (netz_neu, netz_erwaehnungen, online_preise).
+    const NETZ = window.NETZ_DATEN || {};
+    function netzEinmischen() {
+      const nachId = new Map(laeden.map(l => [l.id, l]));
+      (NETZ.neu_entdeckt || []).forEach(n => {
+        const id = 'netz-' + n.osm_id.replace('/', '-');
+        if (nachId.has(id) || n.lat == null) return;
+        const l = { id, name: n.name, adresse: n.adresse || '', bezirk: n.bezirk || '', lat: n.lat, lng: n.lng, produkte: [],
+          oeffnungszeiten: n.oeffnungszeiten || '', quelle: 'netz-radar', osm_id: n.osm_id, netz_neu: n.gefunden_am };
+        laeden.push(l); nachId.set(id, l);
+      });
+      (NETZ.erwaehnungen || []).forEach(e => {
+        const l = nachId.get(e.laden_id); if (!l) return;
+        (l.netz_erwaehnungen = l.netz_erwaehnungen || []).push(e);
+        (e.preise || []).forEach(p => (l.online_preise = l.online_preise || []).push(
+          { typ: p.typ, preis_eur: p.preis_eur, quelle: e.quelle, stand: e.datum, preisart: 'Nutzerbeitrag', link: e.link, netz: true }));
+      });
+      meldungenSetzen(NETZ.meldungen || [], nachId);
+    }
+    // Gemeldete Preise: je Laden und Produkt der Median, ersetzt frühere Meldungs-Einträge desselben Ladens
+    function meldungenSetzen(liste, nachId) {
+      const betroffen = new Set();
+      liste.forEach(m => {
+        const l = nachId.get(m.laden_id); if (!l) return;
+        l.online_preise = (l.online_preise || []).filter(p => !(p.quelle === 'besucher' && p.typ === m.typ));
+        l.online_preise.push({ typ: m.typ, preis_eur: m.preis_eur, quelle: 'besucher', stand: m.stand, anzahl: m.anzahl, preisart: 'Besuchermeldung' });
+        betroffen.add(l);
+      });
+      return betroffen;
+    }
+    function zusammenfassen(meldungen) {
+      const grenze = tageVor(HEUTE, 365), gruppen = new Map();
+      meldungen.filter(m => (m.datum || '') >= grenze).forEach(m => {
+        const k = m.laden_id + '|' + m.typ; if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(m);
+      });
+      return [...gruppen.values()].map(ms => {
+        const w = ms.map(m => m.preis_eur).sort((a, b) => a - b), h = Math.floor(w.length / 2);
+        return { laden_id: ms[0].laden_id, typ: ms[0].typ, anzahl: ms.length, stand: ms.map(m => m.datum).sort().pop(),
+          preis_eur: Math.round((w.length % 2 ? w[h] : (w[h - 1] + w[h]) / 2) * 100) / 100 };
+      });
+    }
+    // Frische Meldungen direkt vom Worker (netz-daten.js wird nur stündlich erneuert)
+    function meldungenLive() {
+      if (!MELDE_ADRESSE || !window.fetch) return;
+      fetch(MELDE_ADRESSE + '/meldungen').then(r => r.ok ? r.json() : null).then(d => {
+        if (!d || !Array.isArray(d.meldungen)) return;
+        const nachId = new Map(laeden.map(l => [l.id, l]));
+        const betroffen = meldungenSetzen(zusammenfassen(d.meldungen), nachId);
+        eintraege.forEach(e => { if (betroffen.has(e.l)) e.m.setPopupContent(buildPopup(e.l)); });
+        if (betroffen.size) aktualisieren(false);
+      }).catch(() => {});
+    }
+    window.doenerMeldenOeffnen = btn => {
+      const box = btn.closest('.leaflet-popup-content').querySelector('[data-melden]');
+      if (!box) return;
+      box.hidden = !box.hidden; box.dataset.offenSeit = Date.now();
+      if (!box.hidden) box.querySelector('input').focus();
+    };
+    window.doenerMeldenSenden = btn => {
+      const box = btn.closest('[data-melden]'), id = box.dataset.melden;
+      const typ = box.querySelector('select').value;
+      const preis = parseFloat(box.querySelector('input').value.replace(',', '.').replace(/[^0-9.]/g, ''));
+      if (!(preis >= 3 && preis <= 20)) { meldung('Bitte einen Preis zwischen 3 und 20 Euro eingeben.'); return; }
+      const merkKey = 'doener-gemeldet-v1';
+      let gemeldet = {}; try { gemeldet = JSON.parse(localStorage.getItem(merkKey) || '{}'); } catch (e) {}
+      if (gemeldet[id + '|' + typ] && Date.now() - gemeldet[id + '|' + typ] < 864e5) { meldung('Diesen Preis hast du heute schon gemeldet. Danke!'); return; }
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      fetch(MELDE_ADRESSE + '/melden', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ laden_id: id, typ, preis_eur: Math.round(preis * 100) / 100,
+          website: box.querySelector('.honig').value, dauer_ms: Date.now() - (+box.dataset.offenSeit || Date.now()) }) })
+        .then(r => r.json().then(d => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => {
+          if (!ok) throw new Error(d && d.fehler || 'Fehler');
+          gemeldet[id + '|' + typ] = Date.now(); try { localStorage.setItem(merkKey, JSON.stringify(gemeldet)); } catch (e) {}
+          meldung('Danke! Dein Preis ist gespeichert und erscheint als „gemeldet, ungeprüft“.');
+          meldungenLive();
+        })
+        .catch(err => { meldung('Senden hat nicht geklappt: ' + err.message); btn.disabled = false; btn.textContent = 'Preis senden'; });
+    };
+
     // ===== Daten laden =====
     {
       const data = window.DOENER_DATEN || {};
       laeden = (data.laeden || []).filter(l => l.lat != null && l.lng != null);
+      netzEinmischen();
       // Popups sollen nicht unter der Kopfzeile verschwinden
       const kopfHoehe = document.querySelector('.kopf').offsetHeight - 14;
       eintraege = laeden.map(l => ({
@@ -897,6 +1020,7 @@
       nadelGroesse();
 
       new Legende().addTo(map);
+      meldungenLive();
 
       const bezirke = [...new Set(laeden.map(l => l.bezirk))].sort();
       $('f-bezirke').innerHTML = bezirke.map(b => `<button class="chip" data-bezirk="${esc(b)}">${esc(b)} <small>${laeden.filter(l => l.bezirk === b).length}</small></button>`).join('');

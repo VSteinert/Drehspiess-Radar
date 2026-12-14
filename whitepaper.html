@@ -17,7 +17,7 @@
     </div>
   </header>
 
-  <!-- Whitepaper. Zahlen aus doener-daten.js (Schnappschuss 27.11.2026) nachgezählt, Text im Dezember 2026 überarbeitet. -->
+  <!-- Whitepaper. Zahlen aus doener-daten.js (Schnappschuss 27.11.2026) nachgezählt, Text im Dezember 2026 überarbeitet. Netz-Radar-Zahlen: erster Lauf 13.12.2026 (netz/zustand.json). -->
   <main>
     <article>
       <h1>Drehspieß-Radar</h1>
@@ -26,7 +26,7 @@
 
       <h3>Kurz gesagt</h3>
       <p>Das Drehspieß-Radar zeigt rund 780 Berliner Dönerläden auf einer Karte, mit Preisen, Öffnungszeiten und Neueröffnungen. Gebaut habe ich sie ohne Programmierkenntnisse. Den Code hat ein KI-Assistent geschrieben. Ich habe entschieden, was gebaut wird, die Regeln für die Daten festgelegt und geprüft, ob alles stimmt.</p>
-      <p>Die Karte ist ein Schnappschuss vom 27.11.2026, keine Live-Suche.</p>
+      <p>Der Ladenbestand ist ein Schnappschuss vom 27.11.2026. Seit Dezember 2026 sucht zusätzlich ein Netz-Radar jede Stunde automatisch nach neuen Läden und nach Döner-Beiträgen aus Berlin.</p>
 
       <h3>Warum noch eine Dönerkarte?</h3>
       <p>Von der siebten bis zur zehnten Klasse hat ein Döner mit allem 3,50 Euro gekostet. Heute kostet er ungefähr das Doppelte. Gleichzeitig macht fast jede Woche irgendwo ein Laden neu auf und verkauft den Döner zum Start für einen Euro oder weniger. Davon erfährt man aber nur, wenn man lange genug durch Instagram und TikTok scrollt. Das wollte ich einfacher machen.</p>
@@ -38,6 +38,8 @@
       <h3>Woher die Daten kommen</h3>
       <p>Angefangen hat es im Mai 2026 mit 92 Läden aus eigenen Besuchen und der Sammlung eines Freundes. Nach einer langen Pause kamen im November rund 700 Läden aus OpenStreetMap dazu, einer freien Kartendatenbank. Danach habe ich aufgeräumt: 18 Läden sind wieder rausgeflogen, weil sie geschlossen hatten oder gar keinen Döner verkaufen.</p>
       <p>Preise im Netz zu finden war mühsam. Bei 151 Läden habe ich gezielt gesucht und nur 14 Preise gefunden, denen ich traue. Viel mehr brachte die Reddit-Community r/doener, in der Leute Fotos von ihrem Döner posten, mit Laden und Preis im Titel. Aus 157 Beiträgen wurden 65 eindeutige Preise. Die habe ich einmalig zusammengetragen und zugeordnet. Neueröffnungen und Eröffnungsangebote stammen von mydealz und aus der Berliner Lokalpresse.</p>
+      <p>Seit Dezember 2026 läuft das <strong>Netz-Radar</strong>. Es schaut alle sechs Stunden, ob in OpenStreetMap ein Dönerladen neu dazugekommen ist, und durchsucht jede Stunde Bluesky, Mastodon und mydealz. Behalten wird nur ein Beitrag, der Döner und Berlin oder einen Berliner Ortsteil nennt. Preise liest es mit festen Regeln aus dem Text. Den Ladenbestand vom 27.11.2026 verändert es nie: Seine Funde stehen getrennt daneben, mit Link zum Beitrag.</p>
+      <p>Der erste Lauf am 13.12.2026 hat gezeigt, wie dünn diese Quellen sind: 176 Beiträge aus den letzten zwölf Monaten, nur 7 davon nannten einen Laden eindeutig, und keiner davon einen Preis.</p>
 
       <h3>Wann ich einer Angabe traue</h3>
       <ul>
@@ -46,6 +48,7 @@
         <li>Ein Online-Preis, der <strong>älter als zwölf Monate</strong> ist, zählt nicht mehr als aktuell.</li>
         <li>Passt eine Angabe nicht <strong>eindeutig</strong> zu einem Laden, lasse ich sie weg. Ein falscher Preis beim falschen Laden ist schlimmer als gar keiner.</li>
         <li>Ein <strong>Eröffnungsangebot</strong> steht als Aktion mit Datum da, nie als normaler Preis.</li>
+        <li>Was das <strong>Netz-Radar</strong> automatisch findet, gilt nach denselben Regeln: ungeprüft, mit Quelle, Datum und Link. Ein neu entdeckter Laden steht als „Neu entdeckt, noch nicht geprüft“ auf der Karte.</li>
         <li>Einträge aus OpenStreetMap, die seit über <strong>fünf Jahren</strong> niemand bearbeitet hat, sind ausgeblendet. Man kann sie mit einem Schalter einblenden.</li>
       </ul>
 
@@ -54,17 +57,17 @@
 
       <h3>Wo die Karte an Grenzen stößt</h3>
       <p>Die Karte liest Instagram und TikTok nicht aus, auch wenn die Idee von dort kam. Die Plattformen blocken automatische Zugriffe und verbieten sie in ihren Nutzungsbedingungen, und bezahlte Dienste dafür hätten laufend Geld gekostet. Dieselben Angebote tauchten ein paar Tage später ohnehin kostenlos bei mydealz und in der Lokalpresse auf.</p>
-      <p>Deshalb ist die Karte ein Schnappschuss. Neueröffnungen und Aktionen zeigen den Stand vom 27.11.2026. Das steht auch in der App.</p>
+      <p>Deshalb bleibt der Ladenbestand ein Schnappschuss vom 27.11.2026. Das Netz-Radar ergänzt ihn, findet aber nur, was in OpenStreetMap eingetragen oder auf Bluesky, Mastodon und mydealz öffentlich gepostet wird. Dort schreiben nur wenige über Döner in Berlin, und fast nie mit Laden und Preis zusammen.</p>
       <p>Dazu kommen Lücken: Nur etwa jeder zehnte Laden hat einen aktuellen Preis. Die meisten Preise gibt es in Mitte, Friedrichshain-Kreuzberg, Charlottenburg-Wilmersdorf, Lichtenberg und Pankow. In Spandau, Reinickendorf, Marzahn-Hellersdorf und Treptow-Köpenick hat bisher kein Laden einen aktuellen Preis.</p>
 
       <h3>Wie es weitergehen könnte</h3>
-      <p>Am meisten reizt mich eine Karte, die sich selbst aktuell hält. Wie das ohne laufende Kosten geht, habe ich danach beim <a href="https://vsteinert.github.io/Berlin-Radar/">Berlin-Radar</a> gelernt, das öffentliche Nachrichtenquellen alle zehn Minuten automatisch einsammelt. Mit derselben Technik könnte das Drehspieß-Radar Neueröffnungen und Aktionen laufend finden, nach denselben Regeln wie oben.</p>
+      <p>Am meisten reizt mich eine Karte, die sich selbst aktuell hält. Wie das ohne laufende Kosten geht, habe ich beim <a href="https://vsteinert.github.io/Berlin-Radar/">Berlin-Radar</a> gelernt, das öffentliche Nachrichtenquellen alle zehn Minuten automatisch einsammelt. Mit derselben Technik läuft jetzt das Netz-Radar. Als Nächstes sollen eine kostenlose KI Preise und Läden genauer aus den Texten lesen und Besucher Preise direkt auf der Karte melden können, beides ebenfalls ohne laufende Kosten.</p>
 
       <h3>Was ich mitnehme</h3>
       <p>Einer KI so genau zu sagen, was sie tun soll, dass das Richtige herauskommt, ist echte Arbeit. Noch wichtiger war, das Ergebnis jedes Mal zu prüfen, statt es zu glauben.</p>
       <p>Am meisten überrascht hat mich, wie schwer es ist, überhaupt an Daten zu kommen. Was öffentlich aussieht, ist für ein Programm oft verschlossen. Die besten Quellen waren am Ende offene Daten und Communitys.</p>
 
-      <p><em>Technik: statische Webseite (HTML, CSS, JavaScript), Karte mit Leaflet, Daten aus OpenStreetMap, Versionen mit Git, gehostet auf GitHub Pages. Gebaut mit Claude Code.</em></p>
+      <p><em>Technik: statische Webseite (HTML, CSS, JavaScript), Karte mit Leaflet, Daten aus OpenStreetMap, Netz-Radar als stündlicher Python-Lauf mit GitHub Actions, Versionen mit Git, gehostet auf GitHub Pages. Gebaut mit Claude Code.</em></p>
     </article>
 
     <hr class="trenner" />
