@@ -1067,5 +1067,200 @@
   "stand": "2026-12-14",
   "url": "https://baran-kebap.com/speisekarte",
   "website": "https://baran-kebap.com/"
+ },
+ "pergamon-friedrichstrasse": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.pergamongrill.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.pergamongrill.de/"
+ },
+ "rosenthaler-grill": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://rosenthalergrill.com/",
+   "https://rosenthalergrill.com/menu/",
+   "https://rosenthalergrill.com/doner-game/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 7.9,
+    "typ": "Döner",
+    "zeile": "Döner Kebab €7,90"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://rosenthalergrill.com/menu/",
+  "website": "http://www.rosenthalergrill.com"
+ },
+ "rueyam-gemuese-kebab": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://rueyam.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://rueyam.de/"
+ },
+ "saray-doener-kebab": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+  "website": "https://www.saraydoner.de/"
+ },
+ "see-grillhaus-seestrasse-berlin": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.seegrillhaus-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "Döner Kebab im Brot mit Salat 8,00 €"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner mit Salat 9,00 €"
+   },
+   {
+    "preis_eur": 11.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller mit Salat und einer Beilage nach Wahl 11,00 €"
+   },
+   {
+    "preis_eur": 7.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box mit Pommes frites 7,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.seegrillhaus-berlin.de/",
+  "website": "https://www.seegrillhaus-berlin.de/contact"
+ },
+ "superhahn": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.instagram.com/superhahnberlin/"
+ },
+ "teras-restaurant-grill": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://terasrestaurant.de/",
+   "https://terasrestaurant.de/produkte"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "DÖNER KEBAP Kalbfleisch / Chicken Im Fladenbrot(A) mit Salat und Sauce 8,00 €"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dürüm",
+    "zeile": "DÜRÜM DÖNER Kalbfleisch / Chicken Im gerollten Teig 9,00 €"
+   },
+   {
+    "preis_eur": 17.5,
+    "typ": "Döner-Teller",
+    "zeile": "DÖNER TELLER Kalbfleisch / Chicken Döner Teller mit Pommes o. Reis, Salat und Sauce 17,50 €"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dönerbox",
+    "zeile": "DÖNER BOX Kalbfleisch / Chicken Mit Pommes oder Salat und Sauce 8,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://terasrestaurant.de/produkte",
+  "website": "https://terasrestaurant.de/"
+ },
+ "tuerkiyem-restaurant": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.tuerkiyemrestaurant.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.tuerkiyemrestaurant.de/",
+  "website": "https://www.tuerkiyemrestaurant.de/"
+ },
+ "wedding-grillhaus": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.weddinggrillhaus.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.5,
+    "typ": "Döner",
+    "zeile": "Döner"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner"
+   },
+   {
+    "preis_eur": 15.5,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller"
+   },
+   {
+    "preis_eur": 8.5,
+    "typ": "Dönerbox",
+    "zeile": "Döner - Box"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.weddinggrillhaus.de/",
+  "website": "https://www.weddinggrillhaus.de/contact"
+ },
+ "yorck-s-kebap-allin": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
+  "website": "yorcks-kebap.berlin"
+ },
+ "zaddys-by-kaplan": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://zaddys.de/",
+   "https://zaddys.de/menue.html"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://zaddys.de/"
+ },
+ "zeroe-kebab-plant-based-doener": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://zerokebab.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://zerokebab.de/",
+  "website": "https://zerokebab.de"
  }
 }

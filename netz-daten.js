@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T20:45:48+00:00",
+ "stand": "2026-12-14T22:34:09+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -616,6 +616,118 @@ window.NETZ_DATEN = {
    "stand": "2026-12-14",
    "erfasst": "2026-12-14",
    "link": "https://baran-kebap.com/speisekarte"
+  },
+  {
+   "laden_id": "rosenthaler-grill",
+   "typ": "Döner",
+   "preis_eur": 7.9,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://rosenthalergrill.com/menu/"
+  },
+  {
+   "laden_id": "see-grillhaus-seestrasse-berlin",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.seegrillhaus-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "see-grillhaus-seestrasse-berlin",
+   "typ": "Dürüm",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.seegrillhaus-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "see-grillhaus-seestrasse-berlin",
+   "typ": "Döner-Teller",
+   "preis_eur": 11.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.seegrillhaus-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "see-grillhaus-seestrasse-berlin",
+   "typ": "Dönerbox",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.seegrillhaus-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "teras-restaurant-grill",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://terasrestaurant.de/produkte"
+  },
+  {
+   "laden_id": "teras-restaurant-grill",
+   "typ": "Dürüm",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://terasrestaurant.de/produkte"
+  },
+  {
+   "laden_id": "teras-restaurant-grill",
+   "typ": "Döner-Teller",
+   "preis_eur": 17.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://terasrestaurant.de/produkte"
+  },
+  {
+   "laden_id": "teras-restaurant-grill",
+   "typ": "Dönerbox",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://terasrestaurant.de/produkte"
+  },
+  {
+   "laden_id": "wedding-grillhaus",
+   "typ": "Döner",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.weddinggrillhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "wedding-grillhaus",
+   "typ": "Dürüm",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.weddinggrillhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "wedding-grillhaus",
+   "typ": "Döner-Teller",
+   "preis_eur": 15.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.weddinggrillhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "wedding-grillhaus",
+   "typ": "Dönerbox",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.weddinggrillhaus.de/",
+   "bestellshop": true
   }
  ],
  "ki_aktiv": true
