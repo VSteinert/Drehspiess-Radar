@@ -6,6 +6,8 @@
 window.KARTEN_SCHLUESSEL = '';
 
 // PREIS MELDEN (freiwillig)
+// Wichtig: Wer diese Datei ändert, muss in radar.html die Zahl hinter "einstellungen.js?v=" ändern,
+// sonst zeigen Browser noch bis zu einem Tag die alte Fassung.
 // Leer lassen = auf der Karte gibt es keinen Knopf "€ melden".
 // Sobald der Cloudflare-Worker läuft (siehe cloudflare/ANLEITUNG.md), steht hier seine Adresse,
 // z. B. 'https://drehspiess-melden.NAME.workers.dev'.
