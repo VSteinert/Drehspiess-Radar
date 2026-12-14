@@ -9,4 +9,4 @@ window.KARTEN_SCHLUESSEL = '';
 // Leer lassen = auf der Karte gibt es keinen Knopf "€ melden".
 // Sobald der Cloudflare-Worker läuft (siehe cloudflare/ANLEITUNG.md), steht hier seine Adresse,
 // z. B. 'https://drehspiess-melden.NAME.workers.dev'.
-window.MELDE_ADRESSE = '';
+window.MELDE_ADRESSE = 'https://drehspiess-melden.vincinator412.workers.dev';
