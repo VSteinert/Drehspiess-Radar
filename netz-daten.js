@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T18:43:49+00:00",
+ "stand": "2026-12-14T20:45:48+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -520,6 +520,102 @@ window.NETZ_DATEN = {
    "stand": "2026-12-14",
    "erfasst": "2026-12-14",
    "link": "https://www.tanriverdis.de/speisekarte"
+  },
+  {
+   "laden_id": "osm-node-8298175714",
+   "typ": "Döner",
+   "preis_eur": 6.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.lokmann-hekim-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-8298175714",
+   "typ": "Dürüm",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.lokmann-hekim-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-8298175714",
+   "typ": "Döner-Teller",
+   "preis_eur": 16.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.lokmann-hekim-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-8298175714",
+   "typ": "Dönerbox",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.lokmann-hekim-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-9558984029",
+   "typ": "Döner",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.donerkebabhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-9558984029",
+   "typ": "Dürüm",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.donerkebabhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-9558984029",
+   "typ": "Döner-Teller",
+   "preis_eur": 12.5,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.donerkebabhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-9558984029",
+   "typ": "Dönerbox",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.donerkebabhaus.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-way-98557275",
+   "typ": "Döner",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://baran-kebap.com/speisekarte"
+  },
+  {
+   "laden_id": "osm-way-98557275",
+   "typ": "Dürüm",
+   "preis_eur": 10.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://baran-kebap.com/speisekarte"
+  },
+  {
+   "laden_id": "osm-way-98557275",
+   "typ": "Dönerbox",
+   "preis_eur": 10.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://baran-kebap.com/speisekarte"
   }
  ],
  "ki_aktiv": true

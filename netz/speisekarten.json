@@ -897,5 +897,175 @@
   ],
   "geprueft_am": "2026-12-14",
   "website": "https://www.piabistro.de/"
+ },
+ "osm-node-811250424": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error timed out>",
+  "website": "http://www.qype.com/place/1818521-Majesty-Grill-Berlin"
+ },
+ "osm-node-8298175714": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.lokmann-hekim-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 6.0,
+    "typ": "Döner",
+    "zeile": "Dönerbrot Knuspriges Fladenbrot gefüllt mit saftigem Dönerfleisch, frischem Salat und Sauce. 6,00 € inkl. Pfand (0,00 €)"
+   },
+   {
+    "preis_eur": 7.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Dünnes Fladenbrot gerollt mit saftigem Dönerfleisch, frischem Salat und hausgemachter Sauce. 7,00 € inkl. Pfand (0"
+   },
+   {
+    "preis_eur": 16.0,
+    "typ": "Döner-Teller",
+    "zeile": "Dönerteller mit Salat und Reis 16,00 € inkl. Pfand (0,00 €)"
+   },
+   {
+    "preis_eur": 7.0,
+    "typ": "Dönerbox",
+    "zeile": "Dönerbox Chickenbox 7,00 € inkl. Pfand (0,00 €)"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.lokmann-hekim-berlin.de/",
+  "website": "https://www.lokmann-hekim-berlin.de/"
+ },
+ "osm-node-8307219758": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.lieferando.de/speisekarte/hermsdorf-kebap"
+ },
+ "osm-node-8321967542": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -2] Name or service not known>",
+  "website": "https://www.mvpizzapasta-berlin.de"
+ },
+ "osm-node-8579073017": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "http://doener-berlin-bistro.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "http://doener-berlin-bistro.de"
+ },
+ "osm-node-9037836465": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.isirik-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.isirik-berlin.de/"
+ },
+ "osm-node-9558984029": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.donerkebabhaus.de/",
+   "https://www.donerkebabhaus.de/colofon",
+   "https://www.donerkebabhaus.de/contact",
+   "https://www.donerkebabhaus.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.5,
+    "typ": "Döner",
+    "zeile": "Döner im Brot 8,50 €"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner Salat und Sauce nach Wahl 9,50 €"
+   },
+   {
+    "preis_eur": 12.5,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller mit Sauce nach Wahl 12,50 €"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box mit Beilage nach Wahl, ohne Salat 8,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.donerkebabhaus.de/",
+  "website": "https://www.donerkebabhaus.de/"
+ },
+ "osm-node-9748108248": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.beyazsaraysofrasi-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.beyazsaraysofrasi-berlin.de/"
+ },
+ "osm-way-1106102837": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -2] Name or service not known>",
+  "website": "http://birkbusch-imbiss.de"
+ },
+ "osm-way-129452590": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error timed out>",
+  "website": "https://atilas-kebaphaus.de/"
+ },
+ "osm-way-523877417": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.itsberlin-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.itsberlin-berlin.de/",
+  "website": "https://www.itsberlin-berlin.de/"
+ },
+ "osm-way-98557275": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://baran-kebap.com/",
+   "https://baran-kebap.com/speisekarte"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 9.0,
+    "typ": "Döner",
+    "zeile": "Im Brot 9,00 € / 10,50 €"
+   },
+   {
+    "preis_eur": 10.0,
+    "typ": "Dürüm",
+    "zeile": "Im Dürüm 10,00 € / 11,50 €"
+   },
+   {
+    "preis_eur": 10.0,
+    "typ": "Dönerbox",
+    "zeile": "Box 10,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://baran-kebap.com/speisekarte",
+  "website": "https://baran-kebap.com/"
  }
 }
