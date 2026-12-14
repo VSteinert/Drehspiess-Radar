@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T15:44:07+00:00",
+ "stand": "2026-12-14T16:18:54+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -69,7 +69,212 @@ window.NETZ_DATEN = {
    "ki": false
   }
  ],
- "ohne_laden": 169,
+ "ohne_laden": 170,
  "meldungen": [],
+ "speisekarten": [
+  {
+   "laden_id": "adora-doener-kumru",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://www.adora-doener-kumru-berlin.de/"
+  },
+  {
+   "laden_id": "adora-doener-kumru",
+   "typ": "Dürüm",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "link": "https://www.adora-doener-kumru-berlin.de/"
+  },
+  {
+   "laden_id": "adora-doener-kumru",
+   "typ": "Döner-Teller",
+   "preis_eur": 14.5,
+   "stand": "2026-12-14",
+   "link": "https://www.adora-doener-kumru-berlin.de/"
+  },
+  {
+   "laden_id": "adora-doener-kumru",
+   "typ": "Dönerbox",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://www.adora-doener-kumru-berlin.de/"
+  },
+  {
+   "laden_id": "beybaba-doener",
+   "typ": "Döner",
+   "preis_eur": 11.0,
+   "stand": "2026-12-14",
+   "link": "https://www.beybabadoner-berlin.de/"
+  },
+  {
+   "laden_id": "beybaba-doener",
+   "typ": "Dürüm",
+   "preis_eur": 11.0,
+   "stand": "2026-12-14",
+   "link": "https://www.beybabadoner-berlin.de/"
+  },
+  {
+   "laden_id": "beybaba-doener",
+   "typ": "Döner-Teller",
+   "preis_eur": 16.6,
+   "stand": "2026-12-14",
+   "link": "https://www.beybabadoner-berlin.de/"
+  },
+  {
+   "laden_id": "beybaba-doener",
+   "typ": "Dönerbox",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "link": "https://www.beybabadoner-berlin.de/"
+  },
+  {
+   "laden_id": "doeneria-wedding",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://www.berlin-doeneria.de/"
+  },
+  {
+   "laden_id": "doeneria-wedding",
+   "typ": "Döner-Teller",
+   "preis_eur": 18.0,
+   "stand": "2026-12-14",
+   "link": "https://www.berlin-doeneria.de/"
+  },
+  {
+   "laden_id": "doeneria-wedding",
+   "typ": "Dönerbox",
+   "preis_eur": 10.0,
+   "stand": "2026-12-14",
+   "link": "https://www.berlin-doeneria.de/"
+  },
+  {
+   "laden_id": "gold-s-doener",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://www.goldsdoner-berlin.de/"
+  },
+  {
+   "laden_id": "gold-s-doener",
+   "typ": "Dürüm",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "link": "https://www.goldsdoner-berlin.de/"
+  },
+  {
+   "laden_id": "gold-s-doener",
+   "typ": "Döner-Teller",
+   "preis_eur": 13.0,
+   "stand": "2026-12-14",
+   "link": "https://www.goldsdoner-berlin.de/"
+  },
+  {
+   "laden_id": "gold-s-doener",
+   "typ": "Dönerbox",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://www.goldsdoner-berlin.de/"
+  },
+  {
+   "laden_id": "goltz-kebab",
+   "typ": "Döner",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "link": "https://goltz-kebap.de/speisekarte/"
+  },
+  {
+   "laden_id": "goltz-kebab",
+   "typ": "Döner-Teller",
+   "preis_eur": 17.0,
+   "stand": "2026-12-14",
+   "link": "https://goltz-kebap.de/speisekarte/"
+  },
+  {
+   "laden_id": "goltz-kebab",
+   "typ": "Dönerbox",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "link": "https://goltz-kebap.de/speisekarte/"
+  },
+  {
+   "laden_id": "goltz-kebab",
+   "typ": "Dürüm",
+   "preis_eur": 10.0,
+   "stand": "2026-12-14",
+   "link": "https://goltz-kebap.de/speisekarte/"
+  },
+  {
+   "laden_id": "kral-doener",
+   "typ": "Döner",
+   "preis_eur": 8.2,
+   "stand": "2026-12-14",
+   "link": "https://www.kraldoner-berlin.de/"
+  },
+  {
+   "laden_id": "kral-doener",
+   "typ": "Dürüm",
+   "preis_eur": 9.2,
+   "stand": "2026-12-14",
+   "link": "https://www.kraldoner-berlin.de/"
+  },
+  {
+   "laden_id": "kral-doener",
+   "typ": "Döner-Teller",
+   "preis_eur": 14.0,
+   "stand": "2026-12-14",
+   "link": "https://www.kraldoner-berlin.de/"
+  },
+  {
+   "laden_id": "lale-doener",
+   "typ": "Döner",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "link": "https://lalekebap.de/"
+  },
+  {
+   "laden_id": "lale-doener",
+   "typ": "Dürüm",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "link": "https://lalekebap.de/"
+  },
+  {
+   "laden_id": "lale-doener",
+   "typ": "Döner-Teller",
+   "preis_eur": 10.9,
+   "stand": "2026-12-14",
+   "link": "https://lalekebap.de/"
+  },
+  {
+   "laden_id": "mueller-doener",
+   "typ": "Döner",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "link": "https://www.mueller-doener-berlin.de/"
+  },
+  {
+   "laden_id": "mueller-doener",
+   "typ": "Dürüm",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "link": "https://www.mueller-doener-berlin.de/"
+  },
+  {
+   "laden_id": "mueller-doener",
+   "typ": "Döner-Teller",
+   "preis_eur": 15.0,
+   "stand": "2026-12-14",
+   "link": "https://www.mueller-doener-berlin.de/"
+  },
+  {
+   "laden_id": "mueller-doener",
+   "typ": "Dönerbox",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "link": "https://www.mueller-doener-berlin.de/"
+  }
+ ],
  "ki_aktiv": true
 };

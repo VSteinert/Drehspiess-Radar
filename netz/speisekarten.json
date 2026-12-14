@@ -1,0 +1,434 @@
+{
+ "adora-doener-kumru": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.adora-doener-kumru-berlin.de/",
+   "https://www.adora-doener-kumru-berlin.de/colofon",
+   "https://www.adora-doener-kumru-berlin.de/contact",
+   "https://www.adora-doener-kumru-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "Döner im Brot mit Dönerfleisch 8,00 €"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner Teigrolle mit Dönerfleisch 9,00 €"
+   },
+   {
+    "preis_eur": 14.5,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller mit einer Beilage nach Wahl 14,50 €"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box mit einer Beilage nach Wahl 8,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.adora-doener-kumru-berlin.de/",
+  "website": "https://www.adora-doener-kumru-berlin.de/contact"
+ },
+ "avci-doener-kebap": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "HTTP Error 404: Not Found",
+  "website": "https://avcidonerkebap.business.site/"
+ },
+ "best-of-grill": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.bestofgrill-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.bestofgrill-berlin.de/"
+ },
+ "beybaba-doener": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.beybabadoner-berlin.de/",
+   "https://www.beybabadoner-berlin.de/colofon",
+   "https://www.beybabadoner-berlin.de/contact",
+   "https://www.beybabadoner-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 11.0,
+    "typ": "Döner",
+    "zeile": "Döner im Brot"
+   },
+   {
+    "preis_eur": 11.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner"
+   },
+   {
+    "preis_eur": 16.6,
+    "typ": "Döner-Teller",
+    "zeile": "Döner-Teller"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner-Box"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.beybabadoner-berlin.de/",
+  "website": "https://www.beybabadoner-berlin.de/contact"
+ },
+ "bilakiss-friedrichshain": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
+  "website": "https://www.bilakiss.com/"
+ },
+ "doener-game-wedding": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.doenergame.com/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://doenergame.com"
+ },
+ "doener-inn-alexanderplatz": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.doenerinn.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.doenerinn.de/"
+ },
+ "doener-point-mitte": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://doenerpoint.eatbu.com/?lang=en",
+   "https://doenerpoint.eatbu.com/?lang=de"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://doenerpoint.eatbu.com/?lang=de"
+ },
+ "doeneria-wedding": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.berlin-doeneria.de/",
+   "https://www.berlin-doeneria.de/colofon",
+   "https://www.berlin-doeneria.de/contact",
+   "https://www.berlin-doeneria.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "Döner im Brot"
+   },
+   {
+    "preis_eur": 18.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner-Teller"
+   },
+   {
+    "preis_eur": 10.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.berlin-doeneria.de/",
+  "website": "https://www.berlin-doeneria.de/contact"
+ },
+ "doenerwerk-mitte": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.instagram.com/doner.werk.mitte/"
+ },
+ "fatih-servet-mall-of-berlin": {
+  "art": "text",
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.fatihservet.de/",
+   "https://www.fatihservet.de/index.html"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.fatihservet.de/index.html",
+  "website": "https://www.fatihservet.de/"
+ },
+ "gold-s-doener": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.goldsdoner-berlin.de/",
+   "https://www.goldsdoner-berlin.de/colofon",
+   "https://www.goldsdoner-berlin.de/contact",
+   "https://www.goldsdoner-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "Berliner Döner im Brot mit Salat und Soße 8,00 €"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner in Teigrolle mit Salat und Soße 9,00 €"
+   },
+   {
+    "preis_eur": 13.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller - Klein mit Pommes, Salat und Soße 13,00 €"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box - Klein mit Pommes, Salat und Soße 8,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.goldsdoner-berlin.de/",
+  "website": "https://www.goldsdoner-berlin.de/"
+ },
+ "goltz-kebab": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://goltz-kebap.de/",
+   "https://goltz-kebap.de/speisekarte/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 9.0,
+    "typ": "Döner",
+    "zeile": "1. Döner Kebap im Brot"
+   },
+   {
+    "preis_eur": 17.0,
+    "typ": "Döner-Teller",
+    "zeile": "3. Döner Teller"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dönerbox",
+    "zeile": "4. Döner Box"
+   },
+   {
+    "preis_eur": 10.0,
+    "typ": "Dürüm",
+    "zeile": "9. Dürüm Kebap"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://goltz-kebap.de/speisekarte/",
+  "website": "https://goltz-kebap.de/"
+ },
+ "haci-baba-kreuzberg": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "HTTP Error 403: Forbidden",
+  "website": "haci-baba.com"
+ },
+ "imbiss-am-alex": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.wbm.de/gewerbe-berlin/rathauspassagen/gastronomie-lebensmittel/imbiss-am-alex-doener-kebap/"
+ },
+ "kebab-kitchen-hackescher-markt": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.instagram.com/kebabkitchenberlin/"
+ },
+ "kebap-63": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "HTTP Error 404: Not Found",
+  "website": "https://kebab63.business.site/"
+ },
+ "kral-doener": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.kraldoner-berlin.de/",
+   "https://www.kraldoner-berlin.de/colofon",
+   "https://www.kraldoner-berlin.de/contact",
+   "https://www.kraldoner-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.2,
+    "typ": "Döner",
+    "zeile": "Döner Kebab im Brot mit Salat und Soße"
+   },
+   {
+    "preis_eur": 9.2,
+    "typ": "Dürüm",
+    "zeile": "Döner im Fladenbrot gerollt mit Salat und Soße"
+   },
+   {
+    "preis_eur": 14.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Pommes Salat und Soße"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.kraldoner-berlin.de/",
+  "website": "https://www.kraldoner-berlin.de/"
+ },
+ "lale-doener": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://lalekebap.de/",
+   "https://lalekebap.de/wp-content/uploads/2024/04/2017-01-19_Meliz_0134-1030x1030.jpg",
+   "https://lalekebap.de/wp-content/uploads/2024/04/33333.webp",
+   "https://lalekebap.de/wp-content/uploads/2024/04/Doner-Kebap-im-Brot-at-Konyali-in-Berlin-1030x686.jpg"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 7.0,
+    "typ": "Döner",
+    "zeile": "Döner im Brot 7€"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm döner 8€"
+   },
+   {
+    "preis_eur": 10.9,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller 10.90€"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://lalekebap.de/",
+  "website": "https://lalekebap.de/"
+ },
+ "medi-tat": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.facebook.com/p/Medi-Tat-Imbiss-100063461822859/"
+ },
+ "mr-kebab-friedrichstrasse": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://mr-kebap.metro.bar/?lang=en"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://mr-kebap.metro.bar/?lang=en"
+ },
+ "mueller-doener": {
+  "art": "text",
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.mueller-doener-berlin.de/",
+   "https://www.mueller-doener-berlin.de/colofon",
+   "https://www.mueller-doener-berlin.de/contact",
+   "https://www.mueller-doener-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.5,
+    "typ": "Döner",
+    "zeile": "Döner mit Salat und Sauce 8,50 €"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dürüm",
+    "zeile": "Dürüm mit Salat und Sauce 9,50 €"
+   },
+   {
+    "preis_eur": 15.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller mit Dönerfleisch, Sauce und einer Zutat nach Wahl 15,00 €"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box mit Dönerfleisch, Sauce und einer Zutat nach Wahl 9,50 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.mueller-doener-berlin.de/",
+  "website": "https://www.mueller-doener-berlin.de/contact"
+ },
+ "mustafas-can-gemuese-kebap": {
+  "art": "text",
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.mustafas-kebap.com/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.mustafas-kebap.com/",
+  "website": "https://www.mustafas-kebap.com/"
+ },
+ "nazar-grill": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.facebook.de/"
+ },
+ "oernek-lahmacun-grillhaus": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.orneklahmacungrillhausberlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.orneklahmacungrillhausberlin.de/"
+ },
+ "osm-node-10106683989": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://bistro-gala-berlin.eatbu.com/?lang=en"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://bistro-gala-berlin.eatbu.com/?lang=de"
+ },
+ "osm-node-1016454158": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://xldoener.eatbu.com/?lang=en",
+   "https://xldoener.eatbu.com/?lang=de"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://xldoener.eatbu.com/"
+ },
+ "osm-node-10314816003": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "The read operation timed out",
+  "website": "https://hamdibaba-berlin.de"
+ },
+ "osm-node-10914628271": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.lieferando.de/speisekarte/sams-gemuse-kebap"
+ },
+ "osm-node-1115395091": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "robots.txt verbietet das",
+  "website": "https://macs-kebap.de/"
+ }
+}
