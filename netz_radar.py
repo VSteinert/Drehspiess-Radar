@@ -491,8 +491,10 @@ class Zuordnung:
 def beitraege_auswerten(zustand, laeden, funde, protokoll):
     bekannt = zustand.setdefault("beitraege", {})
     neue = 0
+    alt_grenze = (jetzt() - timedelta(days=BEITRAG_TAGE)).date().isoformat()
     for f in funde:
-        if f["id"] in bekannt or not f.get("datum"):
+        # zu alte Beiträge gar nicht erst aufnehmen, sonst kämen sie bei jeder Suche wieder (und kosteten KI-Anfragen)
+        if f["id"] in bekannt or not f.get("datum") or f["datum"] < alt_grenze:
             continue
         preise, art = regeln(f["text"])
         bekannt[f["id"]] = {"quelle": f["quelle"], "datum": f["datum"], "link": f["link"], "art": art,
