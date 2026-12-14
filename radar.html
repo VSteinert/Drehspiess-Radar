@@ -156,6 +156,7 @@
     .p-preis b { font-weight: 600; color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .p-online span small { display: block; font-size: var(--s-klein); color: var(--text-2); }
     .p-online b { color: var(--text-2); }
+    .p-online span small.p-frueher { opacity: .75; }
     .p-online a, .p-netz a { color: var(--text-2); }
     .p-netz { font-size: var(--s-klein); color: var(--text-2); }
     .p-netz b { color: var(--text); font-weight: 600; }
@@ -387,7 +388,7 @@
     // doenerPreis = nur geprüfte Preise aus "produkte"
     const istNormalerDoener = p => p.preis_eur != null &&
       /döner|doener|kebab|kebap/i.test(p.typ) &&
-      !/dürüm|durum|wrap|groß|gross|big|teller|bowl|lahmacun|menü|pide/i.test(p.typ);
+      !/dürüm|durum|wrap|groß|gross|big|teller|box|bowl|lahmacun|menü|pide/i.test(p.typ);
     function guenstigsterDoener(liste) {
       const ps = (liste || []).filter(istNormalerDoener);
       return ps.length ? Math.min(...ps.map(p => p.preis_eur)) : null;
@@ -396,10 +397,14 @@
     // Online-Preise älter als 12 Monate (gerechnet ab heute) stehen nur im Popup, zählen in der Liste nicht
     const GRENZE_12_MONATE = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
     const zuAlt = p => !p.stand || p.stand < GRENZE_12_MONATE;
-    // Online-Eintrag für die Liste: nur für Läden ohne geprüften Döner-Preis, nur höchstens 12 Monate alt
+    // Neuester Preis zuerst. Bei gleichem Datum zählt die Laden-Website vor Besuchermeldungen vor dem Rest.
+    const QUELLE_RANG = { website: 3, besucher: 2 };
+    const neuesteZuerst = (a, b) => (b.stand || '').localeCompare(a.stand || '') || (QUELLE_RANG[b.quelle] || 0) - (QUELLE_RANG[a.quelle] || 0);
+    // Online-Eintrag für die Liste: nur für Läden ohne geprüften Döner-Preis, nur höchstens 12 Monate alt.
+    // Gibt es mehrere, gilt der neueste (findet das Radar einen neueren Preis, ersetzt er den älteren).
     function onlineEintrag(l) {
       if (doenerPreis(l) != null || l.preis_verifiziert) return null;
-      const ps = (l.online_preise || []).filter(p => istNormalerDoener(p) && !zuAlt(p)).sort((a, b) => a.preis_eur - b.preis_eur);
+      const ps = (l.online_preise || []).filter(p => istNormalerDoener(p) && !zuAlt(p)).sort(neuesteZuerst);
       return ps[0] || null;
     }
     // Preis in der Liste: geprüft (normal) oder online (grau, mit Zusatz). Online-Preise überschreiben nie geprüfte.
@@ -598,6 +603,34 @@
     const KAT_NAMEN = { klassisch: 'Klassisch', chicken: 'Chicken', steak: 'Steak', vegan: 'Vegan' };
     // "Online-Preis, ungeprüft · Juni 2026" bzw. "Preis laut Reddit, ungeprüft · ca. 2025"
     const QUELLEN_NAMEN = { reddit: 'Reddit', bluesky: 'Bluesky', mastodon: 'Mastodon', mydealz: 'mydealz', website: 'Laden-Website' };
+    // Online-Preise je Produkt bündeln: der neueste steht groß, ältere klein darunter als "früher"
+    const typSchluessel = p => istNormalerDoener(p) ? 'Döner' : p.typ;
+    function onlineGruppen(l) {
+      const m = new Map();
+      (l.online_preise || []).filter(p => p.typ && p.preis_eur != null).forEach(p => {
+        const k = typSchluessel(p); if (!m.has(k)) m.set(k, []); m.get(k).push(p);
+      });
+      return [...m.values()].map(ps => {
+        ps.sort(neuesteZuerst);
+        const gesehen = new Set([ps[0].preis_eur + '|' + ps[0].stand + '|' + ps[0].quelle]);
+        const frueher = ps.slice(1).filter(p => { const k = p.preis_eur + '|' + p.stand + '|' + p.quelle; return !gesehen.has(k) && gesehen.add(k); });
+        return { haupt: ps[0], frueher };
+      });
+    }
+    const kurzQuelle = p => p.quelle === 'besucher' ? 'gemeldet' : p.quelle === 'website' ? 'Laden-Website'
+      : QUELLEN_NAMEN[p.quelle] || (p.preisart === 'Lieferdienst' ? 'Lieferdienst' : 'online');
+    function frueherZeile(p, haupt) {
+      const wann = p.stand_ungefaehr ? 'ca. ' + (p.stand || '').slice(0, 4) : monatJahr(p.stand);
+      const gleich = Math.abs(p.preis_eur - haupt.preis_eur) < 0.005;
+      return `<small class="p-frueher">${gleich ? 'vorher auch' : 'früher'}: ${esc(euro(p.preis_eur))} (${esc(kurzQuelle(p))}${wann ? ', ' + esc(wann) : ''})</small>`;
+    }
+    // Geprüfte Läden: ein neuerer, abweichender Döner-Preis aus dem Netz erscheint nur als Hinweis, nie als Preis
+    function neuerHinweis(l) {
+      const g = doenerPreis(l);
+      const p = (l.online_preise || []).filter(p => istNormalerDoener(p) && !zuAlt(p)).sort(neuesteZuerst)[0];
+      if (g == null || !p || Math.abs(p.preis_eur - g) < 0.005) return '';
+      return `<div class="p-netz">Neuer Hinweis: ${esc(kurzQuelle(p))} nennt ${esc(euro(p.preis_eur))} für den Döner (${esc(monatJahr(p.stand))}, ungeprüft). Der geprüfte Preis bleibt stehen.</div>`;
+    }
     function onlineHinweis(p) {
       const art = p.quelle === 'besucher' ? `Von Besuchern gemeldet (${p.anzahl === 1 ? '1 Meldung' : p.anzahl + ' Meldungen'}), ungeprüft`
         : p.quelle === 'website' ? `Von der Laden-Website${p.preisart === 'Bestellshop' ? ' (Bestellshop, an der Theke evtl. günstiger)' : ''}, ungeprüft`
@@ -636,9 +669,10 @@
       const q = l.adresse ? encodeURIComponent(l.name + ' ' + l.adresse) : l.lat + ',' + l.lng;
       const preise = (l.produkte || []).filter(p => p.typ && p.preis_eur != null).slice(0, 5)
         .map(p => `<div class="p-preis"><span>${esc(p.typ)}</span><b>${euro(p.preis_eur)}</b></div>`).join('');
-      // Online-Preise: unter den geprüften, klar als ungeprüft gekennzeichnet. Nie bei geprüften Läden.
-      const online = l.preis_verifiziert ? '' : (l.online_preise || []).filter(p => p.typ && p.preis_eur != null).slice(0, 5)
-        .map(p => `<div class="p-preis p-online"><span>${esc(p.typ)}<small>${onlineHinweis(p)}</small></span><b>${euro(p.preis_eur)}</b></div>`).join('');
+      // Online-Preise stehen unter den geprüften, klar als ungeprüft gekennzeichnet.
+      // Je Produkt der neueste Preis groß, ältere klein darunter. Bei geprüften Läden höchstens ein Hinweis.
+      const online = l.preis_verifiziert ? neuerHinweis(l) : onlineGruppen(l).slice(0, 5)
+        .map(({ haupt: p, frueher }) => `<div class="p-preis p-online"><span>${esc(p.typ)}<small>${onlineHinweis(p)}</small>${frueher.slice(0, 2).map(f => frueherZeile(f, p)).join('')}</span><b>${euro(p.preis_eur)}</b></div>`).join('');
       const zeitenTitel = l.oeffnungszeiten_art === 'Lieferzeiten' ? 'Lieferzeiten' : 'Öffnungszeiten';
       const kat = l.kategorie && KAT_NAMEN[l.kategorie] ? (l.kategorie_vermutet ? 'vermutlich ' : '') + KAT_NAMEN[l.kategorie] : '';
       const bezirk = esc(l.bezirk) + (userPos ? ' · ' + fmtDist(dist(userPos, l)) : '');
@@ -945,9 +979,7 @@
       // Preise von der eigenen Website des Ladens (Speisekarte), automatisch gelesen, ungeprüft
       (NETZ.speisekarten || []).forEach(p => {
         const l = nachId.get(p.laden_id); if (!l) return;
-        // ältere Speisekarten-Preise desselben Produkts (z. B. von speisekarte.de) ersetzt der neuere von der Laden-Website
-        l.online_preise = (l.online_preise || []).filter(o => !(o.typ === p.typ && o.preisart === 'Speisekarte online' && (o.stand || '') <= p.stand));
-        l.online_preise.push(
+        (l.online_preise = l.online_preise || []).push(
           { typ: p.typ, preis_eur: p.preis_eur, quelle: 'website', stand: p.stand, erfasst: p.erfasst, preisart: p.bestellshop ? 'Bestellshop' : 'Speisekarte online', link: p.link, netz: true });
       });
       meldungenSetzen(NETZ.meldungen || [], nachId);
