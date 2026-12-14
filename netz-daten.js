@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T18:14:23+00:00",
+ "stand": "2026-12-14T18:28:06+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -77,6 +77,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.adora-doener-kumru-berlin.de/",
    "bestellshop": true
   },
@@ -85,6 +86,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 9.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.adora-doener-kumru-berlin.de/",
    "bestellshop": true
   },
@@ -93,6 +95,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 14.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.adora-doener-kumru-berlin.de/",
    "bestellshop": true
   },
@@ -101,6 +104,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.adora-doener-kumru-berlin.de/",
    "bestellshop": true
   },
@@ -109,6 +113,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 11.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.beybabadoner-berlin.de/",
    "bestellshop": true
   },
@@ -117,6 +122,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 11.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.beybabadoner-berlin.de/",
    "bestellshop": true
   },
@@ -125,6 +131,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 16.6,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.beybabadoner-berlin.de/",
    "bestellshop": true
   },
@@ -133,6 +140,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 9.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.beybabadoner-berlin.de/",
    "bestellshop": true
   },
@@ -141,6 +149,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.berlin-doeneria.de/",
    "bestellshop": true
   },
@@ -149,6 +158,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 18.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.berlin-doeneria.de/",
    "bestellshop": true
   },
@@ -157,6 +167,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 10.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.berlin-doeneria.de/",
    "bestellshop": true
   },
@@ -165,6 +176,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.goldsdoner-berlin.de/",
    "bestellshop": true
   },
@@ -173,6 +185,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 9.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.goldsdoner-berlin.de/",
    "bestellshop": true
   },
@@ -181,6 +194,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 13.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.goldsdoner-berlin.de/",
    "bestellshop": true
   },
@@ -189,6 +203,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.goldsdoner-berlin.de/",
    "bestellshop": true
   },
@@ -197,6 +212,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 9.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://goltz-kebap.de/speisekarte/"
   },
   {
@@ -204,6 +220,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 17.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://goltz-kebap.de/speisekarte/"
   },
   {
@@ -211,6 +228,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 9.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://goltz-kebap.de/speisekarte/"
   },
   {
@@ -218,6 +236,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 10.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://goltz-kebap.de/speisekarte/"
   },
   {
@@ -225,6 +244,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.2,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.kraldoner-berlin.de/",
    "bestellshop": true
   },
@@ -233,6 +253,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 9.2,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.kraldoner-berlin.de/",
    "bestellshop": true
   },
@@ -241,6 +262,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 14.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.kraldoner-berlin.de/",
    "bestellshop": true
   },
@@ -249,6 +271,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 7.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://lalekebap.de/",
    "bestellshop": true
   },
@@ -257,6 +280,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 8.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://lalekebap.de/",
    "bestellshop": true
   },
@@ -265,6 +289,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 10.9,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://lalekebap.de/",
    "bestellshop": true
   },
@@ -273,6 +298,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.mueller-doener-berlin.de/",
    "bestellshop": true
   },
@@ -281,6 +307,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 9.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.mueller-doener-berlin.de/",
    "bestellshop": true
   },
@@ -289,6 +316,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 15.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.mueller-doener-berlin.de/",
    "bestellshop": true
   },
@@ -297,6 +325,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 9.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.mueller-doener-berlin.de/",
    "bestellshop": true
   },
@@ -305,6 +334,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 9.9,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.steakdoner199-berlin.de/",
    "bestellshop": true
   },
@@ -313,6 +343,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 10.9,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.steakdoner199-berlin.de/",
    "bestellshop": true
   },
@@ -321,6 +352,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 18.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.steakdoner199-berlin.de/",
    "bestellshop": true
   },
@@ -329,6 +361,7 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 9.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.steakdoner199-berlin.de/",
    "bestellshop": true
   },
@@ -337,6 +370,7 @@ window.NETZ_DATEN = {
    "typ": "Döner",
    "preis_eur": 8.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
    "bestellshop": true
   },
@@ -345,6 +379,7 @@ window.NETZ_DATEN = {
    "typ": "Dürüm",
    "preis_eur": 9.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
    "bestellshop": true
   },
@@ -353,6 +388,7 @@ window.NETZ_DATEN = {
    "typ": "Döner-Teller",
    "preis_eur": 11.0,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
    "bestellshop": true
   },
@@ -361,7 +397,96 @@ window.NETZ_DATEN = {
    "typ": "Dönerbox",
    "preis_eur": 8.5,
    "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
    "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-2203160508",
+   "typ": "Döner",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.bogazici-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-2203160508",
+   "typ": "Dürüm",
+   "preis_eur": 10.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.bogazici-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-2203160508",
+   "typ": "Döner-Teller",
+   "preis_eur": 17.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.bogazici-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-2203160508",
+   "typ": "Dönerbox",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.bogazici-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-4034138657",
+   "typ": "Döner",
+   "preis_eur": 6.9,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://doenerpro.com/en/"
+  },
+  {
+   "laden_id": "osm-node-4034138657",
+   "typ": "Dürüm",
+   "preis_eur": 7.9,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://doenerpro.com/en/"
+  },
+  {
+   "laden_id": "osm-node-4136417085",
+   "typ": "Döner",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.baharimbissberlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-4136417085",
+   "typ": "Dönerbox",
+   "preis_eur": 7.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.baharimbissberlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-4136417085",
+   "typ": "Döner-Teller",
+   "preis_eur": 11.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.baharimbissberlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-4136417085",
+   "typ": "Dürüm",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.baharimbissberlin.de/",
    "bestellshop": true
   }
  ],

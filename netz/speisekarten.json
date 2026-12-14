@@ -606,5 +606,178 @@
   "preise": [],
   "url": "https://www.edessagrill-berlin.de/",
   "website": "https://www.edessagrill-berlin.de/contact"
+ },
+ "osm-node-1542195937": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "HTTP Error 403: Forbidden",
+  "website": "https://www.macsbistroberlin-hohenschoenhausen.de/"
+ },
+ "osm-node-1583884357": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "robots.txt verbietet das",
+  "website": "http://www.tadim-lahmacun.de/"
+ },
+ "osm-node-1665753563": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://tschuesch.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.tschuesch.de/"
+ },
+ "osm-node-2203160508": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.bogazici-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 9.0,
+    "typ": "Döner",
+    "zeile": "Döner Kebap im Fladenbrot mit Eisbergsalat, Tomaten, Gurken, Zwiebeln und Sauce nach Wahl 9,00 € inkl. Pfand (0,00 €)"
+   },
+   {
+    "preis_eur": 10.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner im gerollten Teig (Wrap) mit Eisbergsalat, Tomaten, Gurken, Zwiebeln und Sauce nach Wahl 10,00 € inkl. Pfand"
+   },
+   {
+    "preis_eur": 17.0,
+    "typ": "Döner-Teller",
+    "zeile": "Dönerteller mit Reis und Salat 17,00 €"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box Döner Box mit Pommes, Eisbergsalat, Tomaten, Gurken, Zwiebeln und Soße nach Wahl. 9,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.bogazici-berlin.de/",
+  "website": "https://www.bogazici-berlin.de/"
+ },
+ "osm-node-2266143086": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://maxundmoritzfood.de/",
+   "https://maxundmoritzfood.de/home/",
+   "https://maxundmoritzfood.de/startseite/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://maxundmoritzfood.de/"
+ },
+ "osm-node-2840615699": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -2] Name or service not known>",
+  "website": "https://www.nefis-gemuesekebap.de"
+ },
+ "osm-node-352924669": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.hisarfreshfood.de/",
+   "https://www.hisarfreshfood.de/1855-2/",
+   "https://www.hisarfreshfood.de/ap/",
+   "https://www.hisarfreshfood.de/datenschutz/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.hisarfreshfood.de/"
+ },
+ "osm-node-3632408169": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://imren-grill.de/",
+   "https://imren-grill.de/unser-doner/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://imren-grill.de/unser-doner/",
+  "website": "https://imren-grill.de/"
+ },
+ "osm-node-3724817189": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.cafeperiberlin.com/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.cafeperiberlin.com"
+ },
+ "osm-node-3810384964": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.mervans-kebab.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.mervans-kebab.de"
+ },
+ "osm-node-4034138657": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://doenerpro.com/",
+   "https://doenerpro.com/datenschutz/",
+   "https://doenerpro.com/en/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 6.9,
+    "typ": "Döner",
+    "zeile": "Kebab Pro (Big+1€) 6,90 € im Brot, Döner Pro Erbsenprotein (vegan)"
+   },
+   {
+    "preis_eur": 7.9,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Pro (Big+1€) 7,90 € Döner Pro Erbsenprotein (vegan)"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://doenerpro.com/en/",
+  "website": "https://doenerpro.com/"
+ },
+ "osm-node-4136417085": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.baharimbissberlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 7.0,
+    "typ": "Döner",
+    "zeile": "Döner im Brot mit Salat und Sauce 7,00 €"
+   },
+   {
+    "preis_eur": 7.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box mit Pommes frites und Sauce 7,00 €"
+   },
+   {
+    "preis_eur": 11.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller mit Salat und einer Beilage nach Wahl 11,00 €"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner mit Salat und Sauce 8,00 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.baharimbissberlin.de/",
+  "website": "https://www.baharimbissberlin.de/"
  }
 }
