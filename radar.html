@@ -408,7 +408,7 @@
       if (g != null) return { preis: g, geprueft: true };
       const e = onlineEintrag(l);
       if (!e) return null;
-      return { preis: e.preis_eur, geprueft: false, zusatz: e.quelle === 'besucher' ? 'gemeldet' : QUELLEN_NAMEN[e.quelle] ? 'laut ' + QUELLEN_NAMEN[e.quelle] : e.preisart === 'Lieferdienst' ? 'Lieferpreis' : 'ungeprüft' };
+      return { preis: e.preis_eur, geprueft: false, zusatz: e.quelle === 'besucher' ? 'gemeldet' : e.preisart === 'Bestellshop' ? 'Bestellpreis' : QUELLEN_NAMEN[e.quelle] ? 'laut ' + QUELLEN_NAMEN[e.quelle] : e.preisart === 'Lieferdienst' ? 'Lieferpreis' : 'ungeprüft' };
     }
     const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
     const monatJahr = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONATE[+m[2] - 1] + ' ' + m[1] : ''; };
@@ -595,13 +595,14 @@
     // ===== Popup: Name, Note, Adresse, Bezirk, Fleisch-Art, Preise, Öffnungszeiten, zwei Knöpfe =====
     const KAT_NAMEN = { klassisch: 'Klassisch', chicken: 'Chicken', steak: 'Steak', vegan: 'Vegan' };
     // "Online-Preis, ungeprüft · Juni 2026" bzw. "Preis laut Reddit, ungeprüft · ca. 2025"
-    const QUELLEN_NAMEN = { reddit: 'Reddit', bluesky: 'Bluesky', mastodon: 'Mastodon', mydealz: 'mydealz' };
+    const QUELLEN_NAMEN = { reddit: 'Reddit', bluesky: 'Bluesky', mastodon: 'Mastodon', mydealz: 'mydealz', website: 'Laden-Website' };
     function onlineHinweis(p) {
       const art = p.quelle === 'besucher' ? `Von Besuchern gemeldet (${p.anzahl === 1 ? '1 Meldung' : p.anzahl + ' Meldungen'}), ungeprüft`
+        : p.quelle === 'website' ? `Von der Laden-Website${p.preisart === 'Bestellshop' ? ' (Bestellshop, an der Theke evtl. günstiger)' : ''}, ungeprüft`
         : QUELLEN_NAMEN[p.quelle] ? `Preis laut ${QUELLEN_NAMEN[p.quelle]}, ungeprüft` : 'Online-Preis, ungeprüft';
       const wann = p.stand_ungefaehr ? 'ca. ' + (p.stand || '').slice(0, 4) : monatJahr(p.stand);
       return esc(art + (wann ? ' · ' + wann : '') + (p.preisart === 'Lieferdienst' ? ' · Lieferpreis' : ''))
-        + (p.link ? ` · <a href="${esc(p.link)}" target="_blank" rel="noopener nofollow">Beitrag</a>` : '');
+        + (p.link ? ` · <a href="${esc(p.link)}" target="_blank" rel="noopener nofollow">${p.quelle === 'website' ? 'Speisekarte' : 'Beitrag'}</a>` : '');
     }
     // "Aktion am 15.11.2026 (vorbei): Text" bzw. "Aktion vom 31.08. bis 02.09.2026 (vorbei): Text"
     function aktionZeile(a) {
@@ -838,7 +839,7 @@
           return nachName(a, b);
         });
       }
-      const hinweis = '<div class="hinweis">Preis = günstigster normaler Döner im Brot. Grau = ungeprüft (online, Lieferdienst, Reddit, Bluesky oder von Besuchern gemeldet, höchstens 12 Monate alt).</div>';
+      const hinweis = '<div class="hinweis">Preis = günstigster normaler Döner im Brot. Grau = ungeprüft (online, Laden-Website, Lieferdienst, Reddit, Bluesky oder von Besuchern gemeldet, höchstens 12 Monate alt).</div>';
       $('liste-inhalt').innerHTML = sichtbar.length ? hinweis + sortiert.map(zeile).join('') : '<div class="leer">Keine Läden für diese Auswahl.</div>';
     }
 
@@ -938,6 +939,14 @@
         (l.netz_erwaehnungen = l.netz_erwaehnungen || []).push(e);
         (e.preise || []).forEach(p => (l.online_preise = l.online_preise || []).push(
           { typ: p.typ, preis_eur: p.preis_eur, quelle: e.quelle, stand: e.datum, preisart: 'Nutzerbeitrag', link: e.link, netz: true }));
+      });
+      // Preise von der eigenen Website des Ladens (Speisekarte), automatisch gelesen, ungeprüft
+      (NETZ.speisekarten || []).forEach(p => {
+        const l = nachId.get(p.laden_id); if (!l) return;
+        // ältere Speisekarten-Preise desselben Produkts (z. B. von speisekarte.de) ersetzt der neuere von der Laden-Website
+        l.online_preise = (l.online_preise || []).filter(o => !(o.typ === p.typ && o.preisart === 'Speisekarte online' && (o.stand || '') <= p.stand));
+        l.online_preise.push(
+          { typ: p.typ, preis_eur: p.preis_eur, quelle: 'website', stand: p.stand, preisart: p.bestellshop ? 'Bestellshop' : 'Speisekarte online', link: p.link, netz: true });
       });
       meldungenSetzen(NETZ.meldungen || [], nachId);
     }
