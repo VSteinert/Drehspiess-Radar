@@ -507,7 +507,9 @@
     // jüngstes Datum, an dem das Netz-Radar bei diesem Laden etwas Neues gefunden hat (nur die letzten 7 Tage)
     function radarNeu(l) {
       const d = [l.netz_neu, ...(l.netz_erwaehnungen || []).map(e => e.erfasst),
-        ...(l.online_preise || []).filter(p => p.quelle === 'besucher').map(p => p.stand)].filter(x => x && x >= HEUTE_7).sort();
+        ...(l.online_preise || []).filter(p => p.quelle === 'besucher').map(p => p.stand),
+        // Website-Preise nur, wenn sie auf der Karte auch zu sehen sind (bei geprüften Läden gilt der geprüfte Preis)
+        ...(l.preis_verifiziert ? [] : (l.online_preise || []).filter(p => p.quelle === 'website').map(p => p.erfasst || p.stand))].filter(x => x && x >= HEUTE_7).sort();
       return d.length ? d[d.length - 1] : '';
     }
     const istNeu = l => netzNeu(l) || !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
@@ -946,7 +948,7 @@
         // ältere Speisekarten-Preise desselben Produkts (z. B. von speisekarte.de) ersetzt der neuere von der Laden-Website
         l.online_preise = (l.online_preise || []).filter(o => !(o.typ === p.typ && o.preisart === 'Speisekarte online' && (o.stand || '') <= p.stand));
         l.online_preise.push(
-          { typ: p.typ, preis_eur: p.preis_eur, quelle: 'website', stand: p.stand, preisart: p.bestellshop ? 'Bestellshop' : 'Speisekarte online', link: p.link, netz: true });
+          { typ: p.typ, preis_eur: p.preis_eur, quelle: 'website', stand: p.stand, erfasst: p.erfasst, preisart: p.bestellshop ? 'Bestellshop' : 'Speisekarte online', link: p.link, netz: true });
       });
       meldungenSetzen(NETZ.meldungen || [], nachId);
     }
