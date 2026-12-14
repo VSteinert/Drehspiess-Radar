@@ -38,7 +38,7 @@ KOPF = {"User-Agent": f"{NAME}/1.0 (privates Lernprojekt; liest einmal im Monat 
 
 PRUEF_TAGE = 30              # jede Website höchstens einmal in 30 Tagen
 FEHLER_TAGE = 7              # war die Seite nicht erreichbar: in einer Woche nochmal
-LAEDEN_PRO_LAUF = 6          # hält die KI-Anfragen klein (das Gratis-Kontingent teilen sich alle Teile des Radars)
+LAEDEN_PRO_LAUF = 12         # hält die KI-Anfragen klein (das Gratis-Kontingent teilen sich alle Teile des Radars)
 SEITEN_PRO_LADEN = 4         # Startseite + höchstens 3 Speisekarten-Seiten/PDFs
 BILDER_PRO_LADEN = 3
 TEXT_ZEICHEN = 9000          # so viel Speisekarten-Text bekommt die KI höchstens
@@ -325,9 +325,13 @@ def speisekarten(laeden, protokoll):
             alt = archiv.get(l["id"], {})
             # Preise bleiben mit ihrem Datum stehen, wenn die Seite diesmal nur nicht erreichbar war
             if e["ergebnis"] == "fehler" and alt.get("preise"):
-                e.update(preise=alt["preise"], url=alt.get("url"), stand=alt.get("stand"), bestellshop=alt.get("bestellshop", False))
+                e.update(preise=alt["preise"], url=alt.get("url"), stand=alt.get("stand"), bestellshop=alt.get("bestellshop", False),
+                         gefunden_am=alt.get("gefunden_am") or alt.get("stand"))
             elif e.get("preise"):
                 e["stand"] = heute.isoformat()
+                # "neu gefunden" nur, wenn es vorher keine oder andere Preise gab (sonst wäre jeder Monats-Check wieder "neu")
+                gleich = sorted((p["typ"], p["preis_eur"]) for p in e["preise"]) == sorted((p["typ"], p["preis_eur"]) for p in alt.get("preise", []))
+                e["gefunden_am"] = (alt.get("gefunden_am") or alt.get("stand")) if gleich and alt.get("stand") else heute.isoformat()
             archiv[l["id"]] = e
             protokoll.append(f"Speisekarte {l['id']}: {e['ergebnis']}"
                              + (" " + ", ".join(f"{p['typ']} {p['preis_eur']:.2f} €" for p in e.get("preise", [])) if e.get("preise") else "")
@@ -338,6 +342,7 @@ def speisekarten(laeden, protokoll):
     archiv = {k: v for k, v in archiv.items() if k in ids}
     ARCHIV.parent.mkdir(exist_ok=True)
     ARCHIV.write_text(json.dumps(archiv, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    return [{"laden_id": k, "typ": p["typ"], "preis_eur": p["preis_eur"], "stand": v["stand"], "link": v.get("url", ""),
+    return [{"laden_id": k, "typ": p["typ"], "preis_eur": p["preis_eur"], "stand": v["stand"],
+             "erfasst": v.get("gefunden_am") or v["stand"], "link": v.get("url", ""),
              **({"bestellshop": True} if v.get("bestellshop") else {})}
             for k, v in sorted(archiv.items()) if v.get("stand") for p in v.get("preise", [])]
