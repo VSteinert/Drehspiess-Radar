@@ -28,7 +28,14 @@
 "link": "https://bsky.app/profile/blickfang.eurosky.social/post/3n4jvfh7cyk27",
 "art": "erwaehnung",
 "preise": [],
-"text": "kunde: was ist das denn?\n\nnurman: ein döner. \nfleisch, salat und zwiebeln im brot.\n\nkunde: und wie isst man das?\n\nnurman: am besten mit beiden händen.\n\nkunde: ich nehme eins.\n\nnurman: macht 1,50 mark.\n\nBerlin, Bahnhof Zoo (1972)"
+"text": "kunde: was ist das denn?\n\nnurman: ein döner. \nfleisch, salat und zwiebeln im brot.\n\nkunde: und wie isst man das?\n\nnurman: am besten mit beiden händen.\n\nkunde: ich nehme eins.\n\nnurman: macht 1,50 mark.\n\nBerlin, Bahnhof Zoo (1972)",
+"ki": {
+"art": "preis",
+"preise": [],
+"laden": "",
+"strasse": "Bahnhof Zoo",
+"satz": "Ein Döner kostet 1,50 Mark"
+}
 },
 "bsky:3n4jsxu46ln2u": {
 "quelle": "bluesky",
@@ -36,7 +43,14 @@
 "link": "https://bsky.app/profile/de-nachrichten.bsky.social/post/3n4jsxu46ln2u",
 "art": "erwaehnung",
 "preise": [],
-"text": "Das „Kebabi“ in Karlsruhe gewinnt internationales Döner-Ranking.  Den Imbiss gibt es seit 1971, Fans stehen Schlange. Berlin und Istanbul nicht in Top Ten."
+"text": "Das „Kebabi“ in Karlsruhe gewinnt internationales Döner-Ranking.  Den Imbiss gibt es seit 1971, Fans stehen Schlange. Berlin und Istanbul nicht in Top Ten.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Kebabi",
+"strasse": "",
+"satz": "Kebabi in Karlsruhe gewinnt internationales Döner-Ranking"
+}
 },
 "bsky:3n4i2qt7kr22m": {
 "quelle": "bluesky",
@@ -44,7 +58,14 @@
 "link": "https://bsky.app/profile/himberger.bsky.social/post/3n4i2qt7kr22m",
 "art": "erwaehnung",
 "preise": [],
-"text": "Berlin Hbf beim Dönermann.\nEin paar ältere Holländer lassen sich auf englisch erklären was Döner überhaupt ist und bestellen dann.\nAm Tisch entdeckt dann der eine von denen den Streuer mit dem roten Pulver und kippt sich das drauf wie Zucker in den Kaffee."
+"text": "Berlin Hbf beim Dönermann.\nEin paar ältere Holländer lassen sich auf englisch erklären was Döner überhaupt ist und bestellen dann.\nAm Tisch entdeckt dann der eine von denen den Streuer mit dem roten Pulver und kippt sich das drauf wie Zucker in den Kaffee.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Dönermann",
+"strasse": "Berlin Hbf",
+"satz": "Einige Holländer entdecken den Döner"
+}
 },
 "bsky:3n4hqmgaaaw2q": {
 "quelle": "bluesky",
@@ -52,7 +73,14 @@
 "link": "https://bsky.app/profile/stuttgarter-zeitung.de/post/3n4hqmgaaaw2q",
 "art": "erwaehnung",
 "preise": [],
-"text": "Laut eines neuen Kebab-Rankings eines Reisemagazins befindet sich der beste Döner-Laden der Welt nicht in Berlin, sondern in Karlsruhe. In die Liste haben es weitere Imbisse aus Baden-Württemberg geschafft."
+"text": "Laut eines neuen Kebab-Rankings eines Reisemagazins befindet sich der beste Döner-Laden der Welt nicht in Berlin, sondern in Karlsruhe. In die Liste haben es weitere Imbisse aus Baden-Württemberg geschafft.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Der beste Döner-Laden der Welt befindet sich in Karlsruhe"
+}
 },
 "bsky:3n4goqo7jw22i": {
 "quelle": "bluesky",
@@ -60,7 +88,14 @@
 "link": "https://bsky.app/profile/tannenzaepfle.bsky.social/post/3n4goqo7jw22i",
 "art": "erwaehnung",
 "preise": [],
-"text": "As someone who lives in Germany, the best thing that ever happened to German cuisine was immigration. Berlin without Döner Kebab wouldn't be the same."
+"text": "As someone who lives in Germany, the best thing that ever happened to German cuisine was immigration. Berlin without Döner Kebab wouldn't be the same.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner Kebab ist ein wichtiger Teil der Berliner Küche"
+}
 },
 "bsky:3n4evmonwkk2c": {
 "quelle": "bluesky",
@@ -68,7 +103,14 @@
 "link": "https://bsky.app/profile/bjoernziemen.bsky.social/post/3n4evmonwkk2c",
 "art": "erwaehnung",
 "preise": [],
-"text": "Für die Berliner*innen: Übersichtskarte mit den aktuellen Dönerpreisen in der Stadt 😆 kebabprice.de"
+"text": "Für die Berliner*innen: Übersichtskarte mit den aktuellen Dönerpreisen in der Stadt 😆 kebabprice.de",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Übersichtskarte mit aktuellen Dönerpreisen in Berlin"
+}
 },
 "bsky:3n4auzkkbe22r": {
 "quelle": "bluesky",
@@ -76,7 +118,14 @@
 "link": "https://bsky.app/profile/mostafadiewahrheit.bsky.social/post/3n4auzkkbe22r",
 "art": "erwaehnung",
 "preise": [],
-"text": "Mashallah ehrlicher vertrauenswürdiger „ Ausweis Muslim „😍: \n\n#deutschland #spandau #döner #berlin #fürdich"
+"text": "Mashallah ehrlicher vertrauenswürdiger „ Ausweis Muslim „😍: \n\n#deutschland #spandau #döner #berlin #fürdich",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Spandau",
+"satz": "Ehrlicher Döner-Verkäufer in Spandau"
+}
 },
 "bsky:3n472alkwu22e": {
 "quelle": "bluesky",
@@ -84,7 +133,14 @@
 "link": "https://bsky.app/profile/mostafadiewahrheit.bsky.social/post/3n472alkwu22e",
 "art": "erwaehnung",
 "preise": [],
-"text": "#döner #spandau #Essen #berlin #fürdich"
+"text": "#döner #spandau #Essen #berlin #fürdich",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Spandau",
+"satz": "Döner in Spandau"
+}
 },
 "bsky:3n3zc7qncml2b": {
 "quelle": "bluesky",
@@ -92,7 +148,14 @@
 "link": "https://bsky.app/profile/hauptstadtfurs.org/post/3n3zc7qncml2b",
 "art": "erwaehnung",
 "preise": [],
-"text": "Trying out Döner with fried Bhatura bread instead of classic bread at bite. on 16 December 2026. Furries, come join us from 17:00 at Friedrichstraße 41, Berlin. Registration is open at https://events.hauptstadtfurs.org/events/Doenerdrach_Dez26 #Berlin #Furry"
+"text": "Trying out Döner with fried Bhatura bread instead of classic bread at bite. on 16 December 2026. Furries, come join us from 17:00 at Friedrichstraße 41, Berlin. Registration is open at https://events.hauptstadtfurs.org/events/Doenerdrach_Dez26 #Berlin #Furry",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Friedrichstraße",
+"satz": "Döner-Veranstaltung mit Fried Bhatura Brot"
+}
 },
 "bsky:3n3yye5cpek2f": {
 "quelle": "bluesky",
@@ -100,7 +163,14 @@
 "link": "https://bsky.app/profile/murxteller.bsky.social/post/3n3yye5cpek2f",
 "art": "erwaehnung",
 "preise": [],
-"text": "Beim Parteitag in Berlin gab es auch extra veganen Döner..."
+"text": "Beim Parteitag in Berlin gab es auch extra veganen Döner...",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Veganer Döner auf Parteitag in Berlin"
+}
 },
 "bsky:3n3tqsgr6hc2j": {
 "quelle": "bluesky",
@@ -108,7 +178,14 @@
 "link": "https://bsky.app/profile/robertklages.bsky.social/post/3n3tqsgr6hc2j",
 "art": "erwaehnung",
 "preise": [],
-"text": "Der Rapper Sido und Döner-Checker Can F. Kennedy haben einen Döner kreiert, der aufgebaut ist wie ein Tannenbaum. Es gibt ihn exklusiv zu den Weihnachtskonzerten in Berlin. Ich habe ihn gekostet. \n\nEs gibt noch eine Möglichkeit, das Ding zu kosten. \n\nwww.tagesspiegel.de/berlin/mit-g..."
+"text": "Der Rapper Sido und Döner-Checker Can F. Kennedy haben einen Döner kreiert, der aufgebaut ist wie ein Tannenbaum. Es gibt ihn exklusiv zu den Weihnachtskonzerten in Berlin. Ich habe ihn gekostet. \n\nEs gibt noch eine Möglichkeit, das Ding zu kosten. \n\nwww.tagesspiegel.de/berlin/mit-g...",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Spezieller Weihnachts-Döner in Berlin"
+}
 },
 "bsky:3n3tecv5rjc25": {
 "quelle": "bluesky",
@@ -116,7 +193,14 @@
 "link": "https://bsky.app/profile/bastila110.eurosky.social/post/3n3tecv5rjc25",
 "art": "erwaehnung",
 "preise": [],
-"text": "Aus Berlin?\n\nDöner kommt doch aus Berlin.\n\nJesus war ein Berliner!\n\nGefüllt mit Heiliger Geist.\n\n/s"
+"text": "Aus Berlin?\n\nDöner kommt doch aus Berlin.\n\nJesus war ein Berliner!\n\nGefüllt mit Heiliger Geist.\n\n/s",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Scherzhafte Bemerkung über Döner-Herkunft"
+}
 },
 "bsky:3n3o7h467f22v": {
 "quelle": "bluesky",
@@ -124,7 +208,14 @@
 "link": "https://bsky.app/profile/bwinter.bsky.social/post/3n3o7h467f22v",
 "art": "erwaehnung",
 "preise": [],
-"text": "I think Berlin sauce would have to be that spicy one they put on Döner kebabs. Or possibly curry."
+"text": "I think Berlin sauce would have to be that spicy one they put on Döner kebabs. Or possibly curry.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Berliner Sauce in Döner-Kebabs"
+}
 },
 "bsky:3n3mokuqni22b": {
 "quelle": "bluesky",
@@ -132,7 +223,14 @@
 "link": "https://bsky.app/profile/schnoerpsel.de/post/3n3mokuqni22b",
 "art": "erwaehnung",
 "preise": [],
-"text": "wenn du fancy teuren ich-war-in-berlin-döner willst, dann geh zu daddy (jaja), der ist wenigstens auch noch gut. war er zumindest mal.\n\nmaps.app.goo.gl/Pjh35CWwVK4U..."
+"text": "wenn du fancy teuren ich-war-in-berlin-döner willst, dann geh zu daddy (jaja), der ist wenigstens auch noch gut. war er zumindest mal.\n\nmaps.app.goo.gl/Pjh35CWwVK4U...",
+"ki": {
+"art": "preis",
+"preise": [],
+"laden": "Daddy",
+"strasse": "",
+"satz": "Teurer Döner bei Daddy"
+}
 },
 "bsky:3n3dbq3qr7s2x": {
 "quelle": "bluesky",
@@ -140,7 +238,14 @@
 "link": "https://bsky.app/profile/bellarocca3.bsky.social/post/3n3dbq3qr7s2x",
 "art": "erwaehnung",
 "preise": [],
-"text": "doener.io/doener-stati...\nWie viele Dönerläden gibt es in Deutschland?\nBranchenschätzungen (ATDID) \ngehen von über 16.000 Dönerläden \nWie viele Dönerläden gibt es in Berlin?\ndoener.io zählt aktuell 966 Dönerläden in Berlin. Damit ist Berlin die Stadt mit den meisten erfassten Dönerläden Deutschlands"
+"text": "doener.io/doener-stati...\nWie viele Dönerläden gibt es in Deutschland?\nBranchenschätzungen (ATDID) \ngehen von über 16.000 Dönerläden \nWie viele Dönerläden gibt es in Berlin?\ndoener.io zählt aktuell 966 Dönerläden in Berlin. Damit ist Berlin die Stadt mit den meisten erfassten Dönerläden Deutschlands",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Anzahl der Dönerläden in Berlin"
+}
 },
 "bsky:3n3c6r2vyld2t": {
 "quelle": "bluesky",
@@ -148,7 +253,14 @@
 "link": "https://bsky.app/profile/rainmaker1973-m.bsky.social/post/3n3c6r2vyld2t",
 "art": "erwaehnung",
 "preise": [],
-"text": "Homemade Turkish chicken döner Fun fact: döner kebab is a dish of Turkish origin created and popularized in 1970s West Berlin by Turkish immigrants [📹 turkuazkitchen]\n\nRepost of @CaptivatingVibe:\n\nOriginal post"
+"text": "Homemade Turkish chicken döner Fun fact: döner kebab is a dish of Turkish origin created and popularized in 1970s West Berlin by Turkish immigrants [📹 turkuazkitchen]\n\nRepost of @CaptivatingVibe:\n\nOriginal post",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ursprung des Döner Kebabs in West-Berlin"
+}
 },
 "bsky:3n3agualbsk2k": {
 "quelle": "bluesky",
@@ -156,7 +268,14 @@
 "link": "https://bsky.app/profile/uchimatador.bsky.social/post/3n3agualbsk2k",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nothing hurts more than thinking about how no döner place here will ever be as good as the kebab shop in any random berlin s-bahn station, it's unreal how true this is"
+"text": "Nothing hurts more than thinking about how no döner place here will ever be as good as the kebab shop in any random berlin s-bahn station, it's unreal how true this is",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Kein Döner in der Stadt ist so gut wie in Berlin"
+}
 },
 "bsky:3n3a3t5jfi225": {
 "quelle": "bluesky",
@@ -164,7 +283,14 @@
 "link": "https://bsky.app/profile/herrgesangsverein.eurosky.social/post/3n3a3t5jfi225",
 "art": "erwaehnung",
 "preise": [],
-"text": "Die letzte Etappe meiner Heimreise. Raus aufs Land mit dem Dorfschnellbus. Am Außenrand der Stadt gibt es Berlin Döner."
+"text": "Die letzte Etappe meiner Heimreise. Raus aufs Land mit dem Dorfschnellbus. Am Außenrand der Stadt gibt es Berlin Döner.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Berlin Döner",
+"strasse": "",
+"satz": "Berlin Döner am Außenrand der Stadt"
+}
 },
 "bsky:3n376qejlik2a": {
 "quelle": "bluesky",
@@ -172,7 +298,14 @@
 "link": "https://bsky.app/profile/stephanklawitter.bsky.social/post/3n376qejlik2a",
 "art": "erwaehnung",
 "preise": [],
-"text": "Während sich die Union noch an sich selbst berauscht für eine Stromsteuersenkung, von der der Einzelne sich einen halben Döner leisten kann, wird dieser halbe Döner schon an die Energieversorger umverteilt. Weniger Staatseinnahmen, mehr Konzernprofite!👍\n\nwww.tagesspiegel.de/berlin/dpa-v..."
+"text": "Während sich die Union noch an sich selbst berauscht für eine Stromsteuersenkung, von der der Einzelne sich einen halben Döner leisten kann, wird dieser halbe Döner schon an die Energieversorger umverteilt. Weniger Staatseinnahmen, mehr Konzernprofite!👍\n\nwww.tagesspiegel.de/berlin/dpa-v...",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein halber Döner wird durch Stromsteuersenkung teurer"
+}
 },
 "bsky:3n35qkrigfw2g": {
 "quelle": "bluesky",
@@ -180,7 +313,14 @@
 "link": "https://bsky.app/profile/berlin-news-en.bsky.social/post/3n35qkrigfw2g",
 "art": "erwaehnung",
 "preise": [],
-"text": "rbb24.de: After fatal shots fired at a 29-year-old man in front of a döner snack bar in Berlin-Lichtenberg, the shooter was sentenced to nine years in prison."
+"text": "rbb24.de: After fatal shots fired at a 29-year-old man in front of a döner snack bar in Berlin-Lichtenberg, the shooter was sentenced to nine years in prison.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Berlin-Lichtenberg",
+"satz": "Schüsse vor einem Döner-Imbiss in Berlin-Lichtenberg"
+}
 },
 "bsky:3n35qjhesek2o": {
 "quelle": "bluesky",
@@ -188,7 +328,14 @@
 "link": "https://bsky.app/profile/rbb24.de/post/3n35qjhesek2o",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nach tödlichen Schüssen auf einen 29-jährigen Mann vor einem Döner-Imbiss in Berlin-Lichtenberg ist der Schütze zu neun Jahren Haft verurteilt worden."
+"text": "Nach tödlichen Schüssen auf einen 29-jährigen Mann vor einem Döner-Imbiss in Berlin-Lichtenberg ist der Schütze zu neun Jahren Haft verurteilt worden.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Berlin-Lichtenberg",
+"satz": "Schüsse vor einem Döner-Imbiss in Berlin-Lichtenberg"
+}
 },
 "bsky:3n333mn7mn22t": {
 "quelle": "bluesky",
@@ -196,7 +343,14 @@
 "link": "https://bsky.app/profile/ccornelsen.bsky.social/post/3n333mn7mn22t",
 "art": "erwaehnung",
 "preise": [],
-"text": "Aber Döner ist doch nur \"Original\" aus Berlin! 🤔"
+"text": "Aber Döner ist doch nur \"Original\" aus Berlin! 🤔",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner ist doch nur Original aus Berlin"
+}
 },
 "bsky:3n32oyiofos2z": {
 "quelle": "bluesky",
@@ -204,7 +358,14 @@
 "link": "https://bsky.app/profile/exwuschel.bsky.social/post/3n32oyiofos2z",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nothing beats a Berlin Döner at 2am."
+"text": "Nothing beats a Berlin Döner at 2am.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein Berliner Döner um 2 Uhr morgens ist unschlagbar"
+}
 },
 "bsky:3n32kkwge5k2q": {
 "quelle": "bluesky",
@@ -217,7 +378,19 @@
 "preis_eur": 5.0
 }
 ],
-"text": "5 Euro der #döner am Stutti in Berlin! Na, guten Appetit! #damals, als noch alles besser war, zahlte ich die Hälfte #auchmitzwiebeln und #mitknoblauchsauce. Die deutsche Wirtschaft muss dringend beatmet werden."
+"text": "5 Euro der #döner am Stutti in Berlin! Na, guten Appetit! #damals, als noch alles besser war, zahlte ich die Hälfte #auchmitzwiebeln und #mitknoblauchsauce. Die deutsche Wirtschaft muss dringend beatmet werden.",
+"ki": {
+"art": "preis",
+"preise": [
+{
+"typ": "Döner",
+"preis_eur": 5.0
+}
+],
+"laden": "Stutti",
+"strasse": "",
+"satz": "Döner am Stutti in Berlin für 5 Euro"
+}
 },
 "bsky:3n2z2f72m52bs": {
 "quelle": "bluesky",
@@ -225,7 +398,14 @@
 "link": "https://bsky.app/profile/quarkbaellchen.bsky.social/post/3n2z2f72m52bs",
 "art": "erwaehnung",
 "preise": [],
-"text": "München: Gute Leberkässemmeln\nBerlin: Endlich guter Döner\nHamburg: Der Mann kocht\nKöln: Gutes Mettbrötchen\nWiesbaden: Handkäs und Äppler\n\nLiebe alles daran!"
+"text": "München: Gute Leberkässemmeln\nBerlin: Endlich guter Döner\nHamburg: Der Mann kocht\nKöln: Gutes Mettbrötchen\nWiesbaden: Handkäs und Äppler\n\nLiebe alles daran!",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Guter Döner in Berlin"
+}
 },
 "bsky:3n2tuosdlk32o": {
 "quelle": "bluesky",
@@ -233,7 +413,14 @@
 "link": "https://bsky.app/profile/smarthomekompass.bsky.social/post/3n2tuosdlk32o",
 "art": "erwaehnung",
 "preise": [],
-"text": "Vegane Döner und Donuts, Berlin liefert wirklich 😄"
+"text": "Vegane Döner und Donuts, Berlin liefert wirklich 😄",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Vegane Döner in Berlin"
+}
 },
 "bsky:3n2trezbjjs2r": {
 "quelle": "bluesky",
@@ -241,7 +428,14 @@
 "link": "https://bsky.app/profile/oswiener.bsky.social/post/3n2trezbjjs2r",
 "art": "erwaehnung",
 "preise": [],
-"text": "Danke Berlin für Veganen Döner, Vegane Salami Pizza und diese Prachtteile!!!🥰😭"
+"text": "Danke Berlin für Veganen Döner, Vegane Salami Pizza und diese Prachtteile!!!🥰😭",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Veganer Döner in Berlin"
+}
 },
 "bsky:3n2rn5pxel22c": {
 "quelle": "bluesky",
@@ -249,7 +443,14 @@
 "link": "https://bsky.app/profile/yvanyara.bsky.social/post/3n2rn5pxel22c",
 "art": "erwaehnung",
 "preise": [],
-"text": "if they don't do the döner kebab for berlin i will be extremely disappointed jsjdhsih"
+"text": "if they don't do the döner kebab for berlin i will be extremely disappointed jsjdhsih",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner Kebab in Berlin"
+}
 },
 "bsky:3n2qcvrgzzk2t": {
 "quelle": "bluesky",
@@ -257,7 +458,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2qcvrgzzk2t",
 "art": "erwaehnung",
 "preise": [],
-"text": "walla fans heute wird noch krass seit gespannt was Don Mertlione heut knallt #rapper #neuesingle #newmusic #berlin #wedding #arschfick #döner #kebap #turkei #rapgott"
+"text": "walla fans heute wird noch krass seit gespannt was Don Mertlione heut knallt #rapper #neuesingle #newmusic #berlin #wedding #arschfick #döner #kebap #turkei #rapgott",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner in Berlin"
+}
 },
 "bsky:3n2p5e3dfdc2x": {
 "quelle": "bluesky",
@@ -265,7 +473,14 @@
 "link": "https://bsky.app/profile/elloko74.bsky.social/post/3n2p5e3dfdc2x",
 "art": "erwaehnung",
 "preise": [],
-"text": "Favoriten ist auch nur das Berlin Österreichs. Aber hey, Döner für 2.90."
+"text": "Favoriten ist auch nur das Berlin Österreichs. Aber hey, Döner für 2.90.",
+"ki": {
+"art": "preis",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner für 2.90 in Berlin"
+}
 },
 "bsky:3n2oru3hj5c23": {
 "quelle": "bluesky",
@@ -273,7 +488,14 @@
 "link": "https://bsky.app/profile/boeseraltermann.bsky.social/post/3n2oru3hj5c23",
 "art": "eroeffnung",
 "preise": [],
-"text": "Nein, tatsächlich bis 2020 etwa. Diese 99 Cent Döner gab es in Berlin richtig oft. Aktuell sind eröffnungspreise so 2.99 etwa."
+"text": "Nein, tatsächlich bis 2020 etwa. Diese 99 Cent Döner gab es in Berlin richtig oft. Aktuell sind eröffnungspreise so 2.99 etwa.",
+"ki": {
+"art": "aktion",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "99 Cent Döner in Berlin"
+}
 },
 "bsky:3n2ohlqwvec23": {
 "quelle": "bluesky",
@@ -286,7 +508,14 @@
 "preis_eur": 8.0
 }
 ],
-"text": "Döner mit Pommes für 8€?\n\nDieses Berlin muss ein sozialistisches Paradies sein!"
+"text": "Döner mit Pommes für 8€?\n\nDieses Berlin muss ein sozialistisches Paradies sein!",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner mit Pommes für 8€ in Berlin"
+}
 },
 "bsky:3n2nt6obizs2q": {
 "quelle": "bluesky",
@@ -294,7 +523,14 @@
 "link": "https://bsky.app/profile/jensfoell.de/post/3n2nt6obizs2q",
 "art": "erwaehnung",
 "preise": [],
-"text": "I will never know what a Berlin chicken sandwich is like because whenever I am there I’m compelled to eat Döner for every meal. And I have no regrets."
+"text": "I will never know what a Berlin chicken sandwich is like because whenever I am there I’m compelled to eat Döner for every meal. And I have no regrets.",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ich esse immer Döner in Berlin"
+}
 },
 "bsky:3n2nlcvqkcs2s": {
 "quelle": "bluesky",
@@ -302,7 +538,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2nlcvqkcs2s",
 "art": "erwaehnung",
 "preise": [],
-"text": "Maschalla Guten Morgen aus Berlin walla ey hab ich win hunger ey jetz aber yallah zum Döner #berlin #single #hotboy #döner"
+"text": "Maschalla Guten Morgen aus Berlin walla ey hab ich win hunger ey jetz aber yallah zum Döner #berlin #single #hotboy #döner",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Hunger auf Döner in Berlin"
+}
 },
 "bsky:3n2lyretjek2z": {
 "quelle": "bluesky",
@@ -310,7 +553,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2lyretjek2z",
 "art": "erwaehnung",
 "preise": [],
-"text": "Habibi is bester Döner im Berlin Müller Döner 101 maschalla\n#döner #berlin #berlinwedding #fressen #foodporn"
+"text": "Habibi is bester Döner im Berlin Müller Döner 101 maschalla\n#döner #berlin #berlinwedding #fressen #foodporn",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Müller Döner",
+"strasse": "",
+"satz": "Müller Döner ist der beste Döner in Berlin"
+}
 },
 "bsky:3n2lle52rq22s": {
 "quelle": "bluesky",
@@ -318,7 +568,14 @@
 "link": "https://bsky.app/profile/jayartphoto.bsky.social/post/3n2lle52rq22s",
 "art": "erwaehnung",
 "preise": [],
-"text": "Dort ist sogar ein Wachsfiguren museum, fast wie in Berlin nur ohne Döner"
+"text": "Dort ist sogar ein Wachsfiguren museum, fast wie in Berlin nur ohne Döner",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Keine Döner wie in Berlin"
+}
 },
 "bsky:3n2jnuayyxm2w": {
 "quelle": "bluesky",
@@ -326,7 +583,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2jnuayyxm2w",
 "art": "erwaehnung",
 "preise": [],
-"text": "Gebt euch meine neue Single \n\nRED BULL DÖNER EIER KRATZEN yo\n\n#rap #newmusic #berlinlebt #berlin #rapper"
+"text": "Gebt euch meine neue Single \n\nRED BULL DÖNER EIER KRATZEN yo\n\n#rap #newmusic #berlinlebt #berlin #rapper",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Neue Single mit Döner-Bezug in Berlin"
+}
 },
 "bsky:3n2j7w7yud225": {
 "quelle": "bluesky",
@@ -334,7 +598,14 @@
 "link": "https://bsky.app/profile/dasbinich97.bsky.social/post/3n2j7w7yud225",
 "art": "erwaehnung",
 "preise": [],
-"text": "Erstmal Döner zum frühstück in Berlin"
+"text": "Erstmal Döner zum frühstück in Berlin",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner zum Frühstück in Berlin"
+}
 },
 "bsky:3n2ivk7gews25": {
 "quelle": "bluesky",
@@ -342,7 +613,14 @@
 "link": "https://bsky.app/profile/brueckenkaffee.bsky.social/post/3n2ivk7gews25",
 "art": "erwaehnung",
 "preise": [],
-"text": "Bei mir gibt es Berlin Döner 2. \nImmerhin hat der noch Lammdöner und nicht dieses Putenzeugs, dass nach gar nichts schmeckt. \n\nMit Pfannkuchen? Mit Füllung? :-D"
+"text": "Bei mir gibt es Berlin Döner 2. \nImmerhin hat der noch Lammdöner und nicht dieses Putenzeugs, dass nach gar nichts schmeckt. \n\nMit Pfannkuchen? Mit Füllung? :-D",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Berlin Döner 2",
+"strasse": "",
+"satz": "Berlin Döner 2 hat Lammdöner"
+}
 },
 "bsky:3n2gsqogew22s": {
 "quelle": "bluesky",
@@ -350,7 +628,14 @@
 "link": "https://bsky.app/profile/teddy1000tod.bsky.social/post/3n2gsqogew22s",
 "art": "erwaehnung",
 "preise": [],
-"text": "In Berlin wäre diese Entlastung PRO MONAT nicht mal 1 Döner & 1 Cola 🤦‍♂️\n\nJETZT WIRD ALLES ANDERS!1!!"
+"text": "In Berlin wäre diese Entlastung PRO MONAT nicht mal 1 Döner & 1 Cola 🤦‍♂️\n\nJETZT WIRD ALLES ANDERS!1!!",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner und Cola in Berlin sind teuer"
+}
 },
 "bsky:3n2gbogioms2e": {
 "quelle": "bluesky",
@@ -1037,7 +1322,7 @@
 "link": "https://bsky.app/profile/francesca-b.bsky.social/post/3n26wfxexa22j",
 "art": "aktion",
 "preise": [],
-"text": "In 2022, inflation averaged 8% in Germany, the highest level in the country’s postwar history. The price of a kebab rocketed further still. While hikes of 50% have been seen across Berlin, other cities have witnessed even larger rises."
+"laden_id": null
 },
 "bsky:3mzxv73wbzs2a": {
 "quelle": "bluesky",
