@@ -38,7 +38,8 @@
       <h3>Woher die Daten kommen</h3>
       <p>Angefangen hat es im Mai 2026 mit 92 Läden aus eigenen Besuchen und der Sammlung eines Freundes. Nach einer langen Pause kamen im November rund 700 Läden aus OpenStreetMap dazu, einer freien Kartendatenbank. Danach habe ich aufgeräumt: 18 Läden sind wieder rausgeflogen, weil sie geschlossen hatten oder gar keinen Döner verkaufen.</p>
       <p>Preise im Netz zu finden war mühsam. Bei 151 Läden habe ich gezielt gesucht und nur 14 Preise gefunden, denen ich traue. Viel mehr brachte die Reddit-Community r/doener, in der Leute Fotos von ihrem Döner posten, mit Laden und Preis im Titel. Aus 157 Beiträgen wurden 65 eindeutige Preise. Die habe ich einmalig zusammengetragen und zugeordnet. Neueröffnungen und Eröffnungsangebote stammen von mydealz und aus der Berliner Lokalpresse.</p>
-      <p>Seit Dezember 2026 läuft das <strong>Netz-Radar</strong>. Es schaut alle sechs Stunden, ob in OpenStreetMap ein Dönerladen neu dazugekommen ist, und durchsucht jede Stunde Bluesky, Mastodon und mydealz. Behalten wird nur ein Beitrag, der Döner und Berlin oder einen Berliner Ortsteil nennt. Preise liest es mit festen Regeln aus dem Text. Den Ladenbestand vom 27.11.2026 verändert es nie: Seine Funde stehen getrennt daneben, mit Link zum Beitrag.</p>
+      <p>Seit Dezember 2026 läuft das <strong>Netz-Radar</strong>. Es schaut alle sechs Stunden, ob in OpenStreetMap ein Dönerladen neu dazugekommen ist, und durchsucht jede Stunde Bluesky, Mastodon und mydealz. Behalten wird nur ein Beitrag, der Döner und Berlin oder einen Berliner Ortsteil nennt. Preise, Läden und Eröffnungsaktionen liest eine kostenlose KI (Cloudflare Workers AI) aus dem Text. Fällt sie aus, gelten feste Regeln. Den Ladenbestand vom 27.11.2026 verändert es nie: Seine Funde stehen getrennt daneben, mit Link zum Beitrag.</p>
+      <p>Außerdem kann jeder Besucher auf der Karte anonym melden, was ein Döner in einem Laden kostet. Die Meldung erscheint als „gemeldet, ungeprüft“. Gibt es mehrere, zählt der mittlere Wert, damit ein einzelner Ausreißer nichts verfälscht.</p>
       <p>Der erste Lauf am 13.12.2026 hat gezeigt, wie dünn diese Quellen sind: 176 Beiträge aus den letzten zwölf Monaten, nur 7 davon nannten einen Laden eindeutig, und keiner davon einen Preis.</p>
 
       <h3>Wann ich einer Angabe traue</h3>
@@ -61,13 +62,13 @@
       <p>Dazu kommen Lücken: Nur etwa jeder zehnte Laden hat einen aktuellen Preis. Die meisten Preise gibt es in Mitte, Friedrichshain-Kreuzberg, Charlottenburg-Wilmersdorf, Lichtenberg und Pankow. In Spandau, Reinickendorf, Marzahn-Hellersdorf und Treptow-Köpenick hat bisher kein Laden einen aktuellen Preis.</p>
 
       <h3>Wie es weitergehen könnte</h3>
-      <p>Am meisten reizt mich eine Karte, die sich selbst aktuell hält. Wie das ohne laufende Kosten geht, habe ich beim <a href="https://vsteinert.github.io/Berlin-Radar/">Berlin-Radar</a> gelernt, das öffentliche Nachrichtenquellen alle zehn Minuten automatisch einsammelt. Mit derselben Technik läuft jetzt das Netz-Radar. Als Nächstes sollen eine kostenlose KI Preise und Läden genauer aus den Texten lesen und Besucher Preise direkt auf der Karte melden können, beides ebenfalls ohne laufende Kosten.</p>
+      <p>Am meisten reizt mich eine Karte, die sich selbst aktuell hält. Wie das ohne laufende Kosten geht, habe ich beim <a href="https://vsteinert.github.io/Berlin-Radar/">Berlin-Radar</a> gelernt, das öffentliche Nachrichtenquellen alle zehn Minuten automatisch einsammelt. Mit derselben Technik läuft jetzt das Netz-Radar, zusammen mit einer kostenlosen KI und einem Knopf zum Preismelden, alles ohne laufende Kosten. Ob Besucher den Knopf wirklich nutzen, wird sich zeigen. Davon hängt ab, ob die Lücken bei den Preisen kleiner werden.</p>
 
       <h3>Was ich mitnehme</h3>
       <p>Einer KI so genau zu sagen, was sie tun soll, dass das Richtige herauskommt, ist echte Arbeit. Noch wichtiger war, das Ergebnis jedes Mal zu prüfen, statt es zu glauben.</p>
       <p>Am meisten überrascht hat mich, wie schwer es ist, überhaupt an Daten zu kommen. Was öffentlich aussieht, ist für ein Programm oft verschlossen. Die besten Quellen waren am Ende offene Daten und Communitys.</p>
 
-      <p><em>Technik: statische Webseite (HTML, CSS, JavaScript), Karte mit Leaflet, Daten aus OpenStreetMap, Netz-Radar als stündlicher Python-Lauf mit GitHub Actions, Versionen mit Git, gehostet auf GitHub Pages. Gebaut mit Claude Code.</em></p>
+      <p><em>Technik: statische Webseite (HTML, CSS, JavaScript), Karte mit Leaflet, Daten aus OpenStreetMap, Netz-Radar als stündlicher Python-Lauf mit GitHub Actions, KI und Preis-Meldungen über Cloudflare Workers, Versionen mit Git, gehostet auf GitHub Pages. Gebaut mit Claude Code.</em></p>
     </article>
 
     <hr class="trenner" />
