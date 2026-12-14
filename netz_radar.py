@@ -16,6 +16,8 @@ alles, was das Netz-Radar findet, steht getrennt da und ist auf der Karte als un
    Eröffnungsangebote ("Döner für 1 €") zählen nie als normaler Preis, sondern als Aktion.
 4. Von Besuchern gemeldete Preise: holt sie vom Cloudflare-Worker (cloudflare/worker.js), wenn
    in einstellungen.js eine MELDE_ADRESSE steht, und legt eine Kopie in netz/meldungen.json ab.
+5. Preise von den eigenen Websites der Läden (Speisekarte als Text, PDF oder Bild), siehe speisekarten.py.
+   Ein paar Läden pro Lauf, jede Website höchstens alle 30 Tage. Braucht die Cloudflare-KI.
 
 Nur Python-Standardbibliothek.
 """
@@ -33,6 +35,8 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
+
+from speisekarten import speisekarten
 
 ORDNER = Path(__file__).resolve().parent
 ZUSTAND = ORDNER / "netz" / "zustand.json"
@@ -594,6 +598,11 @@ def main():
             protokoll.append(f"{quelle.__name__}: Fehler {str(e)[:120]}")
     erwaehnungen = beitraege_auswerten(zustand, laeden, funde, protokoll)
     archiv = meldungen(laeden, protokoll)
+    try:
+        website_preise = speisekarten(laeden, protokoll)
+    except Exception as e:
+        protokoll.append(f"speisekarten: Fehler {str(e)[:120]}")
+        website_preise = (js_laden(AUSGABE, "NETZ_DATEN").get("speisekarten", []) if AUSGABE.exists() else [])
 
     ausgabe = {
         "neu_entdeckt": zustand.get("neu_entdeckt", []),
@@ -601,6 +610,7 @@ def main():
         "erwaehnungen": [e for e in erwaehnungen if e["laden_id"]],
         "ohne_laden": sum(1 for e in erwaehnungen if not e["laden_id"]),
         "meldungen": meldungen_zusammenfassen(archiv),
+        "speisekarten": website_preise,
         "ki_aktiv": bool(os.environ.get("CF_API_TOKEN")),
     }
     # Nur speichern, wenn sich inhaltlich etwas geändert hat (oder einmal am Tag), sonst gäbe es stündlich eine Änderung
@@ -621,7 +631,8 @@ def main():
     ZUSTAND.write_text(json.dumps(zustand, ensure_ascii=False, indent=0), encoding="utf-8")
     protokoll.append(f"netz-daten.js {'neu geschrieben' if geaendert else 'unverändert'}: "
                      f"{len(ausgabe['neu_entdeckt'])} neu entdeckt, {len(ausgabe['erwaehnungen'])} Erwähnungen mit Laden, "
-                     f"{ausgabe['ohne_laden']} ohne Laden, {len(ausgabe['meldungen'])} gemeldete Preise")
+                     f"{ausgabe['ohne_laden']} ohne Laden, {len(ausgabe['meldungen'])} gemeldete Preise, "
+                     f"{len(ausgabe['speisekarten'])} Preise von Laden-Websites")
     for z in protokoll:
         log(z)
 
