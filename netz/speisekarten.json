@@ -501,5 +501,110 @@
   ],
   "geprueft_am": "2026-12-14",
   "website": "https://www.charlis-grillhaus.de"
+ },
+ "osm-node-13665634784": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.steakdoner199-berlin.de/",
+   "https://www.steakdoner199-berlin.de/colofon",
+   "https://www.steakdoner199-berlin.de/contact",
+   "https://www.steakdoner199-berlin.de/cookiestatement"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 9.9,
+    "typ": "Döner",
+    "zeile": "Döner im Brot Frisch gebackenes Fladenbrot, gefüllt mit zartem Döner - hauchdünn geschnittenes Kalbsfleisch vom Spieß. D"
+   },
+   {
+    "preis_eur": 10.9,
+    "typ": "Dürüm",
+    "zeile": "Döner Dürüm Dürüm, gefüllt mit zartem Döner - hauchdünn geschnittenes Kalbsfleisch vom Spieß. Dazu Knackiger Salat, Toma"
+   },
+   {
+    "preis_eur": 18.5,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller Reichhaltiger Teller mit zartem Döner - hauchdünn geschnittenes Kalbsfleisch vom Spieß. Dazu Knackiger Sala"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box Döner Box gefüllt mit zartem Döner - hauchdünn geschnittenes Kalbsfleisch vom Spieß. Dazu eine Beilage nach Wa"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.steakdoner199-berlin.de/",
+  "website": "https://www.steakdoner199-berlin.de/"
+ },
+ "osm-node-13839568986": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://kikerikis.vercel.app/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://kikerikis.vercel.app"
+ },
+ "osm-node-13839625952": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://baygun.netlify.app/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://baygun.netlify.app/"
+ },
+ "osm-node-1405821703": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "preise",
+  "gelesen": [
+   "https://www.toleranz-grillhaus-berlin-spandau.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.5,
+    "typ": "Döner",
+    "zeile": "Döner Kebab\nSaftiges Dönerfleisch, frisches Gemüse und Sauce nach Wahl, alles in warmem, knusprigem Brot.\n8,50 €"
+   },
+   {
+    "preis_eur": 9.5,
+    "typ": "Dürüm",
+    "zeile": "Dürüm Döner\nSaftiges Dönerfleisch, frisch vom Spieß, in einem dünnen, gerollten Fladenbrot (Dürüm) mit Salat und Sauce\n9"
+   },
+   {
+    "preis_eur": 11.0,
+    "typ": "Döner-Teller",
+    "zeile": "Döner Teller (klein)\nEine kleinere Portion saftiges Dönerfleisch, frisch vom Spieß, serviert mit einer Beilage, Salat un"
+   },
+   {
+    "preis_eur": 8.5,
+    "typ": "Dönerbox",
+    "zeile": "Döner Box (klein)\nEine kleine Döner Box, gefüllt mit saftigem Dönerfleisch und einer Beilage nach Wahl.\n8,50 €"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.toleranz-grillhaus-berlin-spandau.de/",
+  "website": "https://www.toleranz-grillhaus-berlin-spandau.de/"
+ },
+ "osm-node-14100817700": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://www.instagram.com/mucakebap.berlin"
+ },
+ "osm-node-14317430114": {
+  "art": "text",
+  "bestellshop": true,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.edessagrill-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.edessagrill-berlin.de/",
+  "website": "https://www.edessagrill-berlin.de/contact"
  }
 }

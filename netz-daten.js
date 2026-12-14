@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T16:23:46+00:00",
+ "stand": "2026-12-14T18:14:23+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -69,7 +69,7 @@ window.NETZ_DATEN = {
    "ki": false
   }
  ],
- "ohne_laden": 170,
+ "ohne_laden": 171,
  "meldungen": [],
  "speisekarten": [
   {
@@ -298,6 +298,70 @@ window.NETZ_DATEN = {
    "preis_eur": 9.5,
    "stand": "2026-12-14",
    "link": "https://www.mueller-doener-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-13665634784",
+   "typ": "Döner",
+   "preis_eur": 9.9,
+   "stand": "2026-12-14",
+   "link": "https://www.steakdoner199-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-13665634784",
+   "typ": "Dürüm",
+   "preis_eur": 10.9,
+   "stand": "2026-12-14",
+   "link": "https://www.steakdoner199-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-13665634784",
+   "typ": "Döner-Teller",
+   "preis_eur": 18.5,
+   "stand": "2026-12-14",
+   "link": "https://www.steakdoner199-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-13665634784",
+   "typ": "Dönerbox",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "link": "https://www.steakdoner199-berlin.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-1405821703",
+   "typ": "Döner",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-1405821703",
+   "typ": "Dürüm",
+   "preis_eur": 9.5,
+   "stand": "2026-12-14",
+   "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-1405821703",
+   "typ": "Döner-Teller",
+   "preis_eur": 11.0,
+   "stand": "2026-12-14",
+   "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
+   "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-1405821703",
+   "typ": "Dönerbox",
+   "preis_eur": 8.5,
+   "stand": "2026-12-14",
+   "link": "https://www.toleranz-grillhaus-berlin-spandau.de/",
    "bestellshop": true
   }
  ],

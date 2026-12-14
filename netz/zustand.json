@@ -1869,6 +1869,22 @@
 "strasse": "",
 "satz": "Kein Beitrag über Dönerläden in Berlin"
 }
+},
+"bsky:3n4nfx4kfwq2d": {
+"quelle": "bluesky",
+"datum": "2026-12-14",
+"link": "https://bsky.app/profile/hauptstadtfurs.org/post/3n4nfx4kfwq2d",
+"art": "erwaehnung",
+"preise": [],
+"text": "Furries, our Döner meet is Wednesday, 16 December 2026. We are eating at bite. on Friedrichstraße 41, 10969 Berlin, starting from 17:00. Registration is optional.\n\nDetails here: https://events.hauptstadtfurs.org/events/Doenerdrach_Dez26\n\n#Berlin #FurryFandom",
+"erfasst": "2026-12-14",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "bite",
+"strasse": "Friedrichstraße 41",
+"satz": "Furries treffen sich zum Döner-Essen im bite auf der Friedrichstraße"
+}
 }
 }
 }
