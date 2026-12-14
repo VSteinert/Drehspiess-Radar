@@ -779,5 +779,123 @@
   "stand": "2026-12-14",
   "url": "https://www.baharimbissberlin.de/",
   "website": "https://www.baharimbissberlin.de/"
+ },
+ "osm-node-436624045": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -2] Name or service not known>",
+  "website": "http://www.extrasuppe.de"
+ },
+ "osm-node-442394431": {
+  "ergebnis": "uebersprungen",
+  "geprueft_am": "2026-12-14",
+  "grund": "keine eigene Website (Plattform)",
+  "website": "https://pizza.de/kebap-haus-berlin-mariendorfer-damm-103"
+ },
+ "osm-node-4715094290": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "preise",
+  "gefunden_am": "2026-12-14",
+  "gelesen": [
+   "https://www.tanriverdis.de/",
+   "https://www.tanriverdis.de/speisekarte"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [
+   {
+    "preis_eur": 8.0,
+    "typ": "Döner",
+    "zeile": "01 Döner Kebab Fladenbrot mit Kalbfleisch, Salat und Sauce 8,00€"
+   },
+   {
+    "preis_eur": 9.0,
+    "typ": "Dürüm",
+    "zeile": "06 Dürüm Döner Teigrolle mit Kalbfleisch, Salat und Sauce 9,00€"
+   },
+   {
+    "preis_eur": 13.9,
+    "typ": "Döner-Teller",
+    "zeile": "11 Dönerteller Kalbfleisch vom Spiess mit Salat und Sauce mit Pommes Frites oder Reis serviert 13,90€"
+   },
+   {
+    "preis_eur": 8.0,
+    "typ": "Dönerbox",
+    "zeile": "Kleine Dönerbox Kalbfleisch mit Pommes oder Salat und Sauce in einer Box serviert 8,00€"
+   }
+  ],
+  "stand": "2026-12-14",
+  "url": "https://www.tanriverdis.de/speisekarte",
+  "website": "https://www.tanriverdis.de"
+ },
+ "osm-node-4839547039": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.pergamongrill.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.pergamongrill.de/"
+ },
+ "osm-node-5077036503": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://nano-falafel.metro.rest/?lang=en"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://nano-falafel.metro.rest/"
+ },
+ "osm-node-5517347431": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.denizgrillhausberlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.denizgrillhausberlin.de/"
+ },
+ "osm-node-559630083": {
+  "ergebnis": "fehler",
+  "geprueft_am": "2026-12-14",
+  "grund": "<urlopen error [Errno -2] Name or service not known>",
+  "website": "https://www.fantasiapizzadoener.de/"
+ },
+ "osm-node-5767984153": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://rueyam.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://rueyamdoener.de/"
+ },
+ "osm-node-6053161129": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://langhans-grillhaus.eatbu.com/?lang=en"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://langhans-grillhaus.eatbu.com"
+ },
+ "osm-node-7060011377": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "http://www.mustafas.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "http://www.mustafas.de"
+ },
+ "osm-node-7541757199": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://fusionsteak.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://fusionsteak.de/"
+ },
+ "osm-node-7750105823": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.piabistro.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.piabistro.de/"
  }
 }

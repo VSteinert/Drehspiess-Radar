@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-14T18:28:06+00:00",
+ "stand": "2026-12-14T18:43:49+00:00",
  "neu_entdeckt": [],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
@@ -488,6 +488,38 @@ window.NETZ_DATEN = {
    "erfasst": "2026-12-14",
    "link": "https://www.baharimbissberlin.de/",
    "bestellshop": true
+  },
+  {
+   "laden_id": "osm-node-4715094290",
+   "typ": "Döner",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.tanriverdis.de/speisekarte"
+  },
+  {
+   "laden_id": "osm-node-4715094290",
+   "typ": "Dürüm",
+   "preis_eur": 9.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.tanriverdis.de/speisekarte"
+  },
+  {
+   "laden_id": "osm-node-4715094290",
+   "typ": "Döner-Teller",
+   "preis_eur": 13.9,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.tanriverdis.de/speisekarte"
+  },
+  {
+   "laden_id": "osm-node-4715094290",
+   "typ": "Dönerbox",
+   "preis_eur": 8.0,
+   "stand": "2026-12-14",
+   "erfasst": "2026-12-14",
+   "link": "https://www.tanriverdis.de/speisekarte"
   }
  ],
  "ki_aktiv": true
