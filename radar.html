@@ -112,6 +112,7 @@
     .z-mine  { background: #185FA5; }
     .z-frage { background: #5F5E5A; }
     .z-neu    { background: #534AB7; }
+    .z-radar  { background: #0F766E; }
     .z-aktion { background: #EF9F27; color: #412402; }
     .me-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--blau); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(59,130,246,.25); }
 
@@ -502,6 +503,13 @@
     const HEUTE_90 = tageVor(HEUTE, 90), HEUTE_30 = tageVor(HEUTE, 30);
     const netzNeu = l => !!(l.netz_neu && l.netz_neu >= HEUTE_90);
     const netzAktion = l => (l.netz_erwaehnungen || []).some(e => (e.art === 'aktion' || e.art === 'eroeffnung') && e.datum >= HEUTE_30);
+    const HEUTE_7 = tageVor(HEUTE, 7);
+    // jüngstes Datum, an dem das Netz-Radar bei diesem Laden etwas Neues gefunden hat (nur die letzten 7 Tage)
+    function radarNeu(l) {
+      const d = [l.netz_neu, ...(l.netz_erwaehnungen || []).map(e => e.erfasst),
+        ...(l.online_preise || []).filter(p => p.quelle === 'besucher').map(p => p.stand)].filter(x => x && x >= HEUTE_7).sort();
+      return d.length ? d[d.length - 1] : '';
+    }
     const istNeu = l => netzNeu(l) || !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
     // Aktion = bis-Datum höchstens 90 Tage vor dem Schnappschuss
     const hatAktion = l => netzAktion(l) || !!(SCHNAPPSCHUSS && l.aktion && l.aktion.bis && l.aktion.bis >= GRENZE_90);
@@ -538,6 +546,8 @@
       // N = neu eröffnet, € = Aktion (beides nach Schnappschuss-Datum)
       if (istNeu(l)) z.push(['z-neu', 'N']);
       if (hatAktion(l)) z.push(['z-aktion', '€']);
+      // R = in den letzten 7 Tagen vom Netz-Radar neu gefunden (Erwähnung, Preis, Meldung)
+      if (radarNeu(l) && !netzNeu(l)) z.push(['z-radar', 'R']);
       // Aufkleber untereinander, der erste oben. Bei vielen rücken sie enger zusammen,
       // damit der letzte nie unter dem Spieß hängt (Nadel 48 px hoch, Aufkleber 16 px).
       const abstand = z.length > 1 ? Math.min(17, (48 - 16) / (z.length - 1)) : 0;
@@ -553,7 +563,7 @@
     // ohne Aufkleber < unsicher (?) < verifiziert < gegessen < Neu/Aktion < Laden mit offenem Popup.
     // Die Stufen sind so groß, dass sie immer stärker sind als Leaflets eigene Sortierung nach Bildschirmhöhe.
     const STUFE = 100000, GANZ_OBEN = 10 * STUFE;
-    const markerZ = l => STUFE * (istNeu(l) || hatAktion(l) ? 4 : gegessen(l) ? 3 : verifiziert(l) ? 2 : unsicher(l) ? 1 : 0);
+    const markerZ = l => STUFE * (istNeu(l) || hatAktion(l) || radarNeu(l) ? 4 : gegessen(l) ? 3 : verifiziert(l) ? 2 : unsicher(l) ? 1 : 0);
     const zFuer = e => e.m.isPopupOpen() ? GANZ_OBEN : markerZ(e.l);
     // Spieß und Aufkleber eines Ladens (neu) setzen
     function nadelSetzen(e) {
@@ -634,6 +644,7 @@
         <div class="p-name">${esc(l.name)}</div>
         ${netzNeu(l) ? `<div class="p-neu">Neu entdeckt am ${datumDeutsch(l.netz_neu)}</div><div class="p-aktion">Automatisch in OpenStreetMap gefunden, noch nicht geprüft.</div>`
           : istNeu(l) ? `<div class="p-neu">Neu seit ${l.eroeffnet_ungefaehr ? 'ca. ' : ''}${esc(monatJahr(l.eroeffnet))}</div>` : ''}
+        ${radarNeu(l) && !netzNeu(l) ? `<div class="p-neu">Neu im Radar: ${datumDeutsch(radarNeu(l))}</div>` : ''}
         ${netzZeilen(l)}
         ${hatAktion(l) && l.aktion ? aktionZeile(l.aktion) : ''}
         ${l.laden_bewertung != null ? `<div class="p-note">Note ${esc(l.laden_bewertung)}/10</div>` : ''}
@@ -663,6 +674,8 @@
       ['verifiziert', 'Verifiziert', verifiziert],
       ['gegessen', 'Gegessen', gegessen],
       ['neu', 'Neu & Aktionen', l => istNeu(l) || hatAktion(l)],
+      // Was das Netz-Radar in den letzten 7 Tagen neu gefunden hat (Laden, Erwähnung, Preis oder Meldung)
+      ['radar', 'Neu im Radar (7 Tage)', l => !!radarNeu(l)],
     ];
     const filter = { q: '', bezirke: new Set(), kats: new Set(), unsichereZeigen: false, nurUnvollstaendig: false, ansicht: 'alle' };
     let sortierung = 'preis';   // Liste: 'preis', 'name' oder 'entfernung' 
@@ -764,7 +777,7 @@
         const box = L.DomUtil.create('div', 'legende');
         box.innerHTML = `
           <div class="leg-kopf"><button type="button" class="leg-zu" aria-label="Kasten einklappen"></button></div>
-          ${ANSICHTEN.map(([key, name]) => `<button type="button" class="leg-eintrag" data-ansicht="${key}" aria-pressed="false">${key === 'neu' ? '<span class="zeichen z-neu">N</span><span class="zeichen z-aktion">€</span>' : ''}${name}<span class="anz">0</span></button>`).join('')}
+          ${ANSICHTEN.map(([key, name]) => `<button type="button" class="leg-eintrag" data-ansicht="${key}" aria-pressed="false">${key === 'neu' ? '<span class="zeichen z-neu">N</span><span class="zeichen z-aktion">€</span>' : key === 'radar' ? '<span class="zeichen z-radar">R</span>' : ''}${name}<span class="anz">0</span></button>`).join('')}
           <div class="leg-zeichen">
             <span class="z"><span class="zeichen z-ok">✓</span>verifiziert</span>
             <span class="z"><span class="zeichen z-mine">✓</span>gegessen</span>
@@ -966,7 +979,7 @@
         if (!d || !Array.isArray(d.meldungen)) return;
         const nachId = new Map(laeden.map(l => [l.id, l]));
         const betroffen = meldungenSetzen(zusammenfassen(d.meldungen), nachId);
-        eintraege.forEach(e => { if (betroffen.has(e.l)) e.m.setPopupContent(buildPopup(e.l)); });
+        eintraege.forEach(e => { if (betroffen.has(e.l)) { e.m.setPopupContent(buildPopup(e.l)); nadelSetzen(e); } });
         if (betroffen.size) aktualisieren(false);
       }).catch(() => {});
     }

@@ -502,7 +502,8 @@ def beitraege_auswerten(zustand, laeden, funde, protokoll):
             continue
         preise, art = regeln(f["text"])
         bekannt[f["id"]] = {"quelle": f["quelle"], "datum": f["datum"], "link": f["link"], "art": art,
-                            "preise": preise, "text": f["text"][:600]}
+                            "preise": preise, "text": f["text"][:600],
+                            "erfasst": jetzt().date().isoformat()}   # wann das Radar ihn zuerst gesehen hat
         neue += 1
     # KI: jeder Beitrag wird höchstens einmal gefragt
     offen = [(k, b) for k, b in bekannt.items() if "ki" not in b and b.get("text")][:KI_HOECHSTENS_PRO_LAUF]
@@ -539,6 +540,8 @@ def beitraege_auswerten(zustand, laeden, funde, protokoll):
             laden_id = b.get("laden_id") if b.get("laden_id") in ids else None
         e = {"quelle": b["quelle"], "datum": b["datum"], "link": b["link"], "art": art, "preise": preise,
              "laden_id": laden_id, "ki": bool(ki)}
+        if b.get("erfasst"):   # fehlt bei allem aus dem allerersten Lauf (Ausgangsstand)
+            e["erfasst"] = b["erfasst"]
         if ki and ki.get("satz") and art in ("aktion", "eroeffnung"):
             e["satz"] = ki["satz"]
         erwaehnungen.append(e)
