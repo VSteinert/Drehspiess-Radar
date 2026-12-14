@@ -41,6 +41,7 @@
       <p>Seit Dezember 2026 läuft das <strong>Netz-Radar</strong>. Es schaut alle sechs Stunden, ob in OpenStreetMap ein Dönerladen neu dazugekommen ist, und durchsucht jede Stunde Bluesky, Mastodon und mydealz. Behalten wird nur ein Beitrag, der Döner und Berlin oder einen Berliner Ortsteil nennt. Preise, Läden und Eröffnungsaktionen liest eine kostenlose KI (Cloudflare Workers AI) aus dem Text. Fällt sie aus, gelten feste Regeln. Den Ladenbestand vom 27.11.2026 verändert es nie: Seine Funde stehen getrennt daneben, mit Link zum Beitrag.</p>
       <p>Außerdem kann jeder Besucher auf der Karte anonym melden, was ein Döner in einem Laden kostet. Die Meldung erscheint als „gemeldet, ungeprüft“. Gibt es mehrere, zählt der mittlere Wert, damit ein einzelner Ausreißer nichts verfälscht.</p>
       <p>Der erste Lauf am 13.12.2026 hat gezeigt, wie dünn diese Quellen sind: 176 Beiträge aus den letzten zwölf Monaten, nur 7 davon nannten einen Laden eindeutig, und keiner davon einen Preis.</p>
+      <p>Deshalb liest das Netz-Radar seit dem 14.12.2026 auch die eigenen Websites der Läden. Rund 90 Läden haben eine. Jede wird höchstens einmal im Monat besucht, nur wenn ihre robots.txt es erlaubt. Die KI sucht in der Speisekarte (Text, PDF oder Foto) den Preis für einen normalen Döner, Dürüm, Teller und Box. Ein Preis zählt nur, wenn die Zahl wirklich auf der Seite steht. Auf der Karte erscheint er grau als „von der Laden-Website, ungeprüft“ mit Datum. Ist die Website ein Bestellshop, steht das dabei, weil der Preis an der Theke oft niedriger ist. Im ersten Test mit 30 Websites kamen so Preise für 8 Läden zusammen.</p>
 
       <h3>Wann ich einer Angabe traue</h3>
       <ul>
@@ -58,6 +59,7 @@
 
       <h3>Wo die Karte an Grenzen stößt</h3>
       <p>Die Karte liest Instagram und TikTok nicht aus, auch wenn die Idee von dort kam. Die Plattformen blocken automatische Zugriffe und verbieten sie in ihren Nutzungsbedingungen, und bezahlte Dienste dafür hätten laufend Geld gekostet. Dieselben Angebote tauchten ein paar Tage später ohnehin kostenlos bei mydealz und in der Lokalpresse auf.</p>
+      <p>Auch die Speisekarten-Fotos, die Nutzer bei Google Maps hochladen, liest die Karte nicht aus. Google verbietet das automatische Abgreifen, und der kostenlose Zugang zu Googles Schnittstelle liefert keine Nutzerfotos. Lieferando, Wolt und ähnliche Plattformen bleiben aus demselben Grund außen vor.</p>
       <p>Deshalb bleibt der Ladenbestand ein Schnappschuss vom 27.11.2026. Das Netz-Radar ergänzt ihn, findet aber nur, was in OpenStreetMap eingetragen oder auf Bluesky, Mastodon und mydealz öffentlich gepostet wird. Dort schreiben nur wenige über Döner in Berlin, und fast nie mit Laden und Preis zusammen.</p>
       <p>Dazu kommen Lücken: Nur etwa jeder zehnte Laden hat einen aktuellen Preis. Die meisten Preise gibt es in Mitte, Friedrichshain-Kreuzberg, Charlottenburg-Wilmersdorf, Lichtenberg und Pankow. In Spandau, Reinickendorf, Marzahn-Hellersdorf und Treptow-Köpenick hat bisher kein Laden einen aktuellen Preis.</p>
 

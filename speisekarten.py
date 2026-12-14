@@ -38,7 +38,7 @@ KOPF = {"User-Agent": f"{NAME}/1.0 (privates Lernprojekt; liest einmal im Monat 
 
 PRUEF_TAGE = 30              # jede Website höchstens einmal in 30 Tagen
 FEHLER_TAGE = 7              # war die Seite nicht erreichbar: in einer Woche nochmal
-LAEDEN_PRO_LAUF = 30         # hält die KI-Anfragen klein (das Gratis-Kontingent teilen sich alle Teile des Radars)
+LAEDEN_PRO_LAUF = 6          # hält die KI-Anfragen klein (das Gratis-Kontingent teilen sich alle Teile des Radars)
 SEITEN_PRO_LADEN = 4         # Startseite + höchstens 3 Speisekarten-Seiten/PDFs
 BILDER_PRO_LADEN = 3
 TEXT_ZEICHEN = 9000          # so viel Speisekarten-Text bekommt die KI höchstens
