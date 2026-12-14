@@ -440,5 +440,66 @@
   "geprueft_am": "2026-12-14",
   "grund": "robots.txt verbietet das",
   "website": "https://macs-kebap.de/"
+ },
+ "osm-node-11339197352": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://anton-doener.metro.bar/?lang=en",
+   "https://anton-doener.metro.bar/?lang=de"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://anton-doener.metro.bar/?lang=de",
+  "website": "https://anton-doener.metro.bar"
+ },
+ "osm-node-12062101900": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://aldimashqi-resturant.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://aldimashqi-resturant.de/"
+ },
+ "osm-node-1236586940": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.saray.de/",
+   "https://www.saray.de/Saray_Menu.pdf",
+   "https://www.saray.de/de/menu/1/suppen.html",
+   "https://www.saray.de/de/menu/13/kalte-vorspeise.html"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.saray.de/"
+ },
+ "osm-node-12650469114": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.saaky-berlin.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.saaky-berlin.de/"
+ },
+ "osm-node-12798725928": {
+  "art": "text",
+  "bestellshop": false,
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.fatihservet.de/",
+   "https://www.fatihservet.de/index.html"
+  ],
+  "geprueft_am": "2026-12-14",
+  "preise": [],
+  "url": "https://www.fatihservet.de/index.html",
+  "website": "https://www.fatihservet.de"
+ },
+ "osm-node-13019529003": {
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.charlis-grillhaus.de/"
+  ],
+  "geprueft_am": "2026-12-14",
+  "website": "https://www.charlis-grillhaus.de"
  }
 }
