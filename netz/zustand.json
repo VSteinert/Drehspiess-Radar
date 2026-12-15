@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-15T09:22:57+00:00",
+"osm_letzte_abfrage": "2026-12-15T15:55:08+00:00",
 "neu_entdeckt": [],
 "osm_ausgangsstand": [
 "node/11096656105",
@@ -1900,6 +1900,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Kein Döner in Tempelhof"
+}
+},
+"bsky:3n4prmjmskc2u": {
+"quelle": "bluesky",
+"datum": "2026-12-15",
+"link": "https://bsky.app/profile/emha.bsky.social/post/3n4prmjmskc2u",
+"art": "erwaehnung",
+"preise": [],
+"text": "Der tägliche Drive-in in Zehlendorf:\nNur mal schnell Döner und Pizza holen.\nRad- und Fusswege zuparken.\nNull Unrechtsbewusstsein, weil Berlin sich nicht diesen Autoterror verbieten lassen will.\n😝",
+"erfasst": "2026-12-15",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Kritik an der Zuparkung von Rad- und Fußwegen durch Drive-in in Zehlendorf"
 }
 }
 }
