@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-14T16:59:35+00:00",
+"osm_letzte_abfrage": "2026-12-15T03:00:22+00:00",
 "neu_entdeckt": [],
 "osm_ausgangsstand": [
 "node/11096656105",
@@ -1884,6 +1884,22 @@
 "laden": "bite",
 "strasse": "Friedrichstraße 41",
 "satz": "Furries treffen sich zum Döner-Essen im bite auf der Friedrichstraße"
+}
+},
+"bsky:3n4oaqx67nl2t": {
+"quelle": "bluesky",
+"datum": "2026-12-15",
+"link": "https://bsky.app/profile/wobeste.bsky.social/post/3n4oaqx67nl2t",
+"art": "aktion",
+"preise": [],
+"text": "🥙 Kein Döner in Tempelhof (ca. 4 Einwohner)\n\n😢 Hier gibt's leider keinen Döner...\n🚗 Nächster Döner: 4.8km entfernt\n\n🗺️ Ort 10.184 von 86.249 (11.8%)\n\n#wobeste #döner #tempelhof #mülbach #nichtgefunden #54636",
+"erfasst": "2026-12-15",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Kein Döner in Tempelhof"
 }
 }
 }
