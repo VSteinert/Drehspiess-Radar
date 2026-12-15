@@ -37,7 +37,9 @@ KOPF = {"User-Agent": f"{NAME}/1.0 (privates Lernprojekt; liest einmal im Monat 
                       "+https://vsteinert.github.io/Drehspiess-Radar/)"}
 
 PRUEF_TAGE = 30              # jede Website höchstens einmal in 30 Tagen
-FEHLER_TAGE = 7              # war die Seite nicht erreichbar: in einer Woche nochmal
+FEHLER_TAGE = 7              # Seite kaputt, gesperrt oder weg: in einer Woche nochmal
+KURZ_FEHLER_TAGE = 1         # Seite war nur zu langsam oder kurz nicht auffindbar: schon am nächsten Tag nochmal
+KURZ_FEHLER = re.compile(r"timed out|timeout|temporary failure|connection reset|remote end closed|HTTP Error 5\d\d", re.I)
 LAEDEN_PRO_LAUF = 12         # hält die KI-Anfragen klein (das Gratis-Kontingent teilen sich alle Teile des Radars)
 SEITEN_PRO_LADEN = 4         # Startseite + höchstens 3 Speisekarten-Seiten/PDFs
 BILDER_PRO_LADEN = 3
@@ -313,7 +315,10 @@ def speisekarten(laeden, protokoll):
             a = archiv.get(l["id"])
             if not a or a.get("website") != l.get("website_url"):
                 return True
-            tage = FEHLER_TAGE if a.get("ergebnis") == "fehler" else PRUEF_TAGE
+            if a.get("ergebnis") == "fehler":
+                tage = KURZ_FEHLER_TAGE if KURZ_FEHLER.search(a.get("grund", "")) else FEHLER_TAGE
+            else:
+                tage = PRUEF_TAGE
             return (heute - datetime.fromisoformat(a["geprueft_am"]).date()).days >= tage
         offen = sorted([l for l in mit_website if faellig(l)], key=lambda l: (archiv.get(l["id"], {}).get("geprueft_am", ""), l["id"]))
         for l in offen[:LAEDEN_PRO_LAUF]:
