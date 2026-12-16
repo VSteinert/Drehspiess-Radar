@@ -1,8 +1,21 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-16T16:58:46+00:00",
- "neu_entdeckt": [],
+ "stand": "2026-12-16T19:01:48+00:00",
+ "neu_entdeckt": [
+  {
+   "osm_id": "way/1048012540",
+   "gefunden_am": "2026-12-16",
+   "name": "Fritz's Gemüse Kebab",
+   "lat": 52.4371061,
+   "lng": 13.5462111,
+   "adresse": "Dörpfeldstraße 25, 12489 Berlin",
+   "bezirk": "Treptow-Köpenick",
+   "oeffnungszeiten": "Mo-So 11:00-22:00",
+   "osm_stand": "2026-12-16",
+   "neu_in_osm": false
+  }
+ ],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
   {
