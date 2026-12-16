@@ -673,14 +673,14 @@
 "link": "https://bsky.app/profile/mr-klartext.bsky.social/post/3n2ejoyiubc2m",
 "art": "aktion",
 "preise": [],
-"text": "300-Meter-Schlange am Prenzlauer Berg in Berlin:\nIn der islamischen Hauptstadt kostet der Döner heute nur 1 Cent 🔽",
 "ki": {
 "art": "eroeffnung",
 "preise": [],
 "laden": "",
 "strasse": "Prenzlauer Berg",
 "satz": "Döner heute nur 1 Cent in der islamischen Hauptstadt"
-}
+},
+"laden_id": null
 },
 "bsky:3n4ggn25um227": {
 "quelle": "bluesky",
