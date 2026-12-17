@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-16T19:00:54+00:00",
+"osm_letzte_abfrage": "2026-12-17T01:21:43+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "way/1048012540",
@@ -641,14 +641,14 @@
 "link": "https://bsky.app/profile/teddy1000tod.bsky.social/post/3n2gsqogew22s",
 "art": "erwaehnung",
 "preise": [],
-"text": "In Berlin wäre diese Entlastung PRO MONAT nicht mal 1 Döner & 1 Cola 🤦‍♂️\n\nJETZT WIRD ALLES ANDERS!1!!",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Döner und Cola in Berlin sind teuer"
-}
+},
+"laden_id": null
 },
 "bsky:3n2gbogioms2e": {
 "quelle": "bluesky",
@@ -656,14 +656,14 @@
 "link": "https://bsky.app/profile/lebenohnedickdarm.bsky.social/post/3n2gbogioms2e",
 "art": "erwaehnung",
 "preise": [],
-"text": "Endlich wieder richtigen Döner essen können 🤭\n\nViel Spaß in Berlin!",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Endlich wieder richtigen Döner essen können"
-}
+},
+"laden_id": null
 },
 "bsky:3n2fyg5ttfe2m": {
 "quelle": "bluesky",
@@ -671,14 +671,14 @@
 "link": "https://bsky.app/profile/notexx.de/post/3n2fyg5ttfe2m",
 "art": "eroeffnung",
 "preise": [],
-"text": "🥙 300-Meter-Schlange für 1-Cent-Döner\n\nIn Berlin sorgte die Neueröffnung eines Dönerladens für riesigen Andrang: Rund 300 Meter Schlange bildeten sich für Döner zum Preis von einem Cent.\n\n#Döner #Berlin #Schnäppchen #Neueröffnung #Andrang",
 "ki": {
 "art": "eroeffnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "1-Cent-Döner in Berlin sorgte für riesigen Andrang"
-}
+},
+"laden_id": null
 },
 "bsky:3n2ejoyiubc2m": {
 "quelle": "bluesky",
@@ -1159,14 +1159,14 @@
 "link": "https://bsky.app/profile/taz.de/post/3n2h3dkrrgo2r",
 "art": "aktion",
 "preise": [],
-"text": "Hunderte Menschen warten im Prenzlauer Berg stundenlang auf einen kostenlosen Döner. Doch hinter dem Hype von Zagros steckt noch viel mehr.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "Zagros",
 "strasse": "Prenzlauer Berg",
 "satz": "Hunderte Menschen warten auf einen kostenlosen Döner bei Zagros"
-}
+},
+"laden_id": "osm-node-372621918"
 },
 "bsky:3mmjfnxnb7k2w": {
 "quelle": "bluesky",
@@ -1859,14 +1859,14 @@
 "link": "https://mastodon.social/@notexx/117624898172821853",
 "art": "eroeffnung",
 "preise": [],
-"text": "🥙 300-Meter-Schlange für 1-Cent-Döner Zur Neueröffnung eines Dönerladens in Berlin bildete sich eine rund 300 Meter lange Schlange. Hunderte Menschen nahmen lange Wartezeiten für einen Döner zum Preis von einem Cent in Kauf. Der Andrang war so groß, dass die Eröffnung zeitweise ausgesetzt werden musste. #Döner #Berlin #Schnäppchen #Neueröffnung #Andrang",
 "ki": {
 "art": "aktion",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ein neuer Dönerladen in Berlin bot Döner für 1 Cent an und lockte Hunderte Menschen an"
-}
+},
+"laden_id": null
 },
 "bsky:3n4nbngd3ac2u": {
 "quelle": "bluesky",
