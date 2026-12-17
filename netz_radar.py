@@ -45,6 +45,7 @@ AUSGABE = ORDNER / "netz-daten.js"
 KOPF = {"User-Agent": "Drehspiess-Radar/1.0 (privates Lernprojekt; +https://vsteinert.github.io/Drehspiess-Radar/)"}
 
 OSM_ABSTAND_STUNDEN = 6        # OpenStreetMap nicht öfter fragen
+OSM_HOECHSTENS_ALT_STUNDEN = 24  # Antworten eines OSM-Servers, dessen Daten älter sind, werden verworfen
 NEU_TAGE = 120                 # so lange bleibt ein neu entdeckter Laden in der Liste
 TEXT_TAGE = 30                 # so lange wird der Text eines Beitrags aufgehoben (zum Auswerten), danach nur noch das Ergebnis
 BEITRAG_TAGE = 365             # so lange bleiben Beiträge (Preise älter als 12 Monate zeigt die Karte ohnehin nicht als aktuell)
@@ -185,9 +186,20 @@ def osm_holen():
     for adresse in OVERPASS:
         try:
             d = holen(adresse, daten="data=" + urllib.parse.quote(OSM_ABFRAGE), zeit=180)
-            return d.get("elements", [])
         except Exception as e:
             log("OpenStreetMap", adresse, "Fehler:", str(e)[:200])
+            continue
+        # Ersatz-Server hinken manchmal tage- oder wochenlang hinterher. Mit veralteten Daten tauchen dort
+        # längst geänderte Läden wieder auf und würden fälschlich als "neu entdeckt" gemeldet (so am 17.12.2026).
+        stand = ((d.get("osm3s") or {}).get("timestamp_osm_base") or "").replace("Z", "+00:00")
+        try:
+            alter = jetzt() - datetime.fromisoformat(stand)
+        except ValueError:
+            alter = None
+        if alter is None or alter > timedelta(hours=OSM_HOECHSTENS_ALT_STUNDEN):
+            log("OpenStreetMap", adresse, "Daten zu alt oder ohne Datum:", stand or "?", "- nicht verwendet")
+            continue
+        return d.get("elements", [])
     return None
 
 
@@ -198,6 +210,15 @@ def osm_adresse(tags):
 
 
 def neueroeffnungen(zustand, laeden, protokoll):
+    # Ein wirklich neuer Laden muss in OSM nach dem Ausgangsstand eingetragen oder geändert worden sein.
+    # Ältere Einträge (z. B. von einem veralteten Ersatz-Server) zählen zum Ausgangsstand, nicht als neu.
+    ausgangsdatum = zustand.get("osm_ausgangsstand_datum", "")
+    if ausgangsdatum and zustand.get("neu_entdeckt"):
+        alt = [n for n in zustand["neu_entdeckt"] if (n.get("osm_stand") or "") < ausgangsdatum]
+        if alt:
+            zustand["osm_ausgangsstand"] = sorted(set(zustand.get("osm_ausgangsstand", [])) | {n["osm_id"] for n in alt})
+            zustand["neu_entdeckt"] = [n for n in zustand["neu_entdeckt"] if n not in alt]
+            protokoll.append(f"OpenStreetMap: {len(alt)} fälschlich als neu gemeldete Läden entfernt (in OSM älter als der Ausgangsstand)")
     letzte = zustand.get("osm_letzte_abfrage", "")
     if letzte and jetzt() - datetime.fromisoformat(letzte) < timedelta(hours=OSM_ABSTAND_STUNDEN):
         protokoll.append("OpenStreetMap: diesmal nicht gefragt (alle 6 Stunden)")
@@ -238,6 +259,9 @@ def neueroeffnungen(zustand, laeden, protokoll):
             continue
         if osm_id in ausgang:
             continue
+        if (el.get("timestamp") or "")[:10] < zustand.get("osm_ausgangsstand_datum", ""):
+            ausgang.add(osm_id)   # stand schon vor dem Ausgangsstand so in OSM, ist also nicht neu
+            continue
         naechster = min((l for l in laeden if l.get("lat") is not None),
                         key=lambda l: abstand_m(lat, lng, l["lat"], l["lng"]))
         eintrag = neu.get(osm_id) or {"osm_id": osm_id, "gefunden_am": heute}
@@ -253,8 +277,8 @@ def neueroeffnungen(zustand, laeden, protokoll):
     # verschwindet ein Eintrag wieder aus OSM (gelöscht, umbenannt), fliegt er auch hier raus
     zustand["neu_entdeckt"] = sorted((n for n in neu.values() if n["osm_id"] in jetzt_da and n["gefunden_am"] >= grenze),
                                      key=lambda n: n["gefunden_am"], reverse=True)
+    zustand["osm_ausgangsstand"] = sorted(ausgang)
     if erster_lauf:
-        zustand["osm_ausgangsstand"] = sorted(ausgang)
         zustand["osm_ausgangsstand_datum"] = heute
         protokoll.append(f"OpenStreetMap: Ausgangsstand gemerkt ({len(elemente)} Treffer, {len(ausgang)} davon "
                          f"nicht auf der Karte). Gemeldet wird ab jetzt nur, was neu dazukommt.")

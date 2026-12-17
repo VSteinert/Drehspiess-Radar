@@ -518,8 +518,8 @@
       return d.length ? d[d.length - 1] : '';
     }
     const istNeu = l => netzNeu(l) || !!(SCHNAPPSCHUSS && l.eroeffnet && l.eroeffnet >= GRENZE_90 && l.eroeffnet <= SCHNAPPSCHUSS);
-    // Aktion = bis-Datum höchstens 90 Tage vor dem Schnappschuss
-    const hatAktion = l => netzAktion(l) || !!(SCHNAPPSCHUSS && l.aktion && l.aktion.bis && l.aktion.bis >= GRENZE_90);
+    // Aktion = läuft noch (bis-Datum heute oder später); abgelaufene Aktionen bekommen kein €-Zeichen mehr
+    const hatAktion = l => netzAktion(l) || !!(l.aktion && l.aktion.bis && l.aktion.bis >= HEUTE);
     const datumDeutsch = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
 
     // ===== Nadel-Größe je Zoomstufe (alle Nadeln immer gleich groß) =====
@@ -709,7 +709,8 @@
       ['vollstaendig', 'Vollständig', vollstaendig],
       ['verifiziert', 'Verifiziert', verifiziert],
       ['gegessen', 'Gegessen', gegessen],
-      ['neu', 'Neu & Aktionen', l => istNeu(l) || hatAktion(l)],
+      // nur laufende Aktionen und Angebote (neu eröffnete Läden ohne Aktion stehen unter „Neu im Radar“)
+      ['neu', 'Aktionen & Angebote', hatAktion],
       // Was das Netz-Radar in den letzten 7 Tagen neu gefunden hat (Laden, Erwähnung, Preis oder Meldung)
       ['radar', 'Neu im Radar (7 Tage)', l => !!radarNeu(l)],
     ];
@@ -813,7 +814,7 @@
         const box = L.DomUtil.create('div', 'legende');
         box.innerHTML = `
           <div class="leg-kopf"><button type="button" class="leg-zu" aria-label="Kasten einklappen"></button></div>
-          ${ANSICHTEN.map(([key, name]) => `<button type="button" class="leg-eintrag" data-ansicht="${key}" aria-pressed="false">${key === 'neu' ? '<span class="zeichen z-neu">N</span><span class="zeichen z-aktion">€</span>' : key === 'radar' ? '<span class="zeichen z-radar">R</span>' : ''}${name}<span class="anz">0</span></button>`).join('')}
+          ${ANSICHTEN.map(([key, name]) => `<button type="button" class="leg-eintrag" data-ansicht="${key}" aria-pressed="false">${key === 'neu' ? '<span class="zeichen z-aktion">€</span>' : key === 'radar' ? '<span class="zeichen z-radar">R</span>' : ''}${name}<span class="anz">0</span></button>`).join('')}
           <div class="leg-zeichen">
             <span class="z"><span class="zeichen z-ok">✓</span>verifiziert</span>
             <span class="z"><span class="zeichen z-mine">✓</span>gegessen</span>
