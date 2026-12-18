@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-18T07:25:01+00:00",
+ "stand": "2026-12-18T10:59:05+00:00",
  "neu_entdeckt": [
   {
    "osm_id": "way/1048012540",
@@ -11,8 +11,8 @@ window.NETZ_DATEN = {
    "lng": 13.5462111,
    "adresse": "Dörpfeldstraße 25, 12489 Berlin",
    "bezirk": "Treptow-Köpenick",
-   "oeffnungszeiten": "Mo-So 11:00-22:00",
-   "osm_stand": "2026-12-16",
+   "oeffnungszeiten": "Mo-Su 11:00-22:00",
+   "osm_stand": "2026-12-18",
    "neu_in_osm": false
   }
  ],

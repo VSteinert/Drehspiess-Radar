@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-18T04:02:33+00:00",
+"osm_letzte_abfrage": "2026-12-18T10:58:11+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "way/1048012540",
@@ -9,8 +9,8 @@
 "lng": 13.5462111,
 "adresse": "Dörpfeldstraße 25, 12489 Berlin",
 "bezirk": "Treptow-Köpenick",
-"oeffnungszeiten": "Mo-So 11:00-22:00",
-"osm_stand": "2026-12-16",
+"oeffnungszeiten": "Mo-Su 11:00-22:00",
+"osm_stand": "2026-12-18",
 "neu_in_osm": false
 }
 ],
