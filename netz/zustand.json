@@ -2063,6 +2063,27 @@
 "strasse": "",
 "satz": "Kein Bezug zu Dönerläden in Berlin"
 }
+},
+"bsky:3n4xk24jn322b": {
+"quelle": "bluesky",
+"datum": "2026-12-18",
+"link": "https://bsky.app/profile/did:plc:zuscs6ohd66tqdwq2ycrwhl4/post/3n4xk24jn322b",
+"art": "erwaehnung",
+"preise": [],
+"text": "in Grünau bei uns 7,50 für sehr gut gefüllte döner mit Fleisch oder falafel. inklusive anschreiben möglich\n\n-von meinem Skeetphone gesendet",
+"erfasst": "2026-12-18",
+"ki": {
+"art": "preis",
+"preise": [
+{
+"typ": "Döner",
+"preis_eur": 7.5
+}
+],
+"laden": "",
+"strasse": "Grünau",
+"satz": "7,50 Euro für sehr gut gefüllte Döner in Grünau"
+}
 }
 }
 }
