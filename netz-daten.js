@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-17T21:55:13+00:00",
+ "stand": "2026-12-18T07:25:01+00:00",
  "neu_entdeckt": [
   {
    "osm_id": "way/1048012540",
@@ -18,6 +18,31 @@ window.NETZ_DATEN = {
  ],
  "osm_ausgangsstand_datum": "2026-12-13",
  "erwaehnungen": [
+  {
+   "quelle": "bluesky",
+   "datum": "2026-12-18",
+   "link": "https://bsky.app/profile/weddingweiser.de/post/3n4weukylpy2q",
+   "art": "preis",
+   "preise": [
+    {
+     "typ": "Döner",
+     "preis_eur": 10.0
+    }
+   ],
+   "laden_id": "osm-node-7633023883",
+   "ki": true,
+   "erfasst": "2026-12-18"
+  },
+  {
+   "quelle": "mastodon",
+   "datum": "2026-12-18",
+   "link": "https://weddingweiser.de/bistro-rehberge-am-u-bahnhof-gibts-tuerkische-hausmannskost/",
+   "art": "erwaehnung",
+   "preise": [],
+   "laden_id": "osm-node-7633023883",
+   "ki": true,
+   "erfasst": "2026-12-18"
+  },
   {
    "quelle": "bluesky",
    "datum": "2026-11-16",

@@ -1994,6 +1994,43 @@
 "strasse": "",
 "satz": "Gamal Hegab wird vor seinem Döner-Imbiss erschossen"
 }
+},
+"bsky:3n4weukylpy2q": {
+"quelle": "bluesky",
+"datum": "2026-12-18",
+"link": "https://bsky.app/profile/weddingweiser.de/post/3n4weukylpy2q",
+"art": "erwaehnung",
+"preise": [],
+"text": "Türkische Hausmannskost statt nur Döner: Im Bistro Gümüş am U-Bahnhof Rehberge kostet der täglich wechselnde Mittagsteller zehn Euro. Etwa gefüllte Paprika mit Reis, dazu Fladenbrot und Çay. #Wedding\n\nhttps://weddingweiser.de/?p=138108",
+"erfasst": "2026-12-18",
+"ki": {
+"art": "preis",
+"preise": [
+{
+"typ": "Döner",
+"preis_eur": 10.0
+}
+],
+"laden": "Gümüş",
+"strasse": "Müllerstraße",
+"satz": "Im Bistro Gümüş am U-Bahnhof Rehberge kostet der täglich wechselnde Mittagsteller zehn Euro."
+}
+},
+"masto:https://weddingweiser.de/?p=138108": {
+"quelle": "mastodon",
+"datum": "2026-12-18",
+"link": "https://weddingweiser.de/bistro-rehberge-am-u-bahnhof-gibts-tuerkische-hausmannskost/",
+"art": "erwaehnung",
+"preise": [],
+"text": "Von der Müllerstraße aus fällt zuerst der Dönerspieß im Fenster auf. Gleich beim U-Bahnhof Rehberge also noch ein Dönerimbiss? Wer die Tür zum Bistro Gümüş öffnet, wird freundlich begrüßt und steht nach ein paar Schritten vor dem Tresen. Oben auf den Leuchttafeln stehen Lahmacun, Burger und Currywurst. Was es mittags gibt, sieht man eine Etage tiefer, hinter der Scheibe der Warmtheke. https://weddingweiser.de/bistro-rehberge-am-u-bahnhof-gibts-tuerkische-hausmannskost/",
+"erfasst": "2026-12-18",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Gümüş",
+"strasse": "Müllerstraße",
+"satz": "Von der Müllerstraße aus fällt zuerst der Dönerspieß im Fenster auf."
+}
 }
 }
 }
