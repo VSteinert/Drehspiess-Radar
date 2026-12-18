@@ -2084,6 +2084,38 @@
 "strasse": "Grünau",
 "satz": "7,50 Euro für sehr gut gefüllte Döner in Grünau"
 }
+},
+"bsky:3n4xmkcdxg22e": {
+"quelle": "bluesky",
+"datum": "2026-12-18",
+"link": "https://bsky.app/profile/ankahaber.net/post/3n4xmkcdxg22e",
+"art": "erwaehnung",
+"preise": [],
+"text": "Dışişleri Bakanı Fidan ve dört mevkidaşı Berlin’de Gazze’deki insani durumu görüştü\n\nankahaber.net/haber/disisl...",
+"erfasst": "2026-12-18",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Keine Döner-Information"
+}
+},
+"mydealz:https://www.mydealz.de/deals/lokal-stade-berlin-doner-aktionstage-durum-mit-pommes-fur-499-eur-do-jede-pizza-fur-599-eur-di-2897987?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=lokal-stade-berlin-doner-aktionstage-durum-mit-pommes-fur-499-eur-do-jede-pizza-fur-599-eur-di-2897987": {
+"quelle": "mydealz",
+"datum": "2026-12-18",
+"link": "https://www.mydealz.de/deals/lokal-stade-berlin-doner-aktionstage-durum-mit-pommes-fur-499-eur-do-jede-pizza-fur-599-eur-di-2897987?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=lokal-stade-berlin-doner-aktionstage-durum-mit-pommes-fur-499-eur-do-jede-pizza-fur-599-eur-di-2897987",
+"art": "aktion",
+"preise": [],
+"text": "[Lokal – Stade] Berlin Döner Aktionstage: Dürüm mit Pommes für 4,99 € (Do.) & jede Pizza für 5,99 € (Di.) 4,99€ Bei Berlin Döner in Stade gibt es gleich zwei feste Aktionstage unter der Woche, die sich für ein schnelles, leckeres Essen zum kleinen Preis richtig lohnen: • Dienstag (Pizzatag): Jede Pizza für 5,99 € – ideal, wenn ihr euch unkompliziert eine frisch gebackene Pizza abholen oder direkt vor Ort essen wollt. • Donnerstag (Dürumtag): Ein großer Dürüm zusammen mit knusprigen Pommes für nur 4,99 € als richtig starkes Kombi-Angebot. • Adresse: Berlin Döner, Altländer Str. 19, 21680 Stade ",
+"erfasst": "2026-12-18",
+"ki": {
+"art": "aktion",
+"preise": [],
+"laden": "Berlin Döner",
+"strasse": "Altländer Str. 19",
+"satz": "Dürüm mit Pommes für 4,99 € und Pizza für 5,99 €"
+}
 }
 }
 }
