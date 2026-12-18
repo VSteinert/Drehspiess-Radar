@@ -596,14 +596,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2jnuayyxm2w",
 "art": "erwaehnung",
 "preise": [],
-"text": "Gebt euch meine neue Single \n\nRED BULL DÖNER EIER KRATZEN yo\n\n#rap #newmusic #berlinlebt #berlin #rapper",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Neue Single mit Döner-Bezug in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2j7w7yud225": {
 "quelle": "bluesky",
@@ -611,14 +611,14 @@
 "link": "https://bsky.app/profile/dasbinich97.bsky.social/post/3n2j7w7yud225",
 "art": "erwaehnung",
 "preise": [],
-"text": "Erstmal Döner zum frühstück in Berlin",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Döner zum Frühstück in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2ivk7gews25": {
 "quelle": "bluesky",
@@ -626,14 +626,14 @@
 "link": "https://bsky.app/profile/brueckenkaffee.bsky.social/post/3n2ivk7gews25",
 "art": "erwaehnung",
 "preise": [],
-"text": "Bei mir gibt es Berlin Döner 2. \nImmerhin hat der noch Lammdöner und nicht dieses Putenzeugs, dass nach gar nichts schmeckt. \n\nMit Pfannkuchen? Mit Füllung? :-D",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "Berlin Döner 2",
 "strasse": "",
 "satz": "Berlin Döner 2 hat Lammdöner"
-}
+},
+"laden_id": null
 },
 "bsky:3n2gsqogew22s": {
 "quelle": "bluesky",
