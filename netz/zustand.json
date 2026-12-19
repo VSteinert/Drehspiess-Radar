@@ -566,14 +566,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2lyretjek2z",
 "art": "erwaehnung",
 "preise": [],
-"text": "Habibi is bester Döner im Berlin Müller Döner 101 maschalla\n#döner #berlin #berlinwedding #fressen #foodporn",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "Müller Döner",
 "strasse": "",
 "satz": "Müller Döner ist der beste Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2lle52rq22s": {
 "quelle": "bluesky",
@@ -581,14 +581,14 @@
 "link": "https://bsky.app/profile/jayartphoto.bsky.social/post/3n2lle52rq22s",
 "art": "erwaehnung",
 "preise": [],
-"text": "Dort ist sogar ein Wachsfiguren museum, fast wie in Berlin nur ohne Döner",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Keine Döner wie in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2jnuayyxm2w": {
 "quelle": "bluesky",
