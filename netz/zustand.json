@@ -2284,6 +2284,54 @@
 "strasse": "",
 "satz": "Karlsruhe schlägt Berlin und Istanbul im Döner-Weltranking"
 }
+},
+"nachrichten:von wegen doener hauptstadt so schneidet berlin im weltweiten ranking ab": {
+"quelle": "nachrichten",
+"datum": "2026-12-10",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2817de78e841798e73d24cfe6f5d6b&url=https%3a%2f%2fwww.msn.com%2fde-de%2fnachrichten%2fother%2fvon-wegen-d%25C3%25B6ner-hauptstadt-so-schneidet-berlin-im-weltweiten-ranking-ab%2far-AA2jiZVR&c=1550392670297093495&mkt=de-de",
+"art": "erwaehnung",
+"preise": [],
+"text": "Von wegen Döner-Hauptstadt: So schneidet Berlin im weltweiten Ranking ab Elf Berliner Dönerläden schaffen es unter die besten 100 der Welt. Auch Rüyam ist dabei. Berlins bestplatzierter Imbiss kommt ganz ohne Fleisch aus.",
+"erfasst": "2026-12-20",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Rüyam",
+"strasse": "",
+"satz": "Elf Berliner Dönerläden schaffen es unter die besten 100 der Welt"
+}
+},
+"nachrichten:11 der 100 besten doener 2026 kommen aus berlin doch platz eins kommt aus einer anderen deutschen stadt": {
+"quelle": "nachrichten",
+"datum": "2026-12-10",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2817de78e841798e73d24cfe6f5d6b&url=https%3a%2f%2fsecretberlin.co%2fder-beste-doener-der-welt-kommt-aus-karlsruhe%2f&c=10972019370304443572&mkt=de-de",
+"art": "erwaehnung",
+"preise": [],
+"text": "11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt Kebabi in Karlsruhe führt die Weltliste von Worth a Journey an. Alles zu Warteschlange, Ausverkauf und den elf Berliner Läden im Ranking.",
+"erfasst": "2026-12-20",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Kebabi",
+"strasse": "",
+"satz": "11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt"
+}
+},
+"nachrichten:doenerflation diese karte zeigt berlins guenstigste doener buden": {
+"quelle": "nachrichten",
+"datum": "2026-12-11",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2817de78e841798e73d24cfe6f5d6b&url=https%3a%2f%2fwww.bz-berlin.de%2fberlin%2fdoenerflation-diese-karte-zeigt-berlins-guenstigste-doener-buden-6b18075c5967ff3b659aa3f4&c=7148903973613208527&mkt=de-de",
+"art": "aktion",
+"preise": [],
+"text": "Dönerflation: Diese Karte zeigt Berlins günstigste Döner-Buden Die Karte Kebab Price vergleicht 944 Berliner Dönerläden. Finden Sie günstige Angebote ab 3,50 Euro, Bewertungen und Preise entlang der U-Bahn.",
+"erfasst": "2026-12-20",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Die Karte Kebab Price vergleicht 944 Berliner Dönerläden und zeigt günstige Angebote ab 3,50 Euro"
+}
 }
 }
 }
