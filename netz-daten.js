@@ -1,7 +1,7 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-20T14:04:34+00:00",
+ "stand": "2026-12-20T15:00:33+00:00",
  "neu_entdeckt": [
   {
    "osm_id": "way/1048012540",
@@ -107,7 +107,7 @@ window.NETZ_DATEN = {
    "ki": false
   }
  ],
- "ohne_laden": 185,
+ "ohne_laden": 192,
  "meldungen": [],
  "speisekarten": [
   {
