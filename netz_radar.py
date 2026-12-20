@@ -392,6 +392,55 @@ def mydealz(protokoll):
     return funde
 
 
+NACHRICHTEN_SUCHEN = [
+    "Döner Berlin Eröffnung",
+    "Dönerladen Berlin neu",
+    "Döner Berlin Aktion OR Angebot OR Cent OR gratis",
+]
+NACHRICHTEN_TAGE = 14            # nur Artikel der letzten zwei Wochen
+
+
+def rss_eintraege(xml):
+    """Liest Titel, Beschreibung, Datum und Link aus einem RSS-Feed."""
+    for item in re.findall(r"<item>(.*?)</item>", xml, re.S):
+        def feld(n):
+            m = re.search(rf"<{n}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{n}>", item, re.S)
+            return unescape(m.group(1)).strip() if m else ""
+        try:
+            datum = parsedate_to_datetime(feld("pubDate")).date().isoformat()
+        except (TypeError, ValueError):
+            datum = jetzt().date().isoformat()
+        yield feld("title"), text_aus_html(feld("description")), datum, feld("link")
+
+
+def nachrichten(protokoll):
+    """Google News (Ersatz: Bing News) nach Döner-Eröffnungen und -Aktionen in Berlin durchsuchen.
+    Behalten werden nur Überschrift und Kurztext, wie bei den anderen Quellen höchstens 30 Tage."""
+    funde, gesehen, fehler = [], set(), []
+    grenze = (jetzt() - timedelta(days=NACHRICHTEN_TAGE)).date().isoformat()
+    for suche in NACHRICHTEN_SUCHEN:
+        q = urllib.parse.quote(suche)
+        for name, url in (("Google News", f"https://news.google.com/rss/search?q={q}+when:{NACHRICHTEN_TAGE}d&hl=de&gl=DE&ceid=DE:de"),
+                          ("Bing News", f"https://www.bing.com/news/search?q={q}&format=rss&setlang=de-DE&cc=DE")):
+            try:
+                xml = holen(url, roh=True)
+            except Exception as e:
+                fehler.append(f"{name}: {str(e)[:80]}")
+                continue
+            for titel, text, datum, link in rss_eintraege(xml):
+                voll = (titel + " " + (text if text not in titel else "")).strip()
+                schluessel = norm(titel)[:120]
+                if datum < grenze or schluessel in gesehen or not passt_thema(voll):
+                    continue
+                gesehen.add(schluessel)
+                funde.append({"id": "nachrichten:" + schluessel, "quelle": "nachrichten", "text": voll[:800],
+                              "datum": datum, "link": link})
+            break   # Google hat geantwortet, Bing nur als Ersatz
+    protokoll.append(f"Nachrichten: {len(funde)} Artikel zu Döner in Berlin"
+                     + (" (" + "; ".join(fehler) + ")" if fehler else ""))
+    return funde
+
+
 # ---------------------------------------------------------------- 3. Preise herauslesen und Läden zuordnen
 
 def regeln(text):
@@ -618,7 +667,7 @@ def main():
 
     neueroeffnungen(zustand, laeden, protokoll)
     funde = []
-    for quelle in (bluesky, bluesky_strom, mastodon, mydealz):
+    for quelle in (bluesky, bluesky_strom, mastodon, mydealz, nachrichten):
         try:
             funde += quelle(protokoll)
         except Exception as e:  # eine kaputte Quelle darf den Rest nicht aufhalten
