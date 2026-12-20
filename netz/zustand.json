@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-20T15:53:44+00:00",
+"osm_letzte_abfrage": "2026-12-20T22:00:08+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "way/1048012540",
@@ -2331,6 +2331,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Die Karte Kebab Price vergleicht 944 Berliner Dönerläden und zeigt günstige Angebote ab 3,50 Euro"
+}
+},
+"nachrichten:berlin doener eroeffnet in der hauptstrasse brandenburger city veraendert sich": {
+"quelle": "nachrichten",
+"datum": "2026-12-17",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2850246fc7440fa381b5b920691508&url=https%3a%2f%2fwww.msn.com%2fde-de%2fnachrichten%2fother%2fberlin-d%25C3%25B6ner-er%25C3%25B6ffnet-in-der-hauptstra%25C3%259Fe-brandenburger-city-ver%25C3%25A4ndert-sich%2far-AA2jML2N&c=8647673572580828000&mkt=de-de",
+"art": "eroeffnung",
+"preise": [],
+"text": "„Berlin Döner“ eröffnet in der Hauptstraße – Brandenburger City verändert sich Der Imbiss „Berlin Döner“ startet in Kürze in der Hauptstraße 4 in Brandenburg an der Havel. In dem Lokal gab es zuvor jahrelang deutsche Hausmannskost.",
+"erfasst": "2026-12-20",
+"ki": {
+"art": "eroeffnung",
+"preise": [],
+"laden": "Berlin Döner",
+"strasse": "Hauptstraße 4",
+"satz": "Der Imbiss „Berlin Döner“ startet in Kürze in der Hauptstraße 4 in Brandenburg an der Havel."
 }
 }
 }
