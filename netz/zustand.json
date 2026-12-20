@@ -486,14 +486,14 @@
 "link": "https://bsky.app/profile/elloko74.bsky.social/post/3n2p5e3dfdc2x",
 "art": "erwaehnung",
 "preise": [],
-"text": "Favoriten ist auch nur das Berlin Österreichs. Aber hey, Döner für 2.90.",
 "ki": {
 "art": "preis",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Döner für 2.90 in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2oru3hj5c23": {
 "quelle": "bluesky",
@@ -501,14 +501,14 @@
 "link": "https://bsky.app/profile/boeseraltermann.bsky.social/post/3n2oru3hj5c23",
 "art": "eroeffnung",
 "preise": [],
-"text": "Nein, tatsächlich bis 2020 etwa. Diese 99 Cent Döner gab es in Berlin richtig oft. Aktuell sind eröffnungspreise so 2.99 etwa.",
 "ki": {
 "art": "aktion",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "99 Cent Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2ohlqwvec23": {
 "quelle": "bluesky",
@@ -521,14 +521,14 @@
 "preis_eur": 8.0
 }
 ],
-"text": "Döner mit Pommes für 8€?\n\nDieses Berlin muss ein sozialistisches Paradies sein!",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Döner mit Pommes für 8€ in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2nt6obizs2q": {
 "quelle": "bluesky",
@@ -536,14 +536,14 @@
 "link": "https://bsky.app/profile/jensfoell.de/post/3n2nt6obizs2q",
 "art": "erwaehnung",
 "preise": [],
-"text": "I will never know what a Berlin chicken sandwich is like because whenever I am there I’m compelled to eat Döner for every meal. And I have no regrets.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ich esse immer Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2nlcvqkcs2s": {
 "quelle": "bluesky",
@@ -551,14 +551,14 @@
 "link": "https://bsky.app/profile/mertmurachan.bsky.social/post/3n2nlcvqkcs2s",
 "art": "erwaehnung",
 "preise": [],
-"text": "Maschalla Guten Morgen aus Berlin walla ey hab ich win hunger ey jetz aber yallah zum Döner #berlin #single #hotboy #döner",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Hunger auf Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2lyretjek2z": {
 "quelle": "bluesky",
@@ -1343,14 +1343,6 @@
 "preis_eur": 6.5
 }
 ],
-"laden_id": null
-},
-"bsky:3madxkjl6u22q": {
-"quelle": "bluesky",
-"datum": "2025-12-19",
-"link": "https://bsky.app/profile/mellimeter.bsky.social/post/3madxkjl6u22q",
-"art": "erwaehnung",
-"preise": [],
 "laden_id": null
 },
 "bsky:3n3tqtdktug2x": {
