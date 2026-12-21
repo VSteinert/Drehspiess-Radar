@@ -1,8 +1,20 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-21T19:07:48+00:00",
+ "stand": "2026-12-21T20:59:05+00:00",
  "neu_entdeckt": [
+  {
+   "osm_id": "node/1915389758",
+   "gefunden_am": "2026-12-21",
+   "name": "Richi's Gemüsekebab",
+   "lat": 52.5170388,
+   "lng": 13.3069344,
+   "adresse": "",
+   "bezirk": "Charlottenburg-Wilmersdorf",
+   "oeffnungszeiten": "",
+   "osm_stand": "2026-12-21",
+   "neu_in_osm": false
+  },
   {
    "osm_id": "way/1048012540",
    "gefunden_am": "2026-12-17",
@@ -107,7 +119,7 @@ window.NETZ_DATEN = {
    "ki": false
   }
  ],
- "ohne_laden": 199,
+ "ohne_laden": 200,
  "meldungen": [],
  "speisekarten": [
   {

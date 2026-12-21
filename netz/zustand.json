@@ -1,6 +1,18 @@
 {
-"osm_letzte_abfrage": "2026-12-21T11:59:53+00:00",
+"osm_letzte_abfrage": "2026-12-21T20:58:10+00:00",
 "neu_entdeckt": [
+{
+"osm_id": "node/1915389758",
+"gefunden_am": "2026-12-21",
+"name": "Richi's Gemüsekebab",
+"lat": 52.5170388,
+"lng": 13.3069344,
+"adresse": "",
+"bezirk": "Charlottenburg-Wilmersdorf",
+"oeffnungszeiten": "",
+"osm_stand": "2026-12-21",
+"neu_in_osm": false
+},
 {
 "osm_id": "way/1048012540",
 "gefunden_am": "2026-12-17",
@@ -2395,6 +2407,22 @@
 "laden": "Food & Dönerstation",
 "strasse": "Carl-Schurz-Straße 42, Brühl",
 "satz": "Berliner Döner für 2,99 € zur Neueröffnung der Food & Dönerstation in Brühl, mit 100% des Tageserlöses als Spende"
+}
+},
+"bsky:3n57givjstk2a": {
+"quelle": "bluesky",
+"datum": "2026-12-21",
+"link": "https://bsky.app/profile/no934.bsky.social/post/3n57givjstk2a",
+"art": "erwaehnung",
+"preise": [],
+"text": "In Berlin gibt's einen Dönerladen mit dem Namen. Da ist das ohne Flachs der Nachname des Geschäftsführers.",
+"erfasst": "2026-12-21",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "In Berlin gibt's einen Dönerladen mit dem Namen des Geschäftsführers."
 }
 }
 }
