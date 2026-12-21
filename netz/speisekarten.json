@@ -947,7 +947,7 @@
  },
  "osm-node-8321967542": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-14",
+  "geprueft_am": "2026-12-21",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "https://www.mvpizzapasta-berlin.de"
  },
@@ -1015,13 +1015,13 @@
  },
  "osm-way-1106102837": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-14",
+  "geprueft_am": "2026-12-21",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "http://birkbusch-imbiss.de"
  },
  "osm-way-129452590": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-14",
+  "geprueft_am": "2026-12-21",
   "grund": "<urlopen error timed out>",
   "website": "https://atilas-kebaphaus.de/"
  },
@@ -1107,9 +1107,14 @@
   "website": "https://rueyam.de/"
  },
  "saray-doener-kebab": {
-  "ergebnis": "fehler",
-  "geprueft_am": "2026-12-14",
-  "grund": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+  "ergebnis": "keine_preise",
+  "gelesen": [
+   "https://www.saraydoner.de/",
+   "https://www.saraydoner.de/de/menu.html",
+   "https://www.saraydoner.de/de/anfrage-anmerkung.html",
+   "https://www.saraydoner.de/de/datenschutzerklaerung.html"
+  ],
+  "geprueft_am": "2026-12-21",
   "website": "https://www.saraydoner.de/"
  },
  "see-grillhaus-seestrasse-berlin": {
@@ -1238,7 +1243,7 @@
  },
  "yorck-s-kebap-allin": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-14",
+  "geprueft_am": "2026-12-21",
   "grund": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
   "website": "yorcks-kebap.berlin"
  },
