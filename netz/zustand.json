@@ -2456,6 +2456,22 @@
 "strasse": "",
 "satz": "11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt"
 }
+},
+"nachrichten:berlin verliert den doener thron dieser laden ist der beste der welt": {
+"quelle": "nachrichten",
+"datum": "2026-12-09",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a66fd4c39421185084849c1174223&url=https%3a%2f%2fwww.berliner-kurier.de%2farticle%2fberlindoener-ranking-2026-beste-doenerlaeden-10683928&c=2490386505548146356&mkt=de-de",
+"art": "erwaehnung",
+"preise": [],
+"text": "Berlin verliert den Döner-Thron: Dieser Laden ist der beste der Welt Elf Berliner Dönerläden schaffen es ins Welt-Ranking. Doch der beste Döner kommt aus Karlsruhe. Das sind die Top-Adressen der Hauptstadt.",
+"erfasst": "2026-12-22",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Berlin verliert den Döner-Thron: Dieser Laden ist der beste der Welt Elf Berliner Dönerläden schaffen es ins Welt-Ranking. Doch der beste Döner kommt aus Karlsr"
+}
 }
 }
 }
