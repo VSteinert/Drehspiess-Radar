@@ -438,14 +438,14 @@
 "link": "https://bsky.app/profile/smarthomekompass.bsky.social/post/3n2tuosdlk32o",
 "art": "erwaehnung",
 "preise": [],
-"text": "Vegane Döner und Donuts, Berlin liefert wirklich 😄",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Vegane Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2trezbjjs2r": {
 "quelle": "bluesky",
@@ -453,14 +453,14 @@
 "link": "https://bsky.app/profile/oswiener.bsky.social/post/3n2trezbjjs2r",
 "art": "erwaehnung",
 "preise": [],
-"text": "Danke Berlin für Veganen Döner, Vegane Salami Pizza und diese Prachtteile!!!🥰😭",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Veganer Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2rn5pxel22c": {
 "quelle": "bluesky",
