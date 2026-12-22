@@ -2484,6 +2484,22 @@
 "strasse": "",
 "satz": "Berlin verliert den Döner-Thron: Dieser Laden ist der beste der Welt Elf Berliner Dönerläden schaffen es ins Welt-Ranking. Doch der beste Döner kommt aus Karlsr"
 }
+},
+"bsky:3n5bkswjfac27": {
+"quelle": "bluesky",
+"datum": "2026-12-22",
+"link": "https://bsky.app/profile/juusoblue.eurosky.social/post/3n5bkswjfac27",
+"art": "erwaehnung",
+"preise": [],
+"text": "Restaurant Istanbulin Berlin Döner kebbeannos kyl toimittaa!!",
+"erfasst": "2026-12-22",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Restaurant Istanbul",
+"strasse": "",
+"satz": "Restaurant Istanbul in Berlin bietet Döner"
+}
 }
 }
 }
