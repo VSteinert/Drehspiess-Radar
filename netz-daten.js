@@ -1,8 +1,20 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-22T12:03:11+00:00",
+ "stand": "2026-12-22T13:22:20+00:00",
  "neu_entdeckt": [
+  {
+   "osm_id": "way/24926275",
+   "gefunden_am": "2026-12-22",
+   "name": "Güler Döner",
+   "lat": 52.5635717,
+   "lng": 13.3278062,
+   "adresse": "Berlin",
+   "bezirk": "Reinickendorf",
+   "oeffnungszeiten": "",
+   "osm_stand": "2026-12-22",
+   "neu_in_osm": false
+  },
   {
    "osm_id": "node/1915389758",
    "gefunden_am": "2026-12-21",
