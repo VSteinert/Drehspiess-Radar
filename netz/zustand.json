@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-21T20:58:10+00:00",
+"osm_letzte_abfrage": "2026-12-22T05:07:35+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/1915389758",
@@ -2439,6 +2439,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Ein Dönerladen mit Erdnusssoße wurde geschlossen"
+}
+},
+"nachrichten:11 der 100 besten doener 2026 kommen aus berlin doch platz eins kommt aus einer anderen deutschen stadt secret berlin": {
+"quelle": "nachrichten",
+"datum": "2026-12-10",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9jNW1Lb0pBa2ZveTRyVjVCeXZESDZ0UWdVcmJqV3drNll5bEllN1IzNS04RU5vYk1Wc2VfNmNDLWNCOHZ1QjdxSFQ3dDJxY25OQm1CZ0l4SmJrTlBfQ0hBSnpndGlRYWRNZnA2eGhncWFBb0ZnOFZJQlhn?oc=5",
+"art": "erwaehnung",
+"preise": [],
+"text": "11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt - Secret Berlin 11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt Secret Berlin",
+"erfasst": "2026-12-22",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "11 der 100 besten Döner 2026 kommen aus Berlin, doch Platz eins kommt aus einer anderen deutschen Stadt"
 }
 }
 }
