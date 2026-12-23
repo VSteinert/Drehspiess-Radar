@@ -425,7 +425,7 @@
  },
  "osm-node-10314816003": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-22",
+  "geprueft_am": "2026-12-23",
   "grund": "The read operation timed out",
   "website": "https://hamdibaba-berlin.de"
  },
@@ -900,7 +900,7 @@
  },
  "osm-node-811250424": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-22",
+  "geprueft_am": "2026-12-23",
   "grund": "<urlopen error timed out>",
   "website": "http://www.qype.com/place/1818521-Majesty-Grill-Berlin"
  },
@@ -1021,7 +1021,7 @@
  },
  "osm-way-129452590": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-22",
+  "geprueft_am": "2026-12-23",
   "grund": "<urlopen error timed out>",
   "website": "https://atilas-kebaphaus.de/"
  },
