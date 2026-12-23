@@ -2500,6 +2500,22 @@
 "strasse": "",
 "satz": "Restaurant Istanbul in Berlin bietet Döner"
 }
+},
+"nachrichten:fast food der doener von kebabi aus karlsruhe ist der beste der welt": {
+"quelle": "nachrichten",
+"datum": "2026-12-12",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b57058fdb42c8b197aaaa78769eb9&url=https%3a%2f%2fwww.bild.de%2fregional%2fbaden-wuerttemberg%2ffast-food-der-doener-von-kebabi-aus-karlsruhe-ist-der-beste-der-welt-6b1d3294c406446a2f003dda&c=1307690411355354203&mkt=de-de",
+"art": "erwaehnung",
+"preise": [],
+"text": "Fast Food: Der Döner von „Kebabi“ aus Karlsruhe ist der beste der Welt. Das „Kebabi“ in Karlsruhe gewinnt internationales Döner-Ranking. Den Imbiss gibt es seit 1971, Fans stehen Schlange. Berlin und Istanbul nicht in Top Ten.",
+"erfasst": "2026-12-23",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Der Döner von Kebabi aus Karlsruhe ist der beste der Welt"
+}
 }
 }
 }
