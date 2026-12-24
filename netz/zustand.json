@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-23T17:57:20+00:00",
+"osm_letzte_abfrage": "2026-12-24T01:24:18+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "way/24926275",
@@ -435,14 +435,14 @@
 "link": "https://bsky.app/profile/quarkbaellchen.bsky.social/post/3n2z2f72m52bs",
 "art": "erwaehnung",
 "preise": [],
-"text": "München: Gute Leberkässemmeln\nBerlin: Endlich guter Döner\nHamburg: Der Mann kocht\nKöln: Gutes Mettbrötchen\nWiesbaden: Handkäs und Äppler\n\nLiebe alles daran!",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Guter Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n2tuosdlk32o": {
 "quelle": "bluesky",
