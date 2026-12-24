@@ -1,6 +1,18 @@
 {
-"osm_letzte_abfrage": "2026-12-24T07:28:30+00:00",
+"osm_letzte_abfrage": "2026-12-24T15:02:52+00:00",
 "neu_entdeckt": [
+{
+"osm_id": "node/14518354736",
+"gefunden_am": "2026-12-24",
+"name": "Döner Max",
+"lat": 52.5632775,
+"lng": 13.3266282,
+"adresse": "",
+"bezirk": "Reinickendorf",
+"oeffnungszeiten": "",
+"osm_stand": "2026-12-24",
+"neu_in_osm": true
+},
 {
 "osm_id": "way/24926275",
 "gefunden_am": "2026-12-22",
@@ -10,7 +22,7 @@
 "adresse": "Berlin",
 "bezirk": "Reinickendorf",
 "oeffnungszeiten": "",
-"osm_stand": "2026-12-22",
+"osm_stand": "2026-12-24",
 "neu_in_osm": false
 },
 {

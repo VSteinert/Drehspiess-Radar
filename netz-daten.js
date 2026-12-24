@@ -1,8 +1,20 @@
 // NETZ-RADAR: automatisch erzeugt von netz_radar.py (nicht von Hand ändern).
 // Alles hier ist ungeprüft und steht auf der Karte getrennt von doener-daten.js.
 window.NETZ_DATEN = {
- "stand": "2026-12-23T21:54:39+00:00",
+ "stand": "2026-12-24T15:03:11+00:00",
  "neu_entdeckt": [
+  {
+   "osm_id": "node/14518354736",
+   "gefunden_am": "2026-12-24",
+   "name": "Döner Max",
+   "lat": 52.5632775,
+   "lng": 13.3266282,
+   "adresse": "",
+   "bezirk": "Reinickendorf",
+   "oeffnungszeiten": "",
+   "osm_stand": "2026-12-24",
+   "neu_in_osm": true
+  },
   {
    "osm_id": "way/24926275",
    "gefunden_am": "2026-12-22",
@@ -12,7 +24,7 @@ window.NETZ_DATEN = {
    "adresse": "Berlin",
    "bezirk": "Reinickendorf",
    "oeffnungszeiten": "",
-   "osm_stand": "2026-12-22",
+   "osm_stand": "2026-12-24",
    "neu_in_osm": false
   },
   {
