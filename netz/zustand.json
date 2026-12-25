@@ -392,14 +392,14 @@
 "link": "https://bsky.app/profile/ccornelsen.bsky.social/post/3n333mn7mn22t",
 "art": "erwaehnung",
 "preise": [],
-"text": "Aber Döner ist doch nur \"Original\" aus Berlin! 🤔",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Döner ist doch nur Original aus Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n32oyiofos2z": {
 "quelle": "bluesky",
@@ -407,14 +407,14 @@
 "link": "https://bsky.app/profile/exwuschel.bsky.social/post/3n32oyiofos2z",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nothing beats a Berlin Döner at 2am.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ein Berliner Döner um 2 Uhr morgens ist unschlagbar"
-}
+},
+"laden_id": null
 },
 "bsky:3n32kkwge5k2q": {
 "quelle": "bluesky",
@@ -427,7 +427,6 @@
 "preis_eur": 5.0
 }
 ],
-"text": "5 Euro der #döner am Stutti in Berlin! Na, guten Appetit! #damals, als noch alles besser war, zahlte ich die Hälfte #auchmitzwiebeln und #mitknoblauchsauce. Die deutsche Wirtschaft muss dringend beatmet werden.",
 "ki": {
 "art": "preis",
 "preise": [
@@ -439,7 +438,8 @@
 "laden": "Stutti",
 "strasse": "",
 "satz": "Döner am Stutti in Berlin für 5 Euro"
-}
+},
+"laden_id": null
 },
 "bsky:3n2z2f72m52bs": {
 "quelle": "bluesky",
