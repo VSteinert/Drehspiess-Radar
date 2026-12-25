@@ -2624,6 +2624,22 @@
 "strasse": "",
 "satz": "Kein Bezug zu Dönerläden in Berlin"
 }
+},
+"bsky:3n5j2qgj5qc2g": {
+"quelle": "bluesky",
+"datum": "2026-12-25",
+"link": "https://bsky.app/profile/did:plc:hruefmbukjpsheqazzkusz4n/post/3n5j2qgj5qc2g",
+"art": "erwaehnung",
+"preise": [],
+"text": "Naja also in Berlin wurde ja nur die Idee erfunden das in ein Brot zu stecken aber das Fleisch vom Drehspieß kommt schon aus Anatolien",
+"erfasst": "2026-12-25",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Naja also in Berlin wurde ja nur die Idee erfunden das in ein Brot zu stecken aber das Fleisch vom Drehspieß kommt schon aus Anatolien"
+}
 }
 }
 }
