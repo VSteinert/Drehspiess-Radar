@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-25T19:00:39+00:00",
+"osm_letzte_abfrage": "2026-12-26T01:21:29+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -362,14 +362,14 @@
 "link": "https://bsky.app/profile/berlin-news-en.bsky.social/post/3n35qkrigfw2g",
 "art": "erwaehnung",
 "preise": [],
-"text": "rbb24.de: After fatal shots fired at a 29-year-old man in front of a döner snack bar in Berlin-Lichtenberg, the shooter was sentenced to nine years in prison.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "Berlin-Lichtenberg",
 "satz": "Schüsse vor einem Döner-Imbiss in Berlin-Lichtenberg"
-}
+},
+"laden_id": null
 },
 "bsky:3n35qjhesek2o": {
 "quelle": "bluesky",
@@ -377,14 +377,14 @@
 "link": "https://bsky.app/profile/rbb24.de/post/3n35qjhesek2o",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nach tödlichen Schüssen auf einen 29-jährigen Mann vor einem Döner-Imbiss in Berlin-Lichtenberg ist der Schütze zu neun Jahren Haft verurteilt worden.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "Berlin-Lichtenberg",
 "satz": "Schüsse vor einem Döner-Imbiss in Berlin-Lichtenberg"
-}
+},
+"laden_id": null
 },
 "bsky:3n333mn7mn22t": {
 "quelle": "bluesky",
