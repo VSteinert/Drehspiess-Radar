@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-27T13:08:51+00:00",
+"osm_letzte_abfrage": "2026-12-27T20:51:15+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2767,6 +2767,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Tödliche Schüsse vor Dönerimbiss in Dresden: Haftbefehl beantragt"
+}
+},
+"mydealz:https://www.mydealz.de/deals/lokal-berlin-1eur-doner-vegan-beef-chicken-oder-falafel-zur-neueroffnung-at-vegan-doner-club-08012027-2902656?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=lokal-berlin-1eur-doner-vegan-beef-chicken-oder-falafel-zur-neueroffnung-at-vegan-doner-club-08012027-2902656": {
+"quelle": "mydealz",
+"datum": "2026-12-27",
+"link": "https://www.mydealz.de/deals/lokal-berlin-1eur-doner-vegan-beef-chicken-oder-falafel-zur-neueroffnung-at-vegan-doner-club-08012027-2902656?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=lokal-berlin-1eur-doner-vegan-beef-chicken-oder-falafel-zur-neueroffnung-at-vegan-doner-club-08012027-2902656",
+"art": "eroeffnung",
+"preise": [],
+"text": "[Lokal Berlin] 1€ Döner (Vegan Beef, Vegan Chicken oder Falafel) zur Neueröffnung @ Vegan Döner Club (08.01.2027) 1€ Zur Neueröffnung haut der Vegan Döner Club in Berlin-Friedrichshain einen raus: Am Freitag, den 08.01.2027, bekommt ihr dort jeden Döner für unschlagbare 1 €! Das Motto lautet „100% Vegan – Vegan gut, alles gut“ und zur Auswahl stehen gleich drei verschiedene Varianten: • Vegan Beef • Vegan Chicken • Falafel Perfekt für die Mittagspause oder einen günstigen Snack am Abend in der Nähe vom Boxhagener Platz. Die wichtigsten Infos auf einen Blick: • Wann: Freitag, 08.01.2027 • Uhrze",
+"erfasst": "2026-12-27",
+"ki": {
+"art": "eroeffnung",
+"preise": [],
+"laden": "Vegan Döner Club",
+"strasse": "",
+"satz": "Vegan Döner Club in Berlin-Friedrichshain bietet 1€ Döner zur Neueröffnung"
 }
 }
 }
