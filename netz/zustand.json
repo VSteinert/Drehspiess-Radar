@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-27T05:56:39+00:00",
+"osm_letzte_abfrage": "2026-12-27T13:08:51+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2751,6 +2751,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Mann vor Dönerladen erschossen"
+}
+},
+"bsky:3n5nkzk6tzk2e": {
+"quelle": "bluesky",
+"datum": "2026-12-27",
+"link": "https://bsky.app/profile/gnutiez.bsky.social/post/3n5nkzk6tzk2e",
+"art": "erwaehnung",
+"preise": [],
+"text": "www.berliner-zeitung.de headline change\n\nhttps://www.berliner-zeitung.de/article/dresden-schuessse-doenerimbiss-weihnachten-10736159\n\nNew text is now \nTödliche Schüsse vor Dönerimbiss in Dresden: Haftbefehl beantragt",
+"erfasst": "2026-12-27",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Tödliche Schüsse vor Dönerimbiss in Dresden: Haftbefehl beantragt"
 }
 }
 }
