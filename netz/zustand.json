@@ -317,14 +317,14 @@
 "link": "https://bsky.app/profile/uchimatador.bsky.social/post/3n3agualbsk2k",
 "art": "erwaehnung",
 "preise": [],
-"text": "Nothing hurts more than thinking about how no döner place here will ever be as good as the kebab shop in any random berlin s-bahn station, it's unreal how true this is",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Kein Döner in der Stadt ist so gut wie in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n3a3t5jfi225": {
 "quelle": "bluesky",
@@ -332,14 +332,14 @@
 "link": "https://bsky.app/profile/herrgesangsverein.eurosky.social/post/3n3a3t5jfi225",
 "art": "erwaehnung",
 "preise": [],
-"text": "Die letzte Etappe meiner Heimreise. Raus aufs Land mit dem Dorfschnellbus. Am Außenrand der Stadt gibt es Berlin Döner.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "Berlin Döner",
 "strasse": "",
 "satz": "Berlin Döner am Außenrand der Stadt"
-}
+},
+"laden_id": null
 },
 "bsky:3n376qejlik2a": {
 "quelle": "bluesky",
@@ -347,14 +347,14 @@
 "link": "https://bsky.app/profile/stephanklawitter.bsky.social/post/3n376qejlik2a",
 "art": "erwaehnung",
 "preise": [],
-"text": "Während sich die Union noch an sich selbst berauscht für eine Stromsteuersenkung, von der der Einzelne sich einen halben Döner leisten kann, wird dieser halbe Döner schon an die Energieversorger umverteilt. Weniger Staatseinnahmen, mehr Konzernprofite!👍\n\nwww.tagesspiegel.de/berlin/dpa-v...",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ein halber Döner wird durch Stromsteuersenkung teurer"
-}
+},
+"laden_id": null
 },
 "bsky:3n35qkrigfw2g": {
 "quelle": "bluesky",
@@ -2719,6 +2719,38 @@
 "laden": "",
 "strasse": "",
 "satz": "Keine Info über Dönerläden"
+}
+},
+"bsky:3n5mdios6mq2e": {
+"quelle": "bluesky",
+"datum": "2026-12-27",
+"link": "https://bsky.app/profile/cityalert.bsky.social/post/3n5mdios6mq2e",
+"art": "erwaehnung",
+"preise": [],
+"text": "Breaking — critical incident: Dresden: Tödliche Schüsse an Weihnachten – Mann vor Dönerladen erschossen — Berlin, DE. Live tracking: https://cityalert.live/?report=berlin-media-7a939769711ef906&region=berlin&utm_source=bluesky&utm_campaign=breaking",
+"erfasst": "2026-12-27",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Mann vor Dönerladen erschossen"
+}
+},
+"nachrichten:dresden toedliche schuesse an weihnachten mann vor doenerladen erschossen berliner zeitung": {
+"quelle": "nachrichten",
+"datum": "2026-12-26",
+"link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVTRNa0xqT3hvMmNRdU9CMHh1V1ZEQmNRY1VGTW50QUVyYVhQeVF5N2lGanpKQjZiaUNld2lRX3lWOGFzZ2stSWx2bkZTVmN6b0F6OTRTMWVZbzRLcTJjUUthSXdHcGtFY3gyUV9oZEhuREFSNC00UnZjNHljMGc1WFVZbU1SNGZPQ2pPUFlhQmdOV0FaQ0E?oc=5",
+"art": "erwaehnung",
+"preise": [],
+"text": "Dresden: Tödliche Schüsse an Weihnachten – Mann vor Dönerladen erschossen - Berliner Zeitung Dresden: Tödliche Schüsse an Weihnachten – Mann vor Dönerladen erschossen Berliner Zeitung",
+"erfasst": "2026-12-27",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Mann vor Dönerladen erschossen"
 }
 }
 }
