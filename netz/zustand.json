@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-28T08:22:04+00:00",
+"osm_letzte_abfrage": "2026-12-28T20:07:38+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2863,6 +2863,38 @@
 "laden": "",
 "strasse": "",
 "satz": "Ein Beitrag über die Form von Gyros und Döner"
+}
+},
+"bsky:3n5qeddsyd32k": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/weddingweiser.de/post/3n5qeddsyd32k",
+"art": "aktion",
+"preise": [],
+"text": "Über 200 Menschen kamen an Heiligabend zur zweiten Aktion „Keiner isst allein!“ auf den Leopoldplatz. Neben kostenlosem Döner gab es 100 Care-Pakete - und ein zweites Dönermesser vom Pamfilya. #Wedding\n\nhttps://weddingweiser.de/?p=139420",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "aktion",
+"preise": [],
+"laden": "Pamfilya",
+"strasse": "Leopoldplatz",
+"satz": "Kostenloser Döner auf dem Leopoldplatz"
+}
+},
+"bsky:3n5qja3bzjk2s": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/did:plc:ycr3vdpfgcvqrtnwctlo5hrx/post/3n5qja3bzjk2s",
+"art": "erwaehnung",
+"preise": [],
+"text": "Jinak teda nevim, nakolik to je nebo neni hyperbola, ale tri kila nestoji ani fakt dobrej kebab v Berline. I kdyz je pravdou, ze tam byl vzdycky levnejsi nez u nas, a to jak co se absolutni ceny tyce, tim spis kdyz se do toho zapocita i ta kvalita.",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Döner in Berlin ist günstiger als in anderen Ländern"
 }
 }
 }
