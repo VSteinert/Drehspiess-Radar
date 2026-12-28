@@ -287,14 +287,14 @@
 "link": "https://bsky.app/profile/bellarocca3.bsky.social/post/3n3dbq3qr7s2x",
 "art": "erwaehnung",
 "preise": [],
-"text": "doener.io/doener-stati...\nWie viele Dönerläden gibt es in Deutschland?\nBranchenschätzungen (ATDID) \ngehen von über 16.000 Dönerläden \nWie viele Dönerläden gibt es in Berlin?\ndoener.io zählt aktuell 966 Dönerläden in Berlin. Damit ist Berlin die Stadt mit den meisten erfassten Dönerläden Deutschlands",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Anzahl der Dönerläden in Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n3c6r2vyld2t": {
 "quelle": "bluesky",
@@ -302,14 +302,14 @@
 "link": "https://bsky.app/profile/rainmaker1973-m.bsky.social/post/3n3c6r2vyld2t",
 "art": "erwaehnung",
 "preise": [],
-"text": "Homemade Turkish chicken döner Fun fact: döner kebab is a dish of Turkish origin created and popularized in 1970s West Berlin by Turkish immigrants [📹 turkuazkitchen]\n\nRepost of @CaptivatingVibe:\n\nOriginal post",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ursprung des Döner Kebabs in West-Berlin"
-}
+},
+"laden_id": null
 },
 "bsky:3n3agualbsk2k": {
 "quelle": "bluesky",

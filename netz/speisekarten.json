@@ -38,7 +38,7 @@
  },
  "avci-doener-kebap": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "HTTP Error 404: Not Found",
   "website": "https://avcidonerkebap.business.site/"
  },
@@ -89,8 +89,8 @@
  },
  "bilakiss-friedrichshain": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
-  "grund": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
+  "geprueft_am": "2026-12-28",
+  "grund": "<urlopen error timed out>",
   "website": "https://www.bilakiss.com/"
  },
  "doener-game-wedding": {
@@ -243,7 +243,7 @@
  },
  "haci-baba-kreuzberg": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "HTTP Error 403: Forbidden",
   "website": "haci-baba.com"
  },
@@ -261,7 +261,7 @@
  },
  "kebap-63": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "HTTP Error 404: Not Found",
   "website": "https://kebab63.business.site/"
  },
@@ -437,7 +437,7 @@
  },
  "osm-node-1115395091": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "robots.txt verbietet das",
   "website": "https://macs-kebap.de/"
  },
@@ -609,13 +609,13 @@
  },
  "osm-node-1542195937": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "https://www.macsbistroberlin-hohenschoenhausen.de/"
  },
  "osm-node-1583884357": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "robots.txt verbietet das",
   "website": "http://www.tadim-lahmacun.de/"
  },
@@ -674,7 +674,7 @@
  },
  "osm-node-2840615699": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "https://www.nefis-gemuesekebap.de"
  },
@@ -782,7 +782,7 @@
  },
  "osm-node-436624045": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "http://www.extrasuppe.de"
  },
@@ -854,7 +854,7 @@
  },
  "osm-node-559630083": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "https://www.fantasiapizzadoener.de/"
  },
@@ -947,7 +947,7 @@
  },
  "osm-node-8321967542": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "https://www.mvpizzapasta-berlin.de"
  },
@@ -1015,7 +1015,7 @@
  },
  "osm-way-1106102837": {
   "ergebnis": "fehler",
-  "geprueft_am": "2026-12-21",
+  "geprueft_am": "2026-12-28",
   "grund": "<urlopen error [Errno -2] Name or service not known>",
   "website": "http://birkbusch-imbiss.de"
  },
