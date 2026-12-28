@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-27T20:51:15+00:00",
+"osm_letzte_abfrage": "2026-12-28T08:22:04+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2783,6 +2783,86 @@
 "laden": "Vegan Döner Club",
 "strasse": "",
 "satz": "Vegan Döner Club in Berlin-Friedrichshain bietet 1€ Döner zur Neueröffnung"
+}
+},
+"bsky:3n5pf2tl2z22p": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/mcopelov.bsky.social/post/3n5pf2tl2z22p",
+"art": "erwaehnung",
+"preise": [],
+"text": "I love döner because of my time in Berlin, but probably the best sandwich I've had there is from the Palestinian falafel guy (Falafel Jenin) at the Mauerpark. I'd personally take good Israeli shawarma over döner hands down. I'm curious about this other variant you mention. I haven't encountered it.",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "Falafel Jenin",
+"strasse": "Mauerpark",
+"satz": "Ein Beitrag über den Palestinian falafel guy (Falafel Jenin) am Mauerpark"
+}
+},
+"bsky:3n5pecmvq7s2s": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/dandekadt.bsky.social/post/3n5pecmvq7s2s",
+"art": "erwaehnung",
+"preise": [],
+"text": "I'm going to have to read about the history of döner. The Berlin/German thing is so weird to me -- I spent quite a bit of my youth in Germany but my first encounter with the food was in London. And then the German variant is never quite what I am hoping for and while I like it, always disappoints.",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein Beitrag über die Geschichte von Döner und die deutsche Variante"
+}
+},
+"bsky:3n5pdk4bjdc2m": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/mcopelov.bsky.social/post/3n5pdk4bjdc2m",
+"art": "erwaehnung",
+"preise": [],
+"text": "Yes, of course, we agree. But you opened with \"döner is wrap\" & that's just not true. The default, almost everywhere in Berlin, is the pita sandwich form.",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein Beitrag über die Form von Döner in Berlin"
+}
+},
+"bsky:3n5pe3edul22m": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/did:plc:qpr4gjglvtxexsaqpbwtna6w/post/3n5pe3edul22m",
+"art": "erwaehnung",
+"preise": [],
+"text": "I mean, the Döner is a specific originally Berliner thing, in the same way the gyro, shawarma, falafel, burrito, etc. are all specific things. A myriad of delicious sandwiches! This is why the Platonic category is useful 😂",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein Beitrag über die Vielfalt von Sandwiches"
+}
+},
+"bsky:3n5pd55vizc2p": {
+"quelle": "bluesky",
+"datum": "2026-12-28",
+"link": "https://bsky.app/profile/did:plc:qpr4gjglvtxexsaqpbwtna6w/post/3n5pd55vizc2p",
+"art": "erwaehnung",
+"preise": [],
+"text": "Sorry, a gyro is a sandwich & a standard Berlin döner is a wrap? No, that's silly.",
+"erfasst": "2026-12-28",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Ein Beitrag über die Form von Gyros und Döner"
 }
 }
 }
