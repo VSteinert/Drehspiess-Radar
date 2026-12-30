@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-30T07:59:08+00:00",
+"osm_letzte_abfrage": "2026-12-30T16:14:24+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2927,6 +2927,22 @@
 "laden": "",
 "strasse": "Rosa Luxemburg Platz",
 "satz": "Kebab around Rosa Luxemburg Platz"
+}
+},
+"nachrichten:auch kult doener muss schliessen xxl sanierungsplaene am kotti verliert der kiez jetzt sein gesicht tag24": {
+"quelle": "nachrichten",
+"datum": "2026-12-30",
+"link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWXdBdXZyUkxpeTVfTjRjT1JrclNnN0dKb0lWQTVyRzlUZ1Nld0NmMC1NZk9uZ0Myakx0YTJWMU82dkNGZ25rZ1pMNUV6YndfUldaZVc2VzRXZUtpaERFN3IzNzQ3RWFPTk5WU21pblFZQV80QVVzVWdhMHczTjJHNnphLTEzeHNMdGphVEJXWXNVTjBCU180Y2lFYkhFNU9pdF81azJ2NDJ2MDNIVEtKVHo3Y0dZZ19BLWVuNWN6WDVJdWc5RzJibzlMQ1Z0N3VX?oc=5",
+"art": "erwaehnung",
+"preise": [],
+"text": "Auch Kult-Döner muss schließen: XXL-Sanierungspläne am Kotti, verliert der Kiez jetzt sein Gesicht? - TAG24 Auch Kult-Döner muss schließen: XXL-Sanierungspläne am Kotti, verliert der Kiez jetzt sein Gesicht? TAG24",
+"erfasst": "2026-12-30",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Auch Kult-Döner muss schließen: XXL-Sanierungspläne am Kotti, verliert der Kiez jetzt sein Gesicht?"
 }
 }
 }
