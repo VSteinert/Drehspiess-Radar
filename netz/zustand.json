@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-29T11:12:58+00:00",
+"osm_letzte_abfrage": "2026-12-30T00:46:39+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2911,6 +2911,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Kurioses in Berlin: Plüsch-Bratwurst, Kebab-Wasser und Wasserwerfer gegen Hitze"
+}
+},
+"bsky:3n5tkomoqxvb2": {
+"quelle": "bluesky",
+"datum": "2026-12-29",
+"link": "https://bsky.app/profile/lavergnetho.fediscience.org.ap.brid.gy/post/3n5tkomoqxvb2",
+"art": "erwaehnung",
+"preise": [],
+"text": "Day #2 in Berlin was nice too!\n\nWe spent it almost entirely at the Technology museum. So much to experience (the Science Center Spectrum) and see (trains, boats, planes)!\n\nThen shopping and kebab around Rosa Luxemburg platz. Tired.\n\nTomorrow is our last day, we'll probably be around Potsdamer […]",
+"erfasst": "2026-12-30",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "Rosa Luxemburg Platz",
+"satz": "Kebab around Rosa Luxemburg Platz"
 }
 }
 }
