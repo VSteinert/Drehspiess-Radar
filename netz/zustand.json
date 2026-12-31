@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2026-12-31T02:49:56+00:00",
+"osm_letzte_abfrage": "2026-12-31T11:10:36+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2943,6 +2943,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Auch Kult-Döner muss schließen: XXL-Sanierungspläne am Kotti, verliert der Kiez jetzt sein Gesicht?"
+}
+},
+"nachrichten:jahresrueckblick 2026 pluesch bratwurst und kebab wasser kurioses in berlin general anzeiger bonn": {
+"quelle": "nachrichten",
+"datum": "2026-12-18",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOenlkVHpYT2hsM2lIN2dvWmJjZTdGR2RwaE9aU2M0TDhGTDU2R3FNQTYtY0pacTktRG45ZElVR19yamlZV1FoRkdZVWFfa1lpaXQ1N2hBSlE0cXFQTjRVRmRMMWNwRnFsQVVyYXh4MG51N2pMYXNDdUJtVENxcTJzMkk4bi1kQ1BS?oc=5",
+"art": "erwaehnung",
+"preise": [],
+"text": "Jahresrückblick 2026: Plüsch-Bratwurst und Kebab-Wasser: Kurioses in Berlin - General-Anzeiger Bonn Jahresrückblick 2026: Plüsch-Bratwurst und Kebab-Wasser: Kurioses in Berlin General-Anzeiger Bonn",
+"erfasst": "2026-12-31",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Jahresrückblick 2026: Plüsch-Bratwurst und Kebab-Wasser: Kurioses in Berlin"
 }
 }
 }
