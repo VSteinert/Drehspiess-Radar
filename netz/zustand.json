@@ -272,14 +272,14 @@
 "link": "https://bsky.app/profile/schnoerpsel.de/post/3n3mokuqni22b",
 "art": "erwaehnung",
 "preise": [],
-"text": "wenn du fancy teuren ich-war-in-berlin-döner willst, dann geh zu daddy (jaja), der ist wenigstens auch noch gut. war er zumindest mal.\n\nmaps.app.goo.gl/Pjh35CWwVK4U...",
 "ki": {
 "art": "preis",
 "preise": [],
 "laden": "Daddy",
 "strasse": "",
 "satz": "Teurer Döner bei Daddy"
-}
+},
+"laden_id": null
 },
 "bsky:3n3dbq3qr7s2x": {
 "quelle": "bluesky",
@@ -1417,14 +1417,14 @@
 "link": "https://bsky.app/profile/kavidevs.bsky.social/post/3n3mkwquezk27",
 "art": "erwaehnung",
 "preise": [],
-"text": "I would kill to have a portal that took me to a donner kebab shop I got to experience in Berlin back in 2023.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Ein Döner-Kebab-Shop in Berlin, den ich 2023 besucht habe, ist unvergesslich"
-}
+},
+"laden_id": null
 },
 "bsky:3n2qeky56af2r": {
 "quelle": "bluesky",
