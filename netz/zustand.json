@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2027-01-01T23:48:19+00:00",
+"osm_letzte_abfrage": "2027-01-02T06:38:07+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -257,14 +257,14 @@
 "link": "https://bsky.app/profile/bwinter.bsky.social/post/3n3o7h467f22v",
 "art": "erwaehnung",
 "preise": [],
-"text": "I think Berlin sauce would have to be that spicy one they put on Döner kebabs. Or possibly curry.",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Berliner Sauce in Döner-Kebabs"
-}
+},
+"laden_id": null
 },
 "bsky:3n3mokuqni22b": {
 "quelle": "bluesky",
@@ -1840,14 +1840,14 @@
 "link": "https://pubeurope.com/@europesays/117714718716218654",
 "art": "erwaehnung",
 "preise": [],
-"text": "https://www.europesays.com/3415139/ Sido sells his own Christmas kebab: where you can try it in Berlin #berlin #ChristmasKebab #ChristmasShow #Columbiahalle #deutschland #FKennedy #germany #influencer #kebab",
 "ki": {
 "art": "erwaehnung",
 "preise": [],
 "laden": "",
 "strasse": "",
 "satz": "Sido verkauft seinen eigenen Weihnachts-Döner in Berlin"
-}
+},
+"laden_id": null
 },
 "masto:https://mastodon.xyz/users/fs111/statuses/117405084876622382": {
 "quelle": "mastodon",
