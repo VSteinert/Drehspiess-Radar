@@ -1,5 +1,5 @@
 {
-"osm_letzte_abfrage": "2027-01-02T06:38:07+00:00",
+"osm_letzte_abfrage": "2027-01-02T14:37:53+00:00",
 "neu_entdeckt": [
 {
 "osm_id": "node/14518354736",
@@ -2959,6 +2959,22 @@
 "laden": "",
 "strasse": "",
 "satz": "Jahresrückblick 2026: Plüsch-Bratwurst und Kebab-Wasser: Kurioses in Berlin"
+}
+},
+"nachrichten:hundeleckerlis sind appetitlicher influencer rechnet mit berliner doener imbiss ab": {
+"quelle": "nachrichten",
+"datum": "2026-12-26",
+"link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b390bdafa0547e8b8d9889f538da4b1&url=https%3a%2f%2fwww.msn.com%2fde-de%2fnachrichten%2fother%2fhundeleckerlis-sind-appetitlicher-influencer-rechnete-mit-berliner-d%25C3%25B6ner-imbiss-ab%2far-AA2asafu&c=14533580984730950056&mkt=de-de",
+"art": "erwaehnung",
+"preise": [],
+"text": "„Hundeleckerlis sind appetitlicher“: Influencer rechnet mit Berliner Döner-Imbiss ab Döner-Influencer Can F. Kennedy probiert sich durch die Bistros der Ringbahnstrecke. In Tempelhof macht er eine grausige Entdeckung.",
+"erfasst": "2027-01-02",
+"ki": {
+"art": "erwaehnung",
+"preise": [],
+"laden": "",
+"strasse": "",
+"satz": "Influencer kritisiert Berliner Döner-Imbiss in Tempelhof"
 }
 }
 }
